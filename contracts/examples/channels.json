@@ -1,0 +1,13 @@
+[
+  {
+    "channel_id": "CHANNEL_DEMO_001",
+    "platform": "示例平台",
+    "account_name": "DEMO 账号",
+    "profile_url": null,
+    "content_type": "video",
+    "activity_status": null,
+    "available_metrics": "views,likes",
+    "pilot_suggestion": null,
+    "data_status": "demo"
+  }
+]

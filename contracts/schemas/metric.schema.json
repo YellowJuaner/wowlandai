@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Metric V0.1",
+  "type": "object",
+  "properties": {
+    "metric_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "统计记录编号"
+    },
+    "post_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "关联内容编号"
+    },
+    "collected_at": {
+      "type": "string",
+      "minLength": 1,
+      "description": "采集日期/时间"
+    },
+    "views": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "播放量"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "播放量"
+    },
+    "reads": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "阅读量"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "阅读量"
+    },
+    "likes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "点赞量"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "点赞量"
+    },
+    "comments": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "评论量"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "评论量"
+    },
+    "shares": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "分享量"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "分享量"
+    },
+    "source_note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "数据来源与统计口径"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "数据来源与统计口径"
+    },
+    "data_status": {
+      "type": "string",
+      "enum": [
+        "public",
+        "authorized",
+        "demo"
+      ],
+      "description": "来源类别：public 公开 / authorized 获准 / demo 演示"
+    }
+  },
+  "required": [
+    "metric_id",
+    "post_id",
+    "collected_at",
+    "data_status"
+  ],
+  "additionalProperties": false
+}

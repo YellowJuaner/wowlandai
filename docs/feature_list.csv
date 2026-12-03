@@ -1,0 +1,11 @@
+id,module,feature,priority,week1_status,input,output,owner_or_dependency
+HXJ-01,运营总览,六类对象摘要与近期记录,P0,重点实现,Channel|Post|Plan|Metric,账号数|近期内容|待办|数据状态,黄小娟
+HXJ-02,账号管理,列表搜索平台筛选,P0,重点实现,Channel,筛选后的账号列表,黄小娟
+HXJ-03,账号管理,新增编辑详情与历史入口,P0,重点实现,Channel|Post,本地演示态及详情,黄小娟
+HXJ-04,运营日历,计划基础展示,P0,基础页面,Plan|Channel|Topic,计划日期与状态,黄小娟
+HXJ-05,公益案例库,案例列表与详情,P0,基础页面,Case,案例及来源,张红数据待交接
+HXJ-06,AI分析与选题,结构化建议展示,P0,基础页面,Topic|Case,建议依据与局限,李彦颜结果待交接
+HXJ-07,传播效果分析,原始指标与口径展示,P0,基础页面,Metric|Post|Channel,同平台传播概况,李彦颜契约待确认
+HXJ-08,数据层,统一JSON样例与DEMO标识,P0,实现,contracts/examples/*.json,可替换的数据访问接口,李彦颜统一契约
+HXJ-09,自动发布,平台授权后发布,P1,未实现,授权与正式API,发布结果,待后续评审
+HXJ-10,内容生成,AI文案脚本视频,P1,未实现,独立内容产线,宣传成品,待后续评审

@@ -1,0 +1,13 @@
+[
+  {
+    "plan_id": "PLAN_DEMO_001",
+    "channel_id": "CHANNEL_DEMO_001",
+    "topic_id": "TOPIC_DEMO_001",
+    "plan_title": "DEMO 选题计划",
+    "scheduled_at": "2026-12-02",
+    "owner_role": "运营人员",
+    "status": "draft",
+    "post_id": null,
+    "data_status": "demo"
+  }
+]
