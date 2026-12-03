@@ -1,0 +1,2 @@
+﻿window_metric_id,post_id,window,collected_at,views,completion_rate,avg_watch_seconds,likes,comments,shares,saves,followers_gained,profile_visits,traffic_source,non_follower_ratio,import_batch_id,data_status
+PWM_DEMO_001,POST_DEMO_001,24h,2026-12-06T12:00:00,1200,0.45,38.5,80,12,6,15,5,60,"{""推荐"": 0.62, ""关注"": 0.18, ""搜索"": 0.12, ""其他"": 0.08}",0.7,BATCH_DEMO_001,demo

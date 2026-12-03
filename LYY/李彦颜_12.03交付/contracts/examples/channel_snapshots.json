@@ -1,0 +1,15 @@
+[
+  {
+    "snapshot_id": "SNAP_DEMO_001",
+    "channel_id": "CHANNEL_DEMO_001",
+    "period_start": "2026-12-01",
+    "period_end": "2026-12-07",
+    "followers": 5000,
+    "followers_net": 35,
+    "posts_count": 3,
+    "views_total": 12000,
+    "profile_visits": 300,
+    "collected_at": "2026-12-07T18:00:00",
+    "data_status": "demo"
+  }
+]

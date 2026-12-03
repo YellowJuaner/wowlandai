@@ -1,0 +1,12 @@
+[
+  {
+    "donation_record_id": "DON_DEMO_001",
+    "channel_id": "CHANNEL_DEMO_001",
+    "period_start": "2026-12-01",
+    "period_end": "2026-12-07",
+    "entry_point": "抖音主页专属官方入口-qizhigongyi",
+    "new_monthly_donors": null,
+    "source_system": null,
+    "data_status": "demo"
+  }
+]

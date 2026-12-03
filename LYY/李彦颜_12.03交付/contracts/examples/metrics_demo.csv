@@ -1,0 +1,2 @@
+﻿metric_id,post_id,collected_at,views,reads,likes,comments,shares,source_note,data_status
+METRIC_DEMO_001,POST_DEMO_001,2026-11-26,120,,10,2,,DEMO 虚构统计,demo

@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PostWindowMetric V0.3",
+  "type": "object",
+  "properties": {
+    "window_metric_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "窗口指标记录编号"
+    },
+    "post_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "关联内容编号"
+    },
+    "window": {
+      "type": "string",
+      "enum": [
+        "24h",
+        "7d"
+      ],
+      "description": "固定观察窗口：24h / 7d"
+    },
+    "collected_at": {
+      "type": "string",
+      "minLength": 1,
+      "description": "实际采集日期/时间"
+    },
+    "views": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "播放量（平台原口径）"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "播放量（平台原口径）"
+    },
+    "completion_rate": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "完播率 0–1"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "完播率 0–1"
+    },
+    "avg_watch_seconds": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "description": "平均观看秒数（非负，可大于1）"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "平均观看秒数（非负，可大于1）"
+    },
+    "likes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "点赞量"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "点赞量"
+    },
+    "comments": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "评论量"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "评论量"
+    },
+    "shares": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "分享量"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "分享量"
+    },
+    "saves": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "收藏量（结构化，替代首周 features 文字）"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "收藏量（结构化，替代首周 features 文字）"
+    },
+    "followers_gained": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "新增粉丝数"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "新增粉丝数"
+    },
+    "profile_visits": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "主页访问数"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "主页访问数"
+    },
+    "traffic_source": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "流量来源占比 JSON 对象，各项 0–1 且合计接近 1"
+    },
+    "non_follower_ratio": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "非粉丝观看占比 0–1"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "非粉丝观看占比 0–1"
+    },
+    "import_batch_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "导入批次编号关联"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "导入批次编号关联"
+    },
+    "data_status": {
+      "type": "string",
+      "enum": [
+        "public",
+        "authorized",
+        "demo"
+      ],
+      "description": "来源类别"
+    }
+  },
+  "required": [
+    "window_metric_id",
+    "post_id",
+    "window",
+    "collected_at",
+    "data_status"
+  ],
+  "additionalProperties": false
+}

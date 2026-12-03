@@ -1,0 +1,26 @@
+[
+  {
+    "window_metric_id": "PWM_DEMO_001",
+    "post_id": "POST_DEMO_001",
+    "window": "24h",
+    "collected_at": "2026-12-06T12:00:00",
+    "views": 1200,
+    "completion_rate": 0.45,
+    "avg_watch_seconds": 38.5,
+    "likes": 80,
+    "comments": 12,
+    "shares": 6,
+    "saves": 15,
+    "followers_gained": 5,
+    "profile_visits": 60,
+    "traffic_source": {
+      "推荐": 0.62,
+      "关注": 0.18,
+      "搜索": 0.12,
+      "其他": 0.08
+    },
+    "non_follower_ratio": 0.7,
+    "import_batch_id": "BATCH_DEMO_001",
+    "data_status": "demo"
+  }
+]

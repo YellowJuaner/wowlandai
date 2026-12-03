@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChannelSnapshot V0.3",
+  "type": "object",
+  "properties": {
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "账号快照编号"
+    },
+    "channel_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "对应账号编号"
+    },
+    "period_start": {
+      "type": "string",
+      "minLength": 1,
+      "description": "统计周期开始（ISO 8601）"
+    },
+    "period_end": {
+      "type": "string",
+      "minLength": 1,
+      "description": "统计周期结束（ISO 8601）"
+    },
+    "followers": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "粉丝总数"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "粉丝总数"
+    },
+    "followers_net": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "粉丝净增，可为负"
+    },
+    "posts_count": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "本周发布数"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "本周发布数"
+    },
+    "views_total": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "总播放（平台原口径，不跨平台相加）"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "总播放（平台原口径，不跨平台相加）"
+    },
+    "profile_visits": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "主页访问数"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "主页访问数"
+    },
+    "collected_at": {
+      "type": "string",
+      "minLength": 1,
+      "description": "采集日期/时间"
+    },
+    "data_status": {
+      "type": "string",
+      "enum": [
+        "public",
+        "authorized",
+        "demo"
+      ],
+      "description": "来源类别"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "channel_id",
+    "period_start",
+    "period_end",
+    "collected_at",
+    "data_status"
+  ],
+  "additionalProperties": false
+}

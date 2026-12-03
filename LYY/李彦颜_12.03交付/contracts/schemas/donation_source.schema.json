@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DonationSource V0.3",
+  "type": "object",
+  "properties": {
+    "donation_record_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "月捐来源记录编号"
+    },
+    "channel_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "对应渠道账号编号"
+    },
+    "period_start": {
+      "type": "string",
+      "minLength": 1,
+      "description": "统计周期开始"
+    },
+    "period_end": {
+      "type": "string",
+      "minLength": 1,
+      "description": "统计周期结束"
+    },
+    "entry_point": {
+      "type": "string",
+      "minLength": 1,
+      "description": "渠道专属官方月捐入口标识（不同二维码或带渠道参数的官方链接）"
+    },
+    "new_monthly_donors": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "该入口新增月捐人数（机构月捐工具统计，不含个人信息）"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "该入口新增月捐人数（机构月捐工具统计，不含个人信息）"
+    },
+    "source_system": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "来源系统说明（月捐管理工具名称）"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "来源系统说明（月捐管理工具名称）"
+    },
+    "data_status": {
+      "type": "string",
+      "enum": [
+        "public",
+        "authorized",
+        "demo"
+      ],
+      "description": "来源类别"
+    }
+  },
+  "required": [
+    "donation_record_id",
+    "channel_id",
+    "period_start",
+    "period_end",
+    "entry_point",
+    "data_status"
+  ],
+  "additionalProperties": false
+}
