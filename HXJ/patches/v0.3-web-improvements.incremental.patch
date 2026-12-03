@@ -1,0 +1,1352 @@
+diff --git a/docs/feature_list.csv b/docs/feature_list.csv
+index a515cd2..5ceebe5 100644
+--- a/docs/feature_list.csv
++++ b/docs/feature_list.csv
+@@ -9,3 +9,17 @@ HXJ-07,传播效果分析,原始指标与口径展示,P0,基础页面,Metric|Pos
+ HXJ-08,数据层,统一JSON样例与DEMO标识,P0,实现,contracts/examples/*.json,可替换的数据访问接口,李彦颜统一契约
+ HXJ-09,自动发布,平台授权后发布,P1,未实现,授权与正式API,发布结果,待后续评审
+ HXJ-10,内容生成,AI文案脚本视频,P1,未实现,独立内容产线,宣传成品,待后续评审
++A1,数据导入,CSV导入校验与导入批次,P0,未实现（12-01建议）,契约CSV模板|试点账号后台导出,入库记录|校验错误清单|导入批次,李彦颜确认导入批次字段
++A2,传播效果分析,单条作品复盘卡,P0,未实现（12-01建议）,Post|Metric,固定窗口指标|复盘结论,试点账号后台导出；李彦颜确认Metric新字段
++A3,传播效果分析,24小时与7天固定观察窗口,P0,未实现（12-01建议）,Metric,同账号可比指标,运营人员按时点录入；Metric window字段
++A4,传播效果分析,同账号基线对比,P0,未实现（12-01建议）,Post|Metric,高于/接近/低于基线,同账号至少10条带窗口指标的Post
++A5,运营总览,账号周数据看板,P1,未实现（12-01建议）,ChannelSnapshot,本周发布数|粉丝净增|总播放,每周账号快照；李彦颜确认新对象
++A6,运营日历,发布前检查清单与审核状态,P0,未实现（12-01建议）,Plan,审核状态|已完成检查项,机构确认清单条目与审核人角色
++A7,运营日历,公益节点月周视图,P1,未实现（12-01建议）,Plan|CalendarEvent,日历视图|公益节点,机构确认年度节点
++A8,AI分析与选题,选题池与来源标记,P1,未实现（12-01建议）,Topic,带来源的选题池,Topic source_type字段
++A9,AI分析与选题,选题验证结论回写,P0,未实现（12-01建议）,Topic|Plan|Post|Metric,假设已验证/未验证/不成立,A2与A3先落地；Plan须填topic_id与post_id
++A10,传播效果分析,评论抽样编码,P1,未实现（12-01建议）,CommentCoding,评论分类计数,张红确定编码规则；不存昵称与原文
++A11,账号管理,合集与系列标记,P1,未实现（12-01建议）,Post,按系列复盘,Post series字段
++A12,运营总览,每周运营目标进度,P1,未实现（12-01建议）,Plan|ChannelSnapshot,目标完成进度,机构确认目标；不设月捐目标
++A13,传播效果分析,粉丝汇总画像,暂缓,未实现,后台汇总分布,触达人群判断,机构授权；不建个人画像
++A14,数据层,开放平台自动同步,暂缓,未实现,平台OAuth授权,自动更新指标,企业开发者资质与后端token存储
+diff --git a/docs/product_architecture.md b/docs/product_architecture.md
+index 01925b3..c5bf2e8 100644
+--- a/docs/product_architecture.md
++++ b/docs/product_architecture.md
+@@ -1,6 +1,8 @@
+ # 产品功能架构｜首周 Web 原型
+ 
+-版本：首周预检版（2026-11-30）｜对应建议数据契约：V0.2（李彦颜 2026-11-30 预检版，结构未变）
++版本：首周交接版（2026-12-01）｜对应建议数据契约：V0.2（李彦颜 2026-11-30 预检版，结构未变）
++
++> 12-01 更新：新增“参考抖音创作者中心的功能补充”一节，列出第 2 周起建议增加的功能、优先级与数据依赖。其中涉及的新字段均为**给李彦颜的契约建议**，未改动 `contracts/`。
+ 
+ > V0.2 更新：真实公开数据已接入前端数据源开关，见 `data_source_integration.md`。李彦颜对本文“本轮最需回复的四项”的回复见首周交付包 `李彦颜_首轮交付物_V0.2/contracts/CHANGELOG.md` 末尾；本轮不新增 Channel `updated_at/source_note` 与 Topic 目标受众字段。
+ 
+@@ -20,6 +22,7 @@
+ | 公益案例库 | 内容研究与选题 | 浏览案例、查看出处与详情 | Case | 案例列表、事实字段和参考价值 | P0 业务能力；首周页面 P1 深度 | 基础布局；真实案例由张红提供 |
+ | AI 分析与选题 | 内容研究与选题 | 浏览建议、证据案例、理由、验证指标与局限 | Topic，关联 Case | 建议详情和审核状态 | P0 业务能力；首周页面 P1 深度 | 展示统一 DEMO JSON；不接 AI 服务 |
+ | 传播效果分析 | 传播复盘 | 查看内容数据、平台口径、采集日期 | Metric，关联 Post、Channel | 同平台可比指标与来源说明 | P0 业务能力；首周页面 P1 深度 | 基础图表或列表；不计算捐赠转化 |
++| 数据导入（12-01 建议新增） | 传播复盘；多平台管理 | 上传运营人员从平台后台导出或抄录的 CSV，预览、校验后入库 | 契约 CSV 模板 | 导入结果、校验错误清单、导入批次与时间 | P0（第 2 周） | 未实现；是后续所有真实指标的入口，见下节 A1 |
+ 
+ ## 核心流程
+ 
+@@ -29,6 +32,48 @@
+ 
+ 详见 [business_flow.mmd](business_flow.mmd)。
+ 
++## 参考抖音创作者中心的功能补充（12-01 建议，待第 2 周评审）
++
++### 为什么参考、参考什么
++
++抖音创作者中心（creator.douyin.com）是单个账号的运营后台，核心思路是“发布 → 看单条作品数据 → 看账号整体变化 → 找灵感 → 再发布”的闭环。它的主要模块包括数据中心（数据总览、作品数据、粉丝数据）、内容管理（作品、草稿、合集、定时发布）、互动管理（评论、私信）和创作灵感（热点、活动）。具体指标名称和导出方式以机构账号后台实际界面为准，第 2 周由有账号权限的运营人员截图确认。
++
++本工作台与它的定位不同：创作者中心只管一个平台的一个账号，而齐志有 15 个渠道，需要**跨平台汇总台账、计划和复盘**。因此不复制它的发布、私信等能力，只借鉴三点：① 以“单条作品复盘”为最小分析单位；② 用固定观察窗口和账号自身基线做比较；③ 把灵感、计划、发布、复盘串成一条闭环。
++
++数据获取原则不变：由机构运营人员登录**自家账号后台**导出或抄录数据，再导入本工作台；不爬取、不索取密码、不保存平台凭证。抖音开放平台 OAuth 自动同步需要企业应用审核和后端存储 token，列为暂缓。
++
++### 与本项目“破圈拉新”目标最相关的指标
++
++项目重点是破圈拉新。创作者中心里最接近“破圈”的是**非粉丝观看占比、推荐页流量占比、粉丝净增和主页访问**，而不是点赞总数。这些指标仍然只说明触达，不说明月捐；月捐结果只从机构官方月捐渠道取得。
++
++### 建议新增功能
++
++| 编号 | 功能 | 参考的创作者中心能力 | 本工作台做法 | 优先级 | 数据依赖 / 前置条件 | 契约影响（建议，交李彦颜决定） |
++|---|---|---|---|---|---|---|
++| A1 | 数据导入中心 | 后台数据导出 | 上传 CSV，按契约逐行校验（必填、ID 唯一、外键存在、未知值不填 0），预览后确认入库；记录导入批次、导入人角色、导入时间 | P0 | 契约 CSV 模板；试点账号的后台导出样例 1 份 | 建议新增导入批次元信息 `import_batch_id`、`imported_at`，可顺带解决 Channel 缺“更新时间”的问题 |
++| A2 | 单条作品复盘卡 | 作品数据：播放、完播率、平均播放时长、互动、流量来源 | 账号详情和传播分析页展示每条 Post 的固定窗口指标，附运营人员填写的一句话复盘结论 | P0（仅试点平台） | 试点账号后台导出；确定观察窗口 | Metric 建议新增可空字段：`window`（如 `24h`/`7d`）、`completion_rate`、`avg_watch_seconds`、`saves`、`followers_gained`、`profile_visits`、`traffic_source`（各来源占比，JSON）；Post 新增 `review_note` |
++| A3 | 固定观察窗口 | 作品数据随时间累计 | 每条作品只在发布后 24 小时、7 天两个时点记录指标，保证同账号作品之间可比 | P0 | 运营人员按时点抄录或导出 | 同 A2 的 `window` 字段；`collected_at` 继续保留 |
++| A4 | 同账号基线对比 | 账号诊断、同类作品对比 | 某条作品的 7 天指标与本账号近 N 条作品中位数相比，显示“高于 / 接近 / 低于基线”，不跨账号、不跨平台比较 | P0（满 10 条后启用） | 同一账号至少 10 条带窗口指标的 Post | 无新字段，前端计算；样本不足时显示“样本不足” |
++| A5 | 账号周数据看板 | 数据总览（粉丝净增、播放、主页访问） | 运营总览增加“本周”视图：各试点账号本周发布数、粉丝总数与净增、总播放；数值保持平台原口径，不跨平台相加 | P1 | 每周一次账号级快照 | 建议新增对象 `ChannelSnapshot`：`channel_id, period_start, period_end, followers, followers_net, posts_count, views_total, collected_at, data_status` |
++| A6 | 发布前检查清单与审核状态 | 发布设置（封面、话题、合集、定时） | 计划在“待审核 → 已审核”之间强制勾选：未成年人肖像与信息已获授权或已处理、金额与物资信息已核对、月捐入口为机构官方渠道、话题与合集已选 | P0 | 机构确认审核人角色与清单条目 | Plan `status` 建议扩展为 `draft / pending_review / approved / scheduled / published / cancelled`；新增 `checklist`（已完成条目数组）与 `reviewer_role` |
++| A7 | 公益节点日历 | 创作灵感、官方活动 | 运营日历改为月 / 周视图，预置公益节点（如 9 月 5 日中华慈善日、9 月 7–9 日 99 公益日、六一儿童节、4 月 23 日世界读书日），并可手动添加平台官方活动 | P1 | 机构确认年度节点清单 | 建议新增轻量对象 `CalendarEvent`：`event_id, name, start_date, end_date, source` |
++| A8 | 选题池与来源标记 | 热点榜、创作灵感 | 选题除 AI 建议外，允许运营人员手动加入从热点榜或活动页看到的灵感，标明来源链接；不批量抓取热点榜 | P1 | 无 | Topic 建议新增 `source_type`（`case_analysis / hotspot / manual`）与 `source_url` |
++| A9 | 选题验证结论回写 | 无直接对应（本项目特有） | Post 复盘后，在对应 Topic 上记录“已验证 / 未验证 / 不成立”及依据的 Post ID，使 H1–H3 这类假设形成闭环 | P0 | A2、A3 先落地；Plan 的 `topic_id` 与 `post_id` 必须填写 | Topic 建议新增 `validation_result`、`validation_post_ids` |
++| A10 | 评论抽样编码 | 评论管理 | 对每条试点作品人工抽样若干评论，按“捐赠渠道 / 资金用途 / 执行进度 / 情感支持 / 其他”计数后录入；只存分类计数，不存用户昵称与评论原文 | P1 | 张红确定编码规则；H1、H2 的验证指标依赖它 | 建议新增对象 `CommentCoding`：`post_id, sampled_count, category_counts, coded_at, coder_role` |
++| A11 | 合集 / 系列 | 合集管理 | Post 可标记所属系列（如“童行百书”“长期陪伴故事”），复盘时按系列查看表现 | P1 | 无 | Post 建议新增可空 `series` |
++| A12 | 每周运营目标 | 无直接对应 | 每个试点账号设定每周发布数等可控目标，总览显示完成进度；不设“月捐增长”类目标 | P1 | 机构确认目标 | 可放在 `ChannelSnapshot` 或独立配置，待定 |
++| A13 | 粉丝画像 | 粉丝数据（年龄、地域、兴趣分布） | 只记录后台给出的**汇总分布**截图或数字，用于判断是否触达新人群；不建立任何个人画像 | 暂缓 | 机构授权；确认汇总数据的存放边界 | 暂不设计 |
++| A14 | 开放平台自动同步 | 开放平台视频数据、粉丝数据接口 | 机构授权后由后端定时拉取 | 暂缓 | 企业开发者资质与应用审核、后端与 token 安全存储 | 暂不设计 |
++| A15 | 评论回复与私信 | 互动管理 | 不做，继续在平台内处理 | 不做 | 涉及用户个人信息与平台授权 | — |
++
++### 第 2 周最小可交付组合
++
++建议只在**一个试点账号**（抖音或 B站，由郭宇试点建议和机构决定）上做 A1 + A2 + A3 + A6 + A9。这五项能跑通“选题 → 审核 → 人工发布 → 导入 7 天数据 → 复盘结论回写选题”的完整一轮，正好对应 `week2_backlog.md` 中“与机构确认一个从选题到复盘的人工运营流程”。A4 需要至少 10 条作品，预计第 3 周才有足够样本。
++
++### 月捐结果的可靠取得方式（待机构确认）
++
++创作者中心不提供月捐数据。若机构希望知道哪个渠道带来了月捐，最低成本的可靠做法是：每个渠道使用不同的官方月捐入口（不同二维码或带渠道参数的官方链接），由月捐管理工具一侧统计各入口的新增人数，再按月导入本工作台。在此之前，传播分析页继续只展示传播指标，不计算转化率。
++
+ ## 页面字段需求（交李彦颜确认）
+ 
+ 以下是**前端使用需求和契约修改建议**，不是已批准的新字段。V0.1 的现有字段仍以 `contracts/data_dictionary.csv` 和 Schema 为准；黄小娟不会自行修改契约。请先确认字段语义及样例，再决定是否改 Schema、CSV 模板和 JSON 样例。
+@@ -83,3 +128,6 @@
+ 2. 账号详情所需的更新时间、账号状态枚举与真实来源字段。
+ 3. “目标受众”是 Topic 的正式字段、独立研究注释，还是首周暂不展示。
+ 4. 机构实际使用者、获准账号数据、各平台指标口径和第 2 周试点渠道。
++5. 试点账号后台实际能导出哪些指标（完播率、平均播放时长、流量来源、粉丝净增、主页访问），由有账号权限的运营人员截图确认后，李彦颜再决定 A2 的 Metric 字段。
++6. 观察窗口是否采用“发布后 24 小时 + 7 天”；发布前检查清单的具体条目和审核人角色。
++7. 机构是否愿意为各渠道设置不同的官方月捐入口，以便后续取得可靠的渠道月捐数据。
+diff --git a/docs/test_report.md b/docs/test_report.md
+index b803dde..62da5e9 100644
+--- a/docs/test_report.md
++++ b/docs/test_report.md
+@@ -59,3 +59,9 @@
+ ## 复测建议
+ 
+ 收到李彦颜确认的契约版本后，先运行 Schema 和引用校验，再以张红案例、郭宇账号样例复查列表与详情；浏览器逐页核查四个基础页面以及窄屏布局。
++
++## 2026-12-01 网页改进验证
++
++改动：选题证据可点击跳转到案例详情（`/cases?case=C002`，详情页反向显示“被以下选题引用”）；案例库按机构、发布账号属性筛选，按发布时间排序，评论数排序仅在选定单一机构后启用；账号页增加台账核实条（已核实 6 / 待核实 9 / 缺主页链接 9）与“只看需补齐”；运营日历增加月视图并预置 5 个公益节点；logo 与 favicon 改用 `BASE_URL`，支持子路径部署；新增 `src/vite-env.d.ts`。
++
++结果：`npm test` 6/6 通过；`npm run build` 通过；`vite build --base /qizhi/` 产物中 logo 路径为 `/qizhi/assets/...`。无头 Chromium 浏览器自动检查 15 项通过，控制台无错误（证据链接 11 个、跳转与返回、机构内评论排序 C001 居首、第三方个人筛选 3 条、未知案例 ID 提示、2027 年 9 月显示中华慈善日与 99 公益日、DEMO 计划出现在 12 月 2 日、DEMO 新增按钮保留）。截图：`screenshots/real-accounts-verify.png`、`real-topics-evidence.png`、`real-cases-filter.png`、`real-calendar-sep.png`、`demo-calendar.png`。
+diff --git a/docs/week2_backlog.md b/docs/week2_backlog.md
+index 3f7bc1f..0a02614 100644
+--- a/docs/week2_backlog.md
++++ b/docs/week2_backlog.md
+@@ -8,7 +8,15 @@
+ | P0 | 接入张红的真实公开案例并显示原始链接 | 来源链接、采集日期、使用边界齐全 |
+ | P0 | 接入李彦颜结构化 Topic 结果，建立证据案例跳转 | Topic Schema 与 `evidence_case_ids` 关联通过校验 |
+ | P0 | 与机构确认一个“从选题到复盘”的人工运营流程 | 使用者试跑，记录耗时与问题 |
++| P0 | 数据导入中心（A1）：CSV 上传、逐行校验、导入批次 | 契约 CSV 模板；试点账号后台导出样例 1 份 |
++| P0 | 单条作品复盘卡 + 24 小时 / 7 天观察窗口（A2、A3） | 运营人员截图确认后台可导出指标；李彦颜决定 Metric 新字段 |
++| P0 | 发布前检查清单与审核状态（A6） | 机构确认清单条目（未成年人信息、金额核对、官方月捐入口）与审核人角色 |
++| P0 | 选题验证结论回写（A9） | A2、A3 落地；Plan 填写 `topic_id` 与 `post_id` |
++| P1 | 账号周数据看板、公益节点日历、选题池来源、评论抽样编码、系列标记（A5、A7、A8、A10、A11） | 详见 `product_architecture.md`“参考抖音创作者中心的功能补充” |
+ | P1 | 计划状态编辑与持久化方案 | 数据保存位置、权限与责任人确定后实施 |
+ | P1 | 同平台历史内容表现比较 | 指标定义、采集时间与样本量足够 |
+ | P1 | 正式 API 接入与数据导入 | 李彦颜确认接口；获得机构授权 |
+ | 暂缓 | 自动发布、AI 宣传成品生成、月捐归因推断 | 超出首周；需单独评审授权和业务价值 |
++| 暂缓 | 粉丝汇总画像、开放平台自动同步（A13、A14） | 机构授权；企业开发者资质与后端 token 安全存储 |
++
++> 12-01 补充：第 2 周建议只在一个试点账号上做 A1 + A2 + A3 + A6 + A9，跑通一轮完整闭环；A4 同账号基线对比需至少 10 条作品，预计第 3 周启用。
+diff --git a/frontend/index.html b/frontend/index.html
+index 643a58c..9775f51 100644
+--- a/frontend/index.html
++++ b/frontend/index.html
+@@ -1 +1 @@
+-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><link rel="icon" href="/assets/qizhi-logo.png"/><title>齐志公益 · 运营工作台</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
++<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><link rel="icon" href="%BASE_URL%assets/qizhi-logo.png"/><title>齐志公益 · 运营工作台</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+diff --git a/frontend/src/App.tsx b/frontend/src/App.tsx
+index c248ddb..0a6ad81 100644
+--- a/frontend/src/App.tsx
++++ b/frontend/src/App.tsx
+@@ -1,5 +1,5 @@
+-import { createContext, useContext, useEffect, useState } from 'react';
+-import { NavLink, Route, Routes, Navigate, useLocation } from 'react-router-dom';
++import { createContext, useContext, useEffect, useRef, useState } from 'react';
++import { NavLink, Route, Routes, Navigate, useLocation, useSearchParams } from 'react-router-dom';
+ import { DATA_SOURCE_META, loadData, saveChannels } from './services/data';
+ import type { DataSource } from './services/data';
+ import type { Channel, ContractData } from './types/contract';
+@@ -15,6 +15,34 @@ const blank = (value: string | number | null | undefined) => value === null || v
+ const date = (value: string | null | undefined) => value ? value.slice(0, 10) : '暂无日期';
+ const statusText = (value?: string | null) => value === 'demo' ? 'DEMO' : value === 'public' ? '公开' : value === 'authorized' ? '获准' : '未标注';
+ const statusDetail = (value?: string | null) => value === 'demo' ? 'DEMO 演示' : value === 'public' ? '公开信息' : value === 'authorized' ? '获准数据' : '未标注';
++const LOGO_SRC = `${import.meta.env.BASE_URL}assets/qizhi-logo.png`;
++
++/** 台账核实情况：activity_status 为“待核实”或缺公开主页链接的账号需要郭宇补齐。 */
++const needsCheck = (c: Channel) => c.activity_status === '待核实';
++const missingUrl = (c: Channel) => !c.profile_url;
++function verifySummary(channels: Channel[]) {
++  return { total: channels.length, pending: channels.filter(needsCheck).length, noUrl: channels.filter(missingUrl).length };
++}
++
++/** 从案例 features 中的“发布账号：名称（属性）”读出账号属性，用于筛选；读不到时为“未标注”。 */
++function accountType(features: string | null | undefined): string {
++  const attr = features?.match(/发布账号：[^（(]*[（(]([^）)]*)[）)]/)?.[1] ?? '';
++  if (!attr) return '未标注';
++  if (attr.includes('第三方')) return attr.includes('媒体') ? '第三方媒体' : attr.includes('企业') ? '第三方企业' : '第三方个人';
++  if (attr.includes('官方')) return '机构官方';
++  if (attr.includes('项目')) return '官方项目';
++  return '其他认证';
++}
++
++/** 预置公益节点，仅作排期参考；年度清单待机构确认。月份从 1 开始。 */
++const CAUSE_EVENTS: { month: number; start: number; end: number; name: string }[] = [
++  { month: 4, start: 23, end: 23, name: '世界读书日' },
++  { month: 6, start: 1, end: 1, name: '六一儿童节' },
++  { month: 9, start: 5, end: 5, name: '中华慈善日' },
++  { month: 9, start: 7, end: 9, name: '99 公益日' },
++  { month: 12, start: 5, end: 5, name: '国际志愿者日' },
++];
++const pad = (n: number) => String(n).padStart(2, '0');
+ 
+ const SourceContext = createContext<{ source: DataSource; setSource: (source: DataSource) => void }>({
+   source: 'demo',
+@@ -62,7 +90,7 @@ function Overview({ data }: { data: ContractData }) {
+     <Header title="运营总览" subtitle={isReal ? '只读查看公开账号台账与案例；内容、计划与传播指标尚未导入。' : '集中查看账号、近期内容与待办。当前仅展示契约样例。'} action={<SourceBadge />} />
+     <div className="notice">{meta.note}</div>
+     {isReal ? <div className="stats">
+-      <Stat label="公开账号" value={data.channels.length} note="来源：V0.2 real_data/channels.csv" />
++      <Stat label="公开账号" value={data.channels.length} note={`待核实 ${verifySummary(data.channels).pending} · 缺主页链接 ${verifySummary(data.channels).noUrl}`} />
+       <Stat label="公开案例" value={data.cases.length} note="来源：V0.2 real_data/cases.csv" />
+       <Stat label="AI 选题" value={data.topics.length} note="离线最小验证，review_status=pending" />
+       <Stat label="传播指标" value={data.metrics.length} note="首轮未导入 Metric 记录" />
+@@ -99,12 +127,14 @@ function Accounts({ data, onSave }: { data: ContractData; onSave: (channels: Cha
+   const [query, setQuery] = useState('');
+   const [platform, setPlatform] = useState('');
+   const [status, setStatus] = useState('');
++  const [onlyIssues, setOnlyIssues] = useState(false);
+   const [selected, setSelected] = useState<Channel | null>(null);
+   const [editing, setEditing] = useState<Channel | null>(null);
+   const [form, setForm] = useState<Form>(emptyForm);
+   const [error, setError] = useState('');
+   const platforms = [...new Set(data.channels.map(c => c.platform))];
+-  const filtered = data.channels.filter(c => (!platform || c.platform === platform) && (!status || (c.activity_status ?? '') === status) && (!query || `${c.account_name} ${c.platform}`.toLowerCase().includes(query.trim().toLowerCase())));
++  const summary = verifySummary(data.channels);
++  const filtered = data.channels.filter(c => (!onlyIssues || needsCheck(c) || missingUrl(c)) && (!platform || c.platform === platform) && (!status || (c.activity_status ?? '') === status) && (!query || `${c.account_name} ${c.platform}`.toLowerCase().includes(query.trim().toLowerCase())));
+   const history = selected ? data.posts.filter(p => p.channel_id === selected.channel_id) : [];
+   const open = (channel: Channel | null) => {
+     setEditing(channel);
+@@ -127,14 +157,21 @@ function Accounts({ data, onSave }: { data: ContractData; onSave: (channels: Cha
+   return <>
+     <Header title="账号管理" subtitle={readOnly ? '只读查看 15 个公开账号台账；真实数据不在浏览器内修改。' : '维护平台账号台账；本地新增和编辑记录均标记为演示数据。'} action={<>{readOnly && <span className="small-tag">只读</span>}<SourceBadge />{!readOnly && <button className="primary" onClick={() => { open(null); (document.getElementById('account-dialog') as HTMLDialogElement).showModal(); }}>＋ 新增账号</button>}</>} />
+     <div className="notice">{readOnly ? '公开台账只读：数据状态为 public，账号更新时间与平台授权状态待确认；本页不会写入真实数据。' : '台账不代表已授权平台账号或已接入 API。页面修改仅保存在当前浏览器。'}</div>
++    <div className="verify-bar" aria-label="台账核实情况">
++      <span>台账核实：</span>
++      <b>已核实 {summary.total - summary.pending}</b>
++      <b className={summary.pending ? 'warn' : ''}>待核实 {summary.pending}</b>
++      <b className={summary.noUrl ? 'warn' : ''}>缺主页链接 {summary.noUrl}</b>
++      <label className="check"><input type="checkbox" checked={onlyIssues} onChange={e => setOnlyIssues(e.target.checked)} />只看需补齐</label>
++    </div>
+     <Panel title="账号列表" extra={<span className="muted">共 {filtered.length} 条</span>}>
+       <div className="filters">
+         <label>搜索账号<input value={query} onChange={e => setQuery(e.target.value)} placeholder="输入账号名称或平台" /></label>
+         <label>平台筛选<select value={platform} onChange={e => setPlatform(e.target.value)}><option value="">全部平台</option>{platforms.map(p => <option key={p}>{p}</option>)}</select></label>
+         <label>运营状态<select value={status} onChange={e => setStatus(e.target.value)}><option value="">全部状态</option>{[...new Set(data.channels.map(c => c.activity_status).filter((x): x is string => Boolean(x)))].map(s => <option key={s}>{s}</option>)}</select></label>
+-        <button className="secondary" onClick={() => { setQuery(''); setPlatform(''); setStatus(''); }}>清除筛选</button>
++        <button className="secondary" onClick={() => { setQuery(''); setPlatform(''); setStatus(''); setOnlyIssues(false); }}>清除筛选</button>
+       </div>
+-      {filtered.length ? <div className="table-wrap"><table><thead><tr><th>平台 / 账号</th><th>内容类型</th><th>运营状态</th><th>可得指标</th><th>来源</th><th>操作</th></tr></thead><tbody>{filtered.map(c => <tr key={c.channel_id}><td><b>{c.account_name}</b><small>{c.platform}</small></td><td>{blank(c.content_type)}</td><td>{blank(c.activity_status)}</td><td>{blank(c.available_metrics)}</td><td><span className="small-tag">{statusText(c.data_status)}</span></td><td><button className="link-button" onClick={() => setSelected(c)}>详情</button>{!readOnly && <button className="link-button" onClick={() => { open(c); (document.getElementById('account-dialog') as HTMLDialogElement).showModal(); }}>编辑</button>}</td></tr>)}</tbody></table></div> : <Empty text={readOnly ? '没有符合条件的公开账号。' : '没有符合条件的账号；可调整筛选或新增演示账号。'} />}
++      {filtered.length ? <div className="table-wrap"><table><thead><tr><th>平台 / 账号</th><th>内容类型</th><th>运营状态</th><th>可得指标</th><th>来源</th><th>操作</th></tr></thead><tbody>{filtered.map(c => <tr key={c.channel_id}><td><b>{c.account_name}</b><small>{c.platform}{missingUrl(c) && <span className="warn-tag">缺主页链接</span>}</small></td><td>{blank(c.content_type)}</td><td>{blank(c.activity_status)}</td><td>{blank(c.available_metrics)}</td><td><span className="small-tag">{statusText(c.data_status)}</span></td><td><button className="link-button" onClick={() => setSelected(c)}>详情</button>{!readOnly && <button className="link-button" onClick={() => { open(c); (document.getElementById('account-dialog') as HTMLDialogElement).showModal(); }}>编辑</button>}</td></tr>)}</tbody></table></div> : <Empty text={readOnly ? '没有符合条件的公开账号。' : '没有符合条件的账号；可调整筛选或新增演示账号。'} />}
+     </Panel>
+     {selected && <Panel title="账号详情" extra={<button className="link-button" onClick={() => setSelected(null)}>关闭</button>}>
+       <div className="detail-grid">
+@@ -158,11 +195,53 @@ function Accounts({ data, onSave }: { data: ContractData; onSave: (channels: Cha
+   </>;
+ }
+ 
++function MonthView({ data }: { data: ContractData }) {
++  const firstPlan = [...data.plans].map(p => p.scheduled_at).filter((x): x is string => Boolean(x)).sort()[0];
++  const today = new Date();
++  const [cursor, setCursor] = useState(() => {
++    const base = firstPlan ? new Date(`${firstPlan.slice(0, 10)}T00:00:00`) : today;
++    return { y: base.getFullYear(), m: base.getMonth() + 1 };
++  });
++  const { y, m } = cursor;
++  const days = new Date(y, m, 0).getDate();
++  const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7; // 周一为一周第一天
++  const prefix = `${y}-${pad(m)}-`;
++  const todayKey = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
++  const move = (step: number) => setCursor(({ y: cy, m: cm }) => {
++    const n = cm + step;
++    return n < 1 ? { y: cy - 1, m: 12 } : n > 12 ? { y: cy + 1, m: 1 } : { y: cy, m: n };
++  });
++  const cells: (number | null)[] = [...Array(lead).fill(null), ...Array.from({ length: days }, (_, i) => i + 1)];
++  while (cells.length % 7) cells.push(null);
++  return <Panel title={`${y} 年 ${m} 月`} extra={<div className="month-nav">
++    <button className="secondary" onClick={() => move(-1)} aria-label="上个月">‹ 上月</button>
++    <button className="secondary" onClick={() => setCursor({ y: today.getFullYear(), m: today.getMonth() + 1 })}>本月</button>
++    <button className="secondary" onClick={() => move(1)} aria-label="下个月">下月 ›</button>
++  </div>}>
++    <div className="month-grid" role="grid" aria-label={`${y} 年 ${m} 月运营日历`}>
++      {['一', '二', '三', '四', '五', '六', '日'].map(d => <div key={d} className="month-head" role="columnheader">周{d}</div>)}
++      {cells.map((day, i) => {
++        if (day === null) return <div key={`b${i}`} className="month-cell blank" />;
++        const key = `${prefix}${pad(day)}`;
++        const plans = data.plans.filter(p => p.scheduled_at?.slice(0, 10) === key);
++        const events = CAUSE_EVENTS.filter(e => e.month === m && day >= e.start && day <= e.end);
++        return <div key={key} className={`month-cell${key === todayKey ? ' today' : ''}`} role="gridcell">
++          <span className="month-day">{day}</span>
++          {events.map(e => <span key={e.name} className="cause-event">{e.name}</span>)}
++          {plans.map(p => <span key={p.plan_id} className="plan-chip" title={`${p.plan_title} · ${blank(p.status)}`}>{p.plan_title}</span>)}
++        </div>;
++      })}
++    </div>
++    <p className="muted">橙色为预置公益节点（世界读书日、六一、中华慈善日、99 公益日、国际志愿者日），仅作排期参考，年度清单待机构确认；蓝色为运营计划。</p>
++  </Panel>;
++}
++
+ function Calendar({ data }: { data: ContractData }) {
+   const { source } = useSource();
+   const isReal = source === 'real';
+   return <>
+-    <Header title="运营日历" subtitle={isReal ? '真实数据首轮未含 Plan 记录；接入运营计划后在此展示。' : '按计划日期查看选题与发布状态；首周提供计划列表。'} action={<SourceBadge />} />
++    <Header title="运营日历" subtitle={isReal ? '真实数据首轮未含 Plan 记录；月视图仅显示预置公益节点。' : '按月查看计划与公益节点；下方为计划列表。'} action={<SourceBadge />} />
++    <MonthView data={data} />
+     <Panel title="计划记录">{data.plans.length ? <div className="rows">{data.plans.map(p => <div className="row" key={p.plan_id}><span className="date-box">{date(p.scheduled_at)}</span><div className="row-main"><b>{p.plan_title}</b><small>{blank(data.channels.find(c => c.channel_id === p.channel_id)?.account_name)} · 负责人：{blank(p.owner_role)}</small></div><span className="small-tag">{blank(p.status)}</span></div>)}</div> : <Empty text={isReal ? '真实数据首轮未含 Plan 记录。' : '暂无计划记录'} />}</Panel>
+   </>;
+ }
+@@ -170,14 +249,37 @@ function Calendar({ data }: { data: ContractData }) {
+ function Cases({ data }: { data: ContractData }) {
+   const { source } = useSource();
+   const isReal = source === 'real';
+-  const [selected, setSelected] = useState<string | null>(null);
++  const [params, setParams] = useSearchParams();
++  const selected = params.get('case');
++  const setSelected = (id: string | null) => setParams(id ? { case: id } : {}, { replace: false });
++  const [org, setOrg] = useState('');
++  const [acct, setAcct] = useState('');
++  const [sort, setSort] = useState<'default' | 'comments' | 'date'>('default');
++  const detailRef = useRef<HTMLDivElement>(null);
++  const citedBy = (id: string) => data.topics.filter(t => t.evidence_case_ids.includes(id));
+   const current = data.cases.find(c => c.case_id === selected);
++  useEffect(() => { if (current) detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [current]);
++  const orgs = [...new Set(data.cases.map(c => c.organization).filter((x): x is string => Boolean(x)))];
++  const accts = [...new Set(data.cases.map(c => accountType(c.features)))];
++  const list = data.cases.filter(c => (!org || c.organization === org) && (!acct || accountType(c.features) === acct));
++  // 评论数排序只在单一机构内启用，避免跨账号比较绝对数；未知值排在最后。
++  const sorted = sort === 'comments' && org
++    ? [...list].sort((a, b) => (b.comments ?? -1) - (a.comments ?? -1))
++    : sort === 'date' ? [...list].sort((a, b) => (b.publish_time ?? '').localeCompare(a.publish_time ?? '')) : list;
+   return <>
+     <Header title="公益案例库" subtitle={isReal ? '15 条公开抖音案例，均保留来源链接与采集日期；指标为页面可见值。' : '案例列表和详情布局；真实案例由研究负责人后续提供。'} action={<SourceBadge />} />
+-    <Panel title="参考案例">
+-      {data.cases.length ? <div className="rows">{data.cases.map(c => <button className="row row-button" key={c.case_id} onClick={() => setSelected(c.case_id)}><span className="platform-mark">案</span><span className="row-main"><b>{c.title}</b><small>{c.organization} · {c.platform} · {blank(c.topic)}</small></span><span className="small-tag">{statusText(c.data_status)}</span><span className="text-link">查看详情 →</span></button>)}</div> : <Empty text="暂无案例" />}
++    <Panel title="参考案例" extra={<span className="muted">共 {sorted.length} 条</span>}>
++      <div className="filters">
++        <label>机构<select value={org} onChange={e => setOrg(e.target.value)}><option value="">全部机构</option>{orgs.map(o => <option key={o}>{o}</option>)}</select></label>
++        <label>发布账号属性<select value={acct} onChange={e => setAcct(e.target.value)}><option value="">全部属性</option>{accts.map(a => <option key={a}>{a}</option>)}</select></label>
++        <label>排序<select value={sort} onChange={e => setSort(e.target.value as typeof sort)}><option value="default">默认（案例编号）</option><option value="date">发布时间（新→旧）</option><option value="comments" disabled={!org}>评论数（需先选机构）</option></select></label>
++        <button className="secondary" onClick={() => { setOrg(''); setAcct(''); setSort('default'); }}>清除筛选</button>
++      </div>
++      {sort === 'comments' && !org && <p className="muted">评论数排序仅在选定单一机构后生效，不跨账号比较。</p>}
++      {sorted.length ? <div className="rows">{sorted.map(c => <button className={`row row-button${c.case_id === selected ? ' row-active' : ''}`} key={c.case_id} onClick={() => setSelected(c.case_id)}><span className="platform-mark">{c.case_id}</span><span className="row-main"><b>{c.title}</b><small>{c.organization} · {accountType(c.features)} · {blank(c.topic)} · 评论 {blank(c.comments)}</small></span><span className="small-tag">{statusText(c.data_status)}</span><span className="text-link">查看详情 →</span></button>)}</div> : <Empty text="没有符合条件的案例" />}
+     </Panel>
+-    {current && <Panel title="案例详情" extra={<button className="link-button" onClick={() => setSelected(null)}>关闭</button>}>
++    {selected && !current && <div className="error" role="alert">未找到案例 {selected}，可能不属于当前数据源。</div>}
++    {current && <div ref={detailRef}><Panel title={`案例详情 · ${current.case_id}`} extra={<button className="link-button" onClick={() => setSelected(null)}>关闭</button>}>
+       <p>{blank(current.summary)}</p>
+       <div className="detail-grid">
+         <div><span>机构</span><b>{blank(current.organization)}</b></div>
+@@ -197,7 +299,8 @@ function Cases({ data }: { data: ContractData }) {
+       {current.features && <p className="muted">传播特征：{current.features}</p>}
+       {current.reference_value && <p className="muted">参考价值：{current.reference_value}</p>}
+       {current.source_url ? <a className="text-link" href={current.source_url} target="_blank" rel="noreferrer">打开原文链接 →</a> : <p className="muted">无公开原文链接。</p>}
+-    </Panel>}
++      {citedBy(current.case_id).length > 0 && <p className="muted">被以下选题引用：{citedBy(current.case_id).map(t => <NavLink key={t.topic_id} className="text-link evidence-link" to="/topics">{t.topic_title}</NavLink>)}</p>}
++    </Panel></div>}
+   </>;
+ }
+ 
+@@ -205,10 +308,12 @@ function Topics({ data }: { data: ContractData }) {
+   const { source } = useSource();
+   const isReal = source === 'real';
+   const caseById = new Map(data.cases.map(c => [c.case_id, c]));
+-  const evidence = (ids: string[]) => ids.map(id => {
++  const evidence = (ids: string[]) => ids.length ? <span className="evidence-list">{ids.map(id => {
+     const item = caseById.get(id);
+-    return item ? `${id}《${item.title}》` : id;
+-  }).join('；') || '暂无数据';
++    return item
++      ? <NavLink key={id} className="text-link evidence-link" to={`/cases?case=${encodeURIComponent(id)}`} title={item.title}>{id}《{item.title.length > 18 ? `${item.title.slice(0, 18)}…` : item.title}》</NavLink>
++      : <span key={id} className="warn-tag">{id}（案例库中不存在）</span>;
++  })}</span> : '暂无数据';
+   return <>
+     <Header title="AI 分析与选题" subtitle={isReal ? '李彦颜 V0.2 离线最小验证输出（3 条）；证据与局限待张红复核，review_status 均为 pending。' : '仅展示结构化选题样例；真实分析由接口负责人交接。'} action={<SourceBadge />} />
+     {data.topics.length ? data.topics.map(t => <Panel key={t.topic_id} title={t.topic_title} extra={<><span className="small-tag">审核：{t.review_status}</span> <span className="small-tag">{statusText(t.data_status)}</span></>}>
+@@ -266,7 +371,7 @@ export default function App() {
+   return <SourceContext.Provider value={{ source, setSource }}>
+     <div className="shell">
+       <aside className="sidebar">
+-        <div className="brand"><img src="/assets/qizhi-logo.png" alt="齐志社工中心标志" /><span className="brand-subtitle">AI 运营工作台</span></div>
++        <div className="brand"><img src={LOGO_SRC} alt="齐志社工中心标志" /><span className="brand-subtitle">AI 运营工作台</span></div>
+         <div className="nav-caption">工作空间</div>
+         <nav aria-label="主导航">{nav.map(([path, title, number]) => <NavLink key={path} to={path} end={path === '/'} className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}><span>{number}</span>{title}</NavLink>)}</nav>
+         <div className="source-switch" role="group" aria-label="数据源切换">
+diff --git a/frontend/src/mock/real/cases.json b/frontend/src/mock/real/cases.json
+index 806aafa..0ceea7b 100644
+--- a/frontend/src/mock/real/cases.json
++++ b/frontend/src/mock/real/cases.json
+@@ -1,302 +1,302 @@
+-[
+-  {
+-    "case_id": "C001",
+-    "organization": "中华少年儿童慈善救助基金会",
+-    "platform": "抖音",
+-    "title": "关爱女童，我们在行动，希望每个女童都能被温柔以待，拥有美好未来 #益起呵护未来 #dou爱公益日 #守护女童的健康未来 @中华儿慈会健康未来",
+-    "source_url": "https://www.douyin.com/video/7275234743627615549",
+-    "publish_time": "2023-09-05T15:06",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长",
+-    "content_type": "短视频",
+-    "summary": "第三方账号发布的女童保护倡导内容，@中华儿慈会健康未来；未确认发布者与机构官方账号的关系。",
+-    "views": null,
+-    "reads": null,
+-    "likes": null,
+-    "comments": 347,
+-    "shares": 177,
+-    "features": "发布账号：兰研许晓兰（第三方）；点赞页面显示1.7万，未换算为精确整数，CSV留空；收藏961不纳入shares。",
+-    "reference_value": "可研究女童保护议题如何通过公益日话题和@机构账号进行传播；评论量较高但发布者体量较大，不能归因于内容质量。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C002",
+-    "organization": "中国儿童少年基金会",
+-    "platform": "抖音",
+-    "title": "青年演员白鹿向中国儿童少年基金会捐赠30万元，用于为河北涿州地区的受灾儿童及家庭提供1000套应急救灾包。",
+-    "source_url": "https://www.douyin.com/note/7263728917608008994",
+-    "publish_time": "2023-08-05T14:58:07",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长",
+-    "content_type": "图文笔记",
+-    "summary": "第三方图文内容转述白鹿通过中国儿童少年基金会捐赠30万元、支持1000套应急救灾包，并提及首批500套已发往涿州。",
+-    "views": null,
+-    "reads": null,
+-    "likes": 292,
+-    "comments": 11,
+-    "shares": 10,
+-    "features": "发布账号：奶油橘子喵（第三方）；页面无独立标题，title取正文首句；收藏13不纳入shares。",
+-    "reference_value": "可用于观察明星捐赠信息在第三方账号中的转述方式，以及金额、物资数量和执行进度对信息可信度的作用。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C003",
+-    "organization": "深圳市罗湖区艺启梦想公益服务中心",
+-    "platform": "抖音",
+-    "title": "第5次上榜！这个月影响力的名次又上升了！",
+-    "source_url": "https://www.douyin.com/note/7472225986910686527",
+-    "publish_time": "2025-02-17T11:36:18",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "教育公益；志愿服务",
+-    "content_type": "图文笔记",
+-    "summary": "艺启梦想公益项目“乡村孩子的美育课”第5次登上字节跳动公益平台公益项目影响力月榜，内容感谢爱心伙伴并强调持续记录公益历程。",
+-    "views": null,
+-    "reads": null,
+-    "likes": 8,
+-    "comments": 0,
+-    "shares": null,
+-    "features": "发布账号：艺启梦想公益在行动（认证账号，备选样本）；评论区显示0；分享无可见数字，留空；收藏1不纳入shares。",
+-    "reference_value": "作为低互动普通样本，可用于分析榜单叙事、项目背书与团队感谢语的信息结构；机构不在用户给定三家机构清单内。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C004",
+-    "organization": "中国儿童少年基金会",
+-    "platform": "抖音",
+-    "title": "#白鹿资助88名灾区女生小学生活费用 近日，北京密云地区发生洪涝，许多家庭遭受了严重的损失，导致部分学生面临生活和学习上的困难。",
+-    "source_url": "https://www.douyin.com/video/7533143384182082854",
+-    "publish_time": "2025-07-31T15:23",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长",
+-    "content_type": "短视频",
+-    "summary": "荔枝新闻转述白鹿携手中国儿童少年基金会资助88名受灾地区女生的小学生活费用，并回顾此前应急物资调配。",
+-    "views": null,
+-    "reads": null,
+-    "likes": 1964,
+-    "comments": 67,
+-    "shares": 115,
+-    "features": "发布账号：荔枝新闻（认证媒体，第三方）；收藏87不纳入shares。",
+-    "reference_value": "可用于观察紧急事件中的明星联动、受益人数和资金用途如何形成较完整的新闻叙事。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C005",
+-    "organization": "中国儿童少年基金会",
+-    "platform": "抖音",
+-    "title": "《崩坏：星穹铁道》公益第二卷：「当一颗星照亮夜空」",
+-    "source_url": "https://www.douyin.com/video/7663399248007826731",
+-    "publish_time": "2026-07-18T12:00",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长；教育公益",
+-    "content_type": "短视频",
+-    "summary": "游戏官方账号公布向中国儿童少年基金会捐赠115万元，为300余名困境儿童发放关爱金，并开展50余场科技教育与美育主题活动，项目将惠及2000余名儿童。",
+-    "views": null,
+-    "reads": null,
+-    "likes": null,
+-    "comments": 7303,
+-    "shares": null,
+-    "features": "发布账号：崩坏星穹铁道（认证企业账号，第三方）；点赞显示24.5万、分享显示3.1万，均为缩写，未换算，CSV留空；收藏2.1万不纳入shares。",
+-    "reference_value": "高评论样本，可用于研究企业游戏账号如何将捐赠金额、活动场次和覆盖人数转化为项目叙事；不能把高互动简单归因于公益主题。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C006",
+-    "organization": "中国儿童少年基金会",
+-    "platform": "抖音",
+-    "title": "昨晚刀郎老师线上演唱会直播+回放的最后数据来啦！",
+-    "source_url": "https://www.douyin.com/note/7409071834278235430",
+-    "publish_time": "2024-08-31T07:03:14",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长",
+-    "content_type": "图文笔记",
+-    "summary": "第三方账号称刀郎线上演唱会直播期间打赏收入全部捐赠给中国儿童少年基金会“守护新疆儿童成长”项目，并列出直播观看与点赞数据。",
+-    "views": null,
+-    "reads": null,
+-    "likes": 6631,
+-    "comments": 813,
+-    "shares": 302,
+-    "features": "发布账号：蘭⁶²²（第三方）；页面无独立标题，title取正文首句；收藏320不纳入shares。",
+-    "reference_value": "高评论样本，可用于分析大型文娱事件与公益捐赠结合时的讨论触发点；文中直播数据未独立核实，仅作为帖子自述保留。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C007",
+-    "organization": "儿童发展专项基金",
+-    "platform": "抖音",
+-    "title": "2022年儿童发展专项基金在山西、四川、广西等18个省开展了发放营养包、女童卫生包、助学金活动",
+-    "source_url": "https://www.douyin.com/video/7195112327677578551",
+-    "publish_time": "2023-02-01T17:10",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长",
+-    "content_type": "短视频",
+-    "summary": "儿童发展专项基金汇报2022年在18省开展营养包、女童卫生包和助学金活动，以及科学喂养、卫生与感恩励志课程，并列出年度受益人数。",
+-    "views": null,
+-    "reads": null,
+-    "likes": 68,
+-    "comments": 20,
+-    "shares": 8,
+-    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏7不纳入shares。",
+-    "reference_value": "适合研究年度成果汇报中的地域、项目类型和受益人数表达，可作为项目账号的普通互动基线。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C008",
+-    "organization": "儿童发展专项基金",
+-    "platform": "抖音",
+-    "title": "改善偏远地区儿童营养，助其健康成长。@中华儿慈会 #dou爱公益日 #益起呵护未来",
+-    "source_url": "https://www.douyin.com/video/7275238942960553252",
+-    "publish_time": "2023-09-05T15:23",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长",
+-    "content_type": "短视频",
+-    "summary": "儿童发展专项基金以简短口号倡导改善偏远地区儿童营养，并使用公益日话题和@中华儿慈会。",
+-    "views": null,
+-    "reads": null,
+-    "likes": 1911,
+-    "comments": 24,
+-    "shares": 7,
+-    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏12不纳入shares。",
+-    "reference_value": "可与C001对照，观察同一公益日话题下不同账号基础和内容完整度对应的互动差异。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C009",
+-    "organization": "儿童发展专项基金",
+-    "platform": "抖音",
+-    "title": "从初中到大学，一路看着俊彤成长起来……",
+-    "source_url": "https://www.douyin.com/video/7132001970868456711",
+-    "publish_time": "2022-08-15T15:30",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长；志愿服务",
+-    "content_type": "短视频",
+-    "summary": "以一位受助学生从初中到大学的成长为主线，穿插志愿者对2019年爱心晚会的回忆，强调长期陪伴与正能量回忆。",
+-    "views": null,
+-    "reads": null,
+-    "likes": 176,
+-    "comments": 10,
+-    "shares": 10,
+-    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏18不纳入shares；不收录受益人更多身份细节。",
+-    "reference_value": "适合研究纵向成长故事与志愿者记忆如何表达长期陪伴；互动不高，但提供了项目叙事的深度样本。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C010",
+-    "organization": "儿童发展专项基金",
+-    "platform": "抖音",
+-    "title": "还记得第一次见薇薇的时候，她想当一名研究心理学犯罪的人民警察",
+-    "source_url": "https://www.douyin.com/video/7131283681162906917",
+-    "publish_time": "2022-08-13T17:03",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长；志愿服务",
+-    "content_type": "短视频",
+-    "summary": "以一位受助学生职业理想的变化为线索，从想成为警察转为学医，表达个人成长与公益助力的关系。",
+-    "views": null,
+-    "reads": null,
+-    "likes": 164,
+-    "comments": 10,
+-    "shares": 14,
+-    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏14不纳入shares；不收录受益人更多身份细节。",
+-    "reference_value": "可作为“理想变化＋长期陪伴”的普通样本，用于比较故事型内容与成果汇报型内容的表达差异。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C011",
+-    "organization": "儿童发展专项基金",
+-    "platform": "抖音",
+-    "title": "降低婴幼儿奶粉价格，减轻家庭养育负担 。#奶粉 #婴幼儿 #养育#两会代表委员有话说",
+-    "source_url": "https://www.douyin.com/video/7073675678620732705",
+-    "publish_time": "2022-03-11T11:14",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长",
+-    "content_type": "短视频",
+-    "summary": "围绕降低婴幼儿奶粉价格、减轻家庭养育负担展开政策倡导，使用两会相关话题标签。",
+-    "views": null,
+-    "reads": null,
+-    "likes": 147,
+-    "comments": 16,
+-    "shares": 28,
+-    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏10不纳入shares。",
+-    "reference_value": "可作为项目账号从直接救助转向政策倡导的样本，观察家庭养育压力议题如何借助两会语境传播。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C012",
+-    "organization": "中华少年儿童慈善救助基金会",
+-    "platform": "抖音",
+-    "title": "中华慈善日·益起呵护未来 主题公益活动圆满举行",
+-    "source_url": "https://www.douyin.com/video/7683462535038684456",
+-    "publish_time": "2026-09-09T17:18",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长；志愿服务",
+-    "content_type": "短视频",
+-    "summary": "中华儿慈会在北京莲花池公园举办中华慈善日主题活动，通过节目表演、公益健步走和趣味体验传播慈善理念，并联合专项基金开展线上打卡。",
+-    "views": null,
+-    "reads": null,
+-    "likes": 10,
+-    "comments": 1,
+-    "shares": 2,
+-    "features": "发布账号：中华儿慈会（机构官方认证账号）；收藏无数字，留空；页面标注内容由AI生成。",
+-    "reference_value": "可用于研究官方账号如何把线下活动拆分为健步走、体验、线上打卡等参与场景；AI生成章节信息需与正文区分。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C013",
+-    "organization": "中华少年儿童慈善救助基金会",
+-    "platform": "抖音",
+-    "title": "爱在东方小志愿者来普法宣传啦 以法护航，以爱守护！",
+-    "source_url": "https://www.douyin.com/video/7681621101339807028",
+-    "publish_time": "2026-09-04T18:13",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长；志愿服务",
+-    "content_type": "短视频",
+-    "summary": "中华儿慈会“爱在东方法律援助计划”的小志愿者通过短剧解读新版未成年人保护法，涉及禁止校园欺凌、公共场所保护和司法特殊保护。",
+-    "views": null,
+-    "reads": null,
+-    "likes": 4,
+-    "comments": 0,
+-    "shares": null,
+-    "features": "发布账号：中华儿慈会（机构官方认证账号）；评论显示0；分享无可见数字，留空；收藏无数字；页面标注内容由AI生成。",
+-    "reference_value": "可作为志愿服务与未成年人保护结合的普通样本，观察官方账号如何用短剧和章节要点降低法律信息理解门槛。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C014",
+-    "organization": "中华少年儿童慈善救助基金会",
+-    "platform": "抖音",
+-    "title": "中华儿慈会“童行百书”诵读主题活动圆满举办 少年儿童心向党 诵读启智伴成长",
+-    "source_url": "https://www.douyin.com/video/7662566601572568355",
+-    "publish_time": "2026-07-15T09:52",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长；教育公益",
+-    "content_type": "短视频",
+-    "summary": "中华儿慈会“童行百书”诵读主题活动暨2026年东城区暑期关爱服务活动举办情况，以少年儿童诵读和阅读成长为主题。",
+-    "views": null,
+-    "reads": null,
+-    "likes": 5,
+-    "comments": 0,
+-    "shares": null,
+-    "features": "发布账号：中华儿慈会（机构官方认证账号）；评论显示0；分享无可见数字，留空；收藏1不纳入shares。",
+-    "reference_value": "可作为阅读教育公益活动记录的普通样本，与C015配套观察项目从启动会到诵读活动的传播链条。",
+-    "data_status": "public"
+-  },
+-  {
+-    "case_id": "C015",
+-    "organization": "中华少年儿童慈善救助基金会",
+-    "platform": "抖音",
+-    "title": "“童行百书”儿童阅读公益行动启动会圆满举行",
+-    "source_url": "https://www.douyin.com/video/7646707389156068623",
+-    "publish_time": "2026-06-02T16:10",
+-    "collected_at": "2026-11-30T00:00:00",
+-    "topic": "儿童成长；教育公益",
+-    "content_type": "短视频",
+-    "summary": "中华儿慈会启动“童行百书”儿童阅读公益行动，旨在让优质童书触手可及、弥合城乡儿童阅读差距，汇聚政府部门、教育界和公益组织嘉宾。",
+-    "views": null,
+-    "reads": null,
+-    "likes": 7,
+-    "comments": 0,
+-    "shares": null,
+-    "features": "发布账号：中华儿慈会（机构官方认证账号）；评论显示0；分享无可见数字，留空；收藏2不纳入shares。",
+-    "reference_value": "适合研究阅读公益项目的启动叙事、跨界参与和城乡儿童阅读桥梁定位；与C014构成同一项目的连续传播样本。",
+-    "data_status": "public"
+-  }
++[
++  {
++    "case_id": "C001",
++    "organization": "中华少年儿童慈善救助基金会",
++    "platform": "抖音",
++    "title": "关爱女童，我们在行动，希望每个女童都能被温柔以待，拥有美好未来 #益起呵护未来 #dou爱公益日 #守护女童的健康未来 @中华儿慈会健康未来",
++    "source_url": "https://www.douyin.com/video/7275234743627615549",
++    "publish_time": "2023-09-05T15:06",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "短视频",
++    "summary": "第三方账号发布的女童保护倡导内容，@中华儿慈会健康未来；未确认发布者与机构官方账号的关系。",
++    "views": null,
++    "reads": null,
++    "likes": null,
++    "comments": 347,
++    "shares": 177,
++    "features": "发布账号：兰研许晓兰（第三方）；点赞页面显示1.7万，未换算为精确整数，CSV留空；收藏961不纳入shares。",
++    "reference_value": "可研究女童保护议题如何通过公益日话题和@机构账号进行传播；评论量较高但发布者体量较大，不能归因于内容质量。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C002",
++    "organization": "中国儿童少年基金会",
++    "platform": "抖音",
++    "title": "青年演员白鹿向中国儿童少年基金会捐赠30万元，用于为河北涿州地区的受灾儿童及家庭提供1000套应急救灾包。",
++    "source_url": "https://www.douyin.com/note/7263728917608008994",
++    "publish_time": "2023-08-05T14:58:07",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "图文笔记",
++    "summary": "第三方图文内容转述白鹿通过中国儿童少年基金会捐赠30万元、支持1000套应急救灾包，并提及首批500套已发往涿州。",
++    "views": null,
++    "reads": null,
++    "likes": 292,
++    "comments": 11,
++    "shares": 10,
++    "features": "发布账号：奶油橘子喵（第三方）；页面无独立标题，title取正文首句；收藏13不纳入shares。",
++    "reference_value": "可用于观察明星捐赠信息在第三方账号中的转述方式，以及金额、物资数量和执行进度对信息可信度的作用。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C003",
++    "organization": "深圳市罗湖区艺启梦想公益服务中心",
++    "platform": "抖音",
++    "title": "第5次上榜！这个月影响力的名次又上升了！",
++    "source_url": "https://www.douyin.com/note/7472225986910686527",
++    "publish_time": "2025-02-17T11:36:18",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "教育公益；志愿服务",
++    "content_type": "图文笔记",
++    "summary": "艺启梦想公益项目“乡村孩子的美育课”第5次登上字节跳动公益平台公益项目影响力月榜，内容感谢爱心伙伴并强调持续记录公益历程。",
++    "views": null,
++    "reads": null,
++    "likes": 8,
++    "comments": 0,
++    "shares": null,
++    "features": "发布账号：艺启梦想公益在行动（认证账号，备选样本）；评论区显示0；分享无可见数字，留空；收藏1不纳入shares。",
++    "reference_value": "作为低互动普通样本，可用于分析榜单叙事、项目背书与团队感谢语的信息结构；机构不在用户给定三家机构清单内。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C004",
++    "organization": "中国儿童少年基金会",
++    "platform": "抖音",
++    "title": "#白鹿资助88名灾区女生小学生活费用 近日，北京密云地区发生洪涝，许多家庭遭受了严重的损失，导致部分学生面临生活和学习上的困难。",
++    "source_url": "https://www.douyin.com/video/7533143384182082854",
++    "publish_time": "2025-07-31T15:23",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "短视频",
++    "summary": "荔枝新闻转述白鹿携手中国儿童少年基金会资助88名受灾地区女生的小学生活费用，并回顾此前应急物资调配。",
++    "views": null,
++    "reads": null,
++    "likes": 1964,
++    "comments": 67,
++    "shares": 115,
++    "features": "发布账号：荔枝新闻（认证媒体，第三方）；收藏87不纳入shares。",
++    "reference_value": "可用于观察紧急事件中的明星联动、受益人数和资金用途如何形成较完整的新闻叙事。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C005",
++    "organization": "中国儿童少年基金会",
++    "platform": "抖音",
++    "title": "《崩坏：星穹铁道》公益第二卷：「当一颗星照亮夜空」",
++    "source_url": "https://www.douyin.com/video/7663399248007826731",
++    "publish_time": "2026-07-18T12:00",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；教育公益",
++    "content_type": "短视频",
++    "summary": "游戏官方账号公布向中国儿童少年基金会捐赠115万元，为300余名困境儿童发放关爱金，并开展50余场科技教育与美育主题活动，项目将惠及2000余名儿童。",
++    "views": null,
++    "reads": null,
++    "likes": null,
++    "comments": 7303,
++    "shares": null,
++    "features": "发布账号：崩坏星穹铁道（认证企业账号，第三方）；点赞显示24.5万、分享显示3.1万，均为缩写，未换算，CSV留空；收藏2.1万不纳入shares。",
++    "reference_value": "高评论样本，可用于研究企业游戏账号如何将捐赠金额、活动场次和覆盖人数转化为项目叙事；不能把高互动简单归因于公益主题。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C006",
++    "organization": "中国儿童少年基金会",
++    "platform": "抖音",
++    "title": "昨晚刀郎老师线上演唱会直播+回放的最后数据来啦！",
++    "source_url": "https://www.douyin.com/note/7409071834278235430",
++    "publish_time": "2024-08-31T07:03:14",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "图文笔记",
++    "summary": "第三方账号称刀郎线上演唱会直播期间打赏收入全部捐赠给中国儿童少年基金会“守护新疆儿童成长”项目，并列出直播观看与点赞数据。",
++    "views": null,
++    "reads": null,
++    "likes": 6631,
++    "comments": 813,
++    "shares": 302,
++    "features": "发布账号：蘭⁶²²（第三方）；页面无独立标题，title取正文首句；收藏320不纳入shares。",
++    "reference_value": "高评论样本，可用于分析大型文娱事件与公益捐赠结合时的讨论触发点；文中直播数据未独立核实，仅作为帖子自述保留。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C007",
++    "organization": "儿童发展专项基金",
++    "platform": "抖音",
++    "title": "2022年儿童发展专项基金在山西、四川、广西等18个省开展了发放营养包、女童卫生包、助学金活动",
++    "source_url": "https://www.douyin.com/video/7195112327677578551",
++    "publish_time": "2023-02-01T17:10",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "短视频",
++    "summary": "儿童发展专项基金汇报2022年在18省开展营养包、女童卫生包和助学金活动，以及科学喂养、卫生与感恩励志课程，并列出年度受益人数。",
++    "views": null,
++    "reads": null,
++    "likes": 68,
++    "comments": 20,
++    "shares": 8,
++    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏7不纳入shares。",
++    "reference_value": "适合研究年度成果汇报中的地域、项目类型和受益人数表达，可作为项目账号的普通互动基线。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C008",
++    "organization": "儿童发展专项基金",
++    "platform": "抖音",
++    "title": "改善偏远地区儿童营养，助其健康成长。@中华儿慈会 #dou爱公益日 #益起呵护未来",
++    "source_url": "https://www.douyin.com/video/7275238942960553252",
++    "publish_time": "2023-09-05T15:23",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "短视频",
++    "summary": "儿童发展专项基金以简短口号倡导改善偏远地区儿童营养，并使用公益日话题和@中华儿慈会。",
++    "views": null,
++    "reads": null,
++    "likes": 1911,
++    "comments": 24,
++    "shares": 7,
++    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏12不纳入shares。",
++    "reference_value": "可与C001对照，观察同一公益日话题下不同账号基础和内容完整度对应的互动差异。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C009",
++    "organization": "儿童发展专项基金",
++    "platform": "抖音",
++    "title": "从初中到大学，一路看着俊彤成长起来……",
++    "source_url": "https://www.douyin.com/video/7132001970868456711",
++    "publish_time": "2022-08-15T15:30",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；志愿服务",
++    "content_type": "短视频",
++    "summary": "以一位受助学生从初中到大学的成长为主线，穿插志愿者对2019年爱心晚会的回忆，强调长期陪伴与正能量回忆。",
++    "views": null,
++    "reads": null,
++    "likes": 176,
++    "comments": 10,
++    "shares": 10,
++    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏18不纳入shares；不收录受益人更多身份细节。",
++    "reference_value": "适合研究纵向成长故事与志愿者记忆如何表达长期陪伴；互动不高，但提供了项目叙事的深度样本。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C010",
++    "organization": "儿童发展专项基金",
++    "platform": "抖音",
++    "title": "还记得第一次见薇薇的时候，她想当一名研究心理学犯罪的人民警察",
++    "source_url": "https://www.douyin.com/video/7131283681162906917",
++    "publish_time": "2022-08-13T17:03",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；志愿服务",
++    "content_type": "短视频",
++    "summary": "以一位受助学生职业理想的变化为线索，从想成为警察转为学医，表达个人成长与公益助力的关系。",
++    "views": null,
++    "reads": null,
++    "likes": 164,
++    "comments": 10,
++    "shares": 14,
++    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏14不纳入shares；不收录受益人更多身份细节。",
++    "reference_value": "可作为“理想变化＋长期陪伴”的普通样本，用于比较故事型内容与成果汇报型内容的表达差异。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C011",
++    "organization": "儿童发展专项基金",
++    "platform": "抖音",
++    "title": "降低婴幼儿奶粉价格，减轻家庭养育负担 。#奶粉 #婴幼儿 #养育#两会代表委员有话说",
++    "source_url": "https://www.douyin.com/video/7073675678620732705",
++    "publish_time": "2022-03-11T11:14",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "短视频",
++    "summary": "围绕降低婴幼儿奶粉价格、减轻家庭养育负担展开政策倡导，使用两会相关话题标签。",
++    "views": null,
++    "reads": null,
++    "likes": 147,
++    "comments": 16,
++    "shares": 28,
++    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏10不纳入shares。",
++    "reference_value": "可作为项目账号从直接救助转向政策倡导的样本，观察家庭养育压力议题如何借助两会语境传播。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C012",
++    "organization": "中华少年儿童慈善救助基金会",
++    "platform": "抖音",
++    "title": "中华慈善日·益起呵护未来 主题公益活动圆满举行",
++    "source_url": "https://www.douyin.com/video/7683462535038684456",
++    "publish_time": "2026-09-09T17:18",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；志愿服务",
++    "content_type": "短视频",
++    "summary": "中华儿慈会在北京莲花池公园举办中华慈善日主题活动，通过节目表演、公益健步走和趣味体验传播慈善理念，并联合专项基金开展线上打卡。",
++    "views": null,
++    "reads": null,
++    "likes": 10,
++    "comments": 1,
++    "shares": 2,
++    "features": "发布账号：中华儿慈会（机构官方认证账号）；收藏无数字，留空；页面标注内容由AI生成。",
++    "reference_value": "可用于研究官方账号如何把线下活动拆分为健步走、体验、线上打卡等参与场景；AI生成章节信息需与正文区分。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C013",
++    "organization": "中华少年儿童慈善救助基金会",
++    "platform": "抖音",
++    "title": "爱在东方小志愿者来普法宣传啦 以法护航，以爱守护！",
++    "source_url": "https://www.douyin.com/video/7681621101339807028",
++    "publish_time": "2026-09-04T18:13",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；志愿服务",
++    "content_type": "短视频",
++    "summary": "中华儿慈会“爱在东方法律援助计划”的小志愿者通过短剧解读新版未成年人保护法，涉及禁止校园欺凌、公共场所保护和司法特殊保护。",
++    "views": null,
++    "reads": null,
++    "likes": 4,
++    "comments": 0,
++    "shares": null,
++    "features": "发布账号：中华儿慈会（机构官方认证账号）；评论显示0；分享无可见数字，留空；收藏无数字；页面标注内容由AI生成。",
++    "reference_value": "可作为志愿服务与未成年人保护结合的普通样本，观察官方账号如何用短剧和章节要点降低法律信息理解门槛。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C014",
++    "organization": "中华少年儿童慈善救助基金会",
++    "platform": "抖音",
++    "title": "中华儿慈会“童行百书”诵读主题活动圆满举办 少年儿童心向党 诵读启智伴成长",
++    "source_url": "https://www.douyin.com/video/7662566601572568355",
++    "publish_time": "2026-07-15T09:52",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；教育公益",
++    "content_type": "短视频",
++    "summary": "中华儿慈会“童行百书”诵读主题活动暨2026年东城区暑期关爱服务活动举办情况，以少年儿童诵读和阅读成长为主题。",
++    "views": null,
++    "reads": null,
++    "likes": 5,
++    "comments": 0,
++    "shares": null,
++    "features": "发布账号：中华儿慈会（机构官方认证账号）；评论显示0；分享无可见数字，留空；收藏1不纳入shares。",
++    "reference_value": "可作为阅读教育公益活动记录的普通样本，与C015配套观察项目从启动会到诵读活动的传播链条。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C015",
++    "organization": "中华少年儿童慈善救助基金会",
++    "platform": "抖音",
++    "title": "“童行百书”儿童阅读公益行动启动会圆满举行",
++    "source_url": "https://www.douyin.com/video/7646707389156068623",
++    "publish_time": "2026-06-02T16:10",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；教育公益",
++    "content_type": "短视频",
++    "summary": "中华儿慈会启动“童行百书”儿童阅读公益行动，旨在让优质童书触手可及、弥合城乡儿童阅读差距，汇聚政府部门、教育界和公益组织嘉宾。",
++    "views": null,
++    "reads": null,
++    "likes": 7,
++    "comments": 0,
++    "shares": null,
++    "features": "发布账号：中华儿慈会（机构官方认证账号）；评论显示0；分享无可见数字，留空；收藏2不纳入shares。",
++    "reference_value": "适合研究阅读公益项目的启动叙事、跨界参与和城乡儿童阅读桥梁定位；与C014构成同一项目的连续传播样本。",
++    "data_status": "public"
++  }
+ ]
+\ No newline at end of file
+diff --git a/frontend/src/mock/real/channels.json b/frontend/src/mock/real/channels.json
+index 1a81dc4..1515ef9 100644
+--- a/frontend/src/mock/real/channels.json
++++ b/frontend/src/mock/real/channels.json
+@@ -1,167 +1,167 @@
+-[
+-  {
+-    "channel_id": "GY_CHANNEL_001",
+-    "platform": "官方网站",
+-    "account_name": "广州公益网",
+-    "profile_url": "http://www.gongyi020.com",
+-    "content_type": "论坛/图文",
+-    "activity_status": "活跃",
+-    "available_metrics": "公开文章阅读与评论；具体统计口径待核实",
+-    "pilot_suggestion": null,
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_002",
+-    "platform": "手机APP",
+-    "account_name": "广州公益网",
+-    "profile_url": "https://sj.qq.com/appdetail/com.appbyme.app268666",
+-    "content_type": "图文/论坛",
+-    "activity_status": "待核实",
+-    "available_metrics": "公开网页无法核验；可得数据待核实",
+-    "pilot_suggestion": null,
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_003",
+-    "platform": "微信小程序",
+-    "account_name": "广州公益网",
+-    "profile_url": null,
+-    "content_type": "小程序",
+-    "activity_status": "待核实",
+-    "available_metrics": "需在微信内查看；公开网页不可得，待核实",
+-    "pilot_suggestion": null,
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_004",
+-    "platform": "微信服务号",
+-    "account_name": "齐志社会工作服务中心（qizhi115）",
+-    "profile_url": null,
+-    "content_type": "图文",
+-    "activity_status": "待核实",
+-    "available_metrics": "需微信内查看；公开网页不可得，待核实",
+-    "pilot_suggestion": null,
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_005",
+-    "platform": "微信订阅号",
+-    "account_name": "齐志社工中心（qizhi114）",
+-    "profile_url": null,
+-    "content_type": "图文",
+-    "activity_status": "待核实",
+-    "available_metrics": "需微信内查看；公开网页不可得，待核实",
+-    "pilot_suggestion": null,
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_006",
+-    "platform": "微信视频号",
+-    "account_name": "齐志公益",
+-    "profile_url": null,
+-    "content_type": "视频",
+-    "activity_status": "待核实",
+-    "available_metrics": "需微信内查看；公开网页不可得，待核实",
+-    "pilot_suggestion": null,
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_007",
+-    "platform": "抖音",
+-    "account_name": "齐志社工中心（qizhigongyi）",
+-    "profile_url": null,
+-    "content_type": "视频",
+-    "activity_status": "活跃",
+-    "available_metrics": "公开点赞、评论、分享；播放量不公开",
+-    "pilot_suggestion": "建议试点，理由见pilot_recommendation.md",
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_008",
+-    "platform": "哔哩哔哩",
+-    "account_name": "齐志公益",
+-    "profile_url": "https://space.bilibili.com/628100114",
+-    "content_type": "视频",
+-    "activity_status": "活跃",
+-    "available_metrics": "公开播放、点赞、弹幕、评论、粉丝数",
+-    "pilot_suggestion": "建议试点，理由见pilot_recommendation.md",
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_009",
+-    "platform": "小红书",
+-    "account_name": "齐志公益",
+-    "profile_url": null,
+-    "content_type": "图文/视频",
+-    "activity_status": "待核实",
+-    "available_metrics": "公开点赞、收藏、评论；部分需登录查看，主页链接待核实",
+-    "pilot_suggestion": null,
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_010",
+-    "platform": "微博",
+-    "account_name": "齐志社工中心",
+-    "profile_url": "https://weibo.com/u/1735871172",
+-    "content_type": "图文/视频",
+-    "activity_status": "活跃",
+-    "available_metrics": "公开粉丝、转发、评论、点赞；最近更新2026-08-18",
+-    "pilot_suggestion": null,
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_011",
+-    "platform": "百度号",
+-    "account_name": "齐志社工中心",
+-    "profile_url": null,
+-    "content_type": "图文",
+-    "activity_status": "待核实",
+-    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
+-    "pilot_suggestion": null,
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_012",
+-    "platform": "南方+",
+-    "account_name": "齐志社工中心",
+-    "profile_url": null,
+-    "content_type": "图文",
+-    "activity_status": "待核实",
+-    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
+-    "pilot_suggestion": null,
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_013",
+-    "platform": "今日头条",
+-    "account_name": "齐志社工中心",
+-    "profile_url": null,
+-    "content_type": "图文/视频",
+-    "activity_status": "待核实",
+-    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
+-    "pilot_suggestion": null,
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_014",
+-    "platform": "网易号",
+-    "account_name": "齐志社工中心",
+-    "profile_url": "https://c.m.163.com/news/sub/T1463032172353.html",
+-    "content_type": "图文",
+-    "activity_status": "活跃",
+-    "available_metrics": "公开阅读与评论；2026-08仍有更新",
+-    "pilot_suggestion": null,
+-    "data_status": "public"
+-  },
+-  {
+-    "channel_id": "GY_CHANNEL_015",
+-    "platform": "搜狐号",
+-    "account_name": "齐志社工中心",
+-    "profile_url": "https://m.sohu.com/media/424097",
+-    "content_type": "图文",
+-    "activity_status": "活跃",
+-    "available_metrics": "公开阅读与评论；2026-08仍有更新",
+-    "pilot_suggestion": null,
+-    "data_status": "public"
+-  }
++[
++  {
++    "channel_id": "GY_CHANNEL_001",
++    "platform": "官方网站",
++    "account_name": "广州公益网",
++    "profile_url": "http://www.gongyi020.com",
++    "content_type": "论坛/图文",
++    "activity_status": "活跃",
++    "available_metrics": "公开文章阅读与评论；具体统计口径待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_002",
++    "platform": "手机APP",
++    "account_name": "广州公益网",
++    "profile_url": "https://sj.qq.com/appdetail/com.appbyme.app268666",
++    "content_type": "图文/论坛",
++    "activity_status": "待核实",
++    "available_metrics": "公开网页无法核验；可得数据待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_003",
++    "platform": "微信小程序",
++    "account_name": "广州公益网",
++    "profile_url": null,
++    "content_type": "小程序",
++    "activity_status": "待核实",
++    "available_metrics": "需在微信内查看；公开网页不可得，待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_004",
++    "platform": "微信服务号",
++    "account_name": "齐志社会工作服务中心（qizhi115）",
++    "profile_url": null,
++    "content_type": "图文",
++    "activity_status": "待核实",
++    "available_metrics": "需微信内查看；公开网页不可得，待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_005",
++    "platform": "微信订阅号",
++    "account_name": "齐志社工中心（qizhi114）",
++    "profile_url": null,
++    "content_type": "图文",
++    "activity_status": "待核实",
++    "available_metrics": "需微信内查看；公开网页不可得，待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_006",
++    "platform": "微信视频号",
++    "account_name": "齐志公益",
++    "profile_url": null,
++    "content_type": "视频",
++    "activity_status": "待核实",
++    "available_metrics": "需微信内查看；公开网页不可得，待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_007",
++    "platform": "抖音",
++    "account_name": "齐志社工中心（qizhigongyi）",
++    "profile_url": null,
++    "content_type": "视频",
++    "activity_status": "活跃",
++    "available_metrics": "公开点赞、评论、分享；播放量不公开",
++    "pilot_suggestion": "建议试点，理由见pilot_recommendation.md",
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_008",
++    "platform": "哔哩哔哩",
++    "account_name": "齐志公益",
++    "profile_url": "https://space.bilibili.com/628100114",
++    "content_type": "视频",
++    "activity_status": "活跃",
++    "available_metrics": "公开播放、点赞、弹幕、评论、粉丝数",
++    "pilot_suggestion": "建议试点，理由见pilot_recommendation.md",
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_009",
++    "platform": "小红书",
++    "account_name": "齐志公益",
++    "profile_url": null,
++    "content_type": "图文/视频",
++    "activity_status": "待核实",
++    "available_metrics": "公开点赞、收藏、评论；部分需登录查看，主页链接待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_010",
++    "platform": "微博",
++    "account_name": "齐志社工中心",
++    "profile_url": "https://weibo.com/u/1735871172",
++    "content_type": "图文/视频",
++    "activity_status": "活跃",
++    "available_metrics": "公开粉丝、转发、评论、点赞；最近更新2026-08-18",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_011",
++    "platform": "百度号",
++    "account_name": "齐志社工中心",
++    "profile_url": null,
++    "content_type": "图文",
++    "activity_status": "待核实",
++    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_012",
++    "platform": "南方+",
++    "account_name": "齐志社工中心",
++    "profile_url": null,
++    "content_type": "图文",
++    "activity_status": "待核实",
++    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_013",
++    "platform": "今日头条",
++    "account_name": "齐志社工中心",
++    "profile_url": null,
++    "content_type": "图文/视频",
++    "activity_status": "待核实",
++    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_014",
++    "platform": "网易号",
++    "account_name": "齐志社工中心",
++    "profile_url": "https://c.m.163.com/news/sub/T1463032172353.html",
++    "content_type": "图文",
++    "activity_status": "活跃",
++    "available_metrics": "公开阅读与评论；2026-08仍有更新",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_015",
++    "platform": "搜狐号",
++    "account_name": "齐志社工中心",
++    "profile_url": "https://m.sohu.com/media/424097",
++    "content_type": "图文",
++    "activity_status": "活跃",
++    "available_metrics": "公开阅读与评论；2026-08仍有更新",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  }
+ ]
+\ No newline at end of file
+diff --git a/frontend/src/style.css b/frontend/src/style.css
+index 693125d..0cd9bc8 100644
+--- a/frontend/src/style.css
++++ b/frontend/src/style.css
+@@ -38,3 +38,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
+ .case-metrics span{display:block;font-size:10px;color:#7d8b81;margin-bottom:4px}
+ .case-metrics b{font-size:15px;font-weight:600}
+ @media(max-width:700px){.source-switch{display:flex;flex-wrap:wrap;align-items:center;margin-top:10px;padding:8px}.source-switch-label{margin:0 4px 0 0}.source-switch button{padding:6px 8px}.case-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
++
++/* 12-01：台账核实条、案例筛选、证据跳转、运营日历月视图 */
++.verify-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 16px;padding:10px 14px;background:#fff;border:1px solid #e1e7e3;border-radius:9px;font-size:13px}
++.verify-bar b{font-weight:600}
++.verify-bar .warn,.warn-tag{color:#a34a0b}
++.verify-bar .check{display:flex;align-items:center;gap:6px;margin-left:auto;cursor:pointer}
++.warn-tag{display:inline-block;margin-left:6px;padding:1px 6px;font-size:11px;background:#fff2e7;border:1px solid #f4d3b4;border-radius:99px}
++.row-active{outline:2px solid #0094dd;outline-offset:-2px}
++.evidence-list{display:flex;flex-wrap:wrap;gap:4px 10px}
++.evidence-link{margin-right:8px}
++.month-nav{display:flex;gap:6px}
++.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
++.month-head{font-size:12px;color:#6a7a70;text-align:center;padding:4px 0}
++.month-cell{min-height:78px;padding:6px;background:#fff;border:1px solid #e6ebe7;border-radius:6px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
++.month-cell.blank{background:transparent;border-color:transparent}
++.month-cell.today{border-color:#0094dd;box-shadow:inset 0 0 0 1px #0094dd}
++.month-day{font-size:12px;color:#5d6c63}
++.cause-event,.plan-chip{font-size:11px;line-height:1.35;padding:2px 5px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.cause-event{background:#fff2e7;color:#a34a0b}
++.plan-chip{background:#e9f3f8;color:#006593}
+diff --git a/frontend/src/vite-env.d.ts b/frontend/src/vite-env.d.ts
+new file mode 100755
+index 0000000..11f02fe
+--- /dev/null
++++ b/frontend/src/vite-env.d.ts
+@@ -0,0 +1 @@
++/// <reference types="vite/client" />

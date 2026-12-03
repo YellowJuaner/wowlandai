@@ -1,0 +1,27 @@
+id,module,feature,priority,week1_status,input,output,owner_or_dependency
+HXJ-01,运营总览,六类对象摘要与近期记录,P0,重点实现,Channel|Post|Plan|Metric,账号数|近期内容|待办|数据状态,黄小娟
+HXJ-02,账号管理,列表搜索平台筛选,P0,重点实现,Channel,筛选后的账号列表,黄小娟
+HXJ-03,账号管理,新增编辑详情与历史入口,P0,重点实现,Channel|Post,本地演示态及详情,黄小娟
+HXJ-04,运营日历,计划基础展示,P0,基础页面,Plan|Channel|Topic,计划日期与状态,黄小娟
+HXJ-05,公益案例库,案例列表与详情,P0,基础页面,Case,案例及来源,张红数据待交接
+HXJ-06,AI分析与选题,结构化建议展示,P0,基础页面,Topic|Case,建议依据与局限,李彦颜结果待交接
+HXJ-07,传播效果分析,原始指标与口径展示,P0,基础页面,Metric|Post|Channel,同平台传播概况,李彦颜契约待确认
+HXJ-08,数据层,统一JSON样例与DEMO标识,P0,实现,contracts/examples/*.json,可替换的数据访问接口,李彦颜统一契约
+HXJ-09,自动发布,平台授权后发布,P1,未实现,授权与正式API,发布结果,待后续评审
+HXJ-10,内容生成,AI文案脚本视频,P1,未实现,独立内容产线,宣传成品,待后续评审
+A1,数据导入,CSV导入校验与导入批次,P0,已原型（DEMO扩展层）,契约CSV模板|试点账号后台导出,入库记录|校验错误清单|导入批次,李彦颜确认导入批次字段
+A2,传播效果分析,单条作品复盘卡,P0,已原型（DEMO扩展层）,Post|Metric,固定窗口指标|复盘结论,试点账号后台导出；李彦颜确认Metric新字段
+A3,传播效果分析,24小时与7天固定观察窗口,P0,已原型（DEMO扩展层）,Metric,同账号可比指标,运营人员按时点录入；Metric window字段
+A4,传播效果分析,同账号基线对比,P0,已原型（DEMO扩展层）,Post|Metric,高于/接近/低于基线,同账号至少10条带窗口指标的Post
+A5,运营总览,账号周数据看板,P1,已原型（DEMO扩展层）,ChannelSnapshot,本周发布数|粉丝净增|总播放,每周账号快照；李彦颜确认新对象
+A6,运营日历,发布前检查清单与审核状态,P0,已原型（DEMO扩展层）,Plan,审核状态|已完成检查项,机构确认清单条目与审核人角色
+A7,运营日历,公益节点月周视图,P1,已原型（月视图与预置节点）,Plan|CalendarEvent,日历视图|公益节点,机构确认年度节点
+A8,AI分析与选题,选题池与来源标记,P1,未实现,Topic,带来源的选题池,Topic source_type字段
+A9,AI分析与选题,选题验证结论回写,P0,已原型（DEMO扩展层）,Topic|Plan|Post|Metric,假设已验证/未验证/不成立,A2与A3先落地；Plan须填topic_id与post_id
+A10,传播效果分析,评论抽样编码,P1,未实现,CommentCoding,评论分类计数,张红确定编码规则；不存昵称与原文
+A11,账号管理,合集与系列标记,P1,未实现,Post,按系列复盘,Post series字段
+A12,运营总览,每周运营目标进度,P1,未实现,Plan|ChannelSnapshot,目标完成进度,机构确认目标；不设月捐目标
+A13,传播效果分析,粉丝汇总画像,暂缓,未实现,后台汇总分布,触达人群判断,机构授权；不建个人画像
+A14,数据层,开放平台自动同步,暂缓,未实现,平台OAuth授权,自动更新指标,企业开发者资质与后端token存储
+A16,发布与验证,内容创作组简报导出与草稿导入,P0,已原型（DEMO扩展层）,Plan|Topic|Case,ContentBrief|ContentDraft JSON,内容创作组与李彦颜确认 brief-0.1
+A17,数据看板,渠道月捐转化（专属入口）,P1,已原型（DEMO扩展层）,DonationSource|ChannelSnapshot,每千次播放新增月捐|主页访问转化,机构设置渠道专属官方月捐入口并按周导出

@@ -1,0 +1,1685 @@
+diff --git a/README.md b/README.md
+index 0016b93..8f113ad 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # 齐志公益 AI 多平台账号运营管理工作台 · 第一周原型
+ 
+-本仓库只覆盖黄小娟的首周 Web 原型任务。六个页面均可导航；运营总览和账号管理为重点实现。数据全部来自 `contracts/examples/` 的 V0.1 DEMO 样例及浏览器本地新增的演示账号，不连接机构真实账号或平台 API。
++本仓库覆盖黄小娟的首周 Web 原型任务，并已接入李彦颜 V0.2 真实公开数据快照用于联调。六个页面均可导航；运营总览和账号管理为重点实现。侧边栏可在 **DEMO 样例** 与 **真实公开数据 V0.2** 之间切换：DEMO 读取 `contracts/examples/` 的 V0.1 样例并允许本地新增/编辑账号；真实数据读取 `frontend/src/mock/real/`（15 账号、15 案例、3 条离线 AI 选题），只读且不连接机构账号或平台 API。两套数据不混用。
+ 
+ 机构选定的标志原图保存在 `frontend/public/assets/qizhi-logo.png`。界面主色取自标志中的蓝色，深灰用于侧栏，其余标志色作少量辅助点缀；具体色值见 `docs/ui_design.md`。
+ 
+@@ -9,7 +9,7 @@
+ 环境：Node.js 20.19+ 或 22.12+；本次验证使用 Node.js 24.14.1。
+ 
+ ```powershell
+-cd D:\Projects\Qizhi_AI_Operations\frontend
++cd Qizhi_AI_Operations\frontend
+ npm ci
+ npm run dev
+ ```
+@@ -18,14 +18,15 @@ npm run dev
+ 
+ ## 数据与交接
+ 
+-- `contracts/`：从 V1.2 包复制的初始建议契约 V0.1；正式修订由李彦颜负责。
+-- `frontend/src/mock/`：六份与契约示例一致的本地 JSON；`src/services/data.ts` 是统一读取入口。
++- `contracts/`：从 V1.2 包复制的初始建议契约 V0.1；李彦颜 V0.2 修订版见首周交付包中的 `李彦颜_首轮交付物_V0.2/contracts/`，结构未变，新增 `real_data/`。
++- `frontend/src/mock/`：DEMO 六份本地 JSON；`frontend/src/mock/real/`：V0.2 真实公开数据快照（含来源 README）。`src/services/data.ts` 是统一读取入口，按 `DataSource = 'demo' | 'real'` 取数。
++- `docs/data_source_integration.md`：数据源切换、真实数据只读约束及后续 API 接入方式。
+ - `docs/product_architecture.md`、`docs/business_flow.mmd`：页面和业务流程。
+ - `docs/frontend_api_requirements.md`、`docs/contract_feedback.md`：后续接口对接所需确认项。
+-- `screenshots/`、`docs/test_report.md`：实际页面验证记录。
++- `screenshots/`、`docs/test_report.md`：实际页面验证记录（含 V0.2 真实数据模式截图）。
+ 
+ 账号新增、编辑保存在浏览器本地，仅用于交互演示。所有新增记录标记 `demo`。未知值显示“暂无数据”，不能视为 0；传播指标不能推导捐赠效果。
+ 
+ ## 当前限制
+ 
+-运营日历、案例库、AI 分析与选题、传播分析是基础展示页；真实案例、AI 结果、运营数据等待各负责人交接。没有自动发布、真实平台接口、正式数据库、内容生成或部署。V0.1 契约尚未定义账号数据更新时间、选题目标受众，页面明确显示待确认。
++真实数据模式只覆盖公开账号、公开案例和离线 AI 选题；Post、Metric、Plan 尚未导入，运营日历与传播分析显示明确空状态，不用 DEMO 数据填充。真实账号页为只读，避免把 `public` 记录改成本地 `demo`。没有自动发布、真实平台接口、正式数据库、内容生成或部署。V0.2 仍未定义账号数据更新时间与 Topic 目标受众，页面明确显示待确认。
+diff --git "a/deliverables/\347\254\254\344\270\200\345\221\250\344\273\273\345\212\241\344\272\244\346\216\245\346\270\205\345\215\225.md" "b/deliverables/\347\254\254\344\270\200\345\221\250\344\273\273\345\212\241\344\272\244\346\216\245\346\270\205\345\215\225.md"
+index a91208d..a2151f4 100644
+--- "a/deliverables/\347\254\254\344\270\200\345\221\250\344\273\273\345\212\241\344\272\244\346\216\245\346\270\205\345\215\225.md"
++++ "b/deliverables/\347\254\254\344\270\200\345\221\250\344\273\273\345\212\241\344\272\244\346\216\245\346\270\205\345\215\225.md"
+@@ -11,7 +11,8 @@
+ | 启动与使用说明 | 根目录 `README.md`、`deliverables/项目使用说明.md` | 已提供 |
+ | 页面截图与测试记录 | `screenshots/`、`docs/test_report.md` | 以测试报告中的实际文件为准 |
+ | 接口交接 | `docs/frontend_api_requirements.md`、`docs/contract_feedback.md` | 提交给李彦颜确认，不擅自修改正式契约 |
++| V0.2 真实数据联调 | `frontend/src/mock/real/`、`docs/data_source_integration.md` | 15 账号 / 15 案例 / 3 条离线 AI 选题；侧边栏切换，真实模式只读；Post/Metric/Plan 显示空状态 |
+ 
+-待接收人确认：实际演示时间、正式契约版本、可用真实账号与内容数据、张红案例研究结果、郭宇账号及功能取舍建议。
++待接收人确认：实际演示时间、V0.2 契约最终冻结、张红对案例 CSV 与 AI 证据的复核、郭宇补充 `pilot_recommendation.md` 并确认账号台账、机构确认更新时间与平台授权。
+ 
+ 未实现：真实 AI、正式后端和数据库、平台 API、自动发布、真实传播趋势及月捐归因。后续候选见 `docs/week2_backlog.md`。
+diff --git "a/deliverables/\347\254\254\344\270\200\345\221\250\344\273\273\345\212\241\345\256\214\346\210\220\346\212\245\345\221\212.md" "b/deliverables/\347\254\254\344\270\200\345\221\250\344\273\273\345\212\241\345\256\214\346\210\220\346\212\245\345\221\212.md"
+index 7264101..a499cf2 100644
+--- "a/deliverables/\347\254\254\344\270\200\345\221\250\344\273\273\345\212\241\345\256\214\346\210\220\346\212\245\345\221\212.md"
++++ "b/deliverables/\347\254\254\344\270\200\345\221\250\344\273\273\345\212\241\345\256\214\346\210\220\346\212\245\345\221\212.md"
+@@ -2,9 +2,9 @@
+ 
+ ## 范围与成果
+ 
+-本轮仅完成黄小娟的产品设计及 Web 原型范围。实现六页导航；运营总览显示 DEMO 账号、内容、计划和原始指标；账号管理支持搜索、筛选、详情、新增与编辑。其他四页提供基础数据展示及明确的未实现说明。
++本轮完成黄小娟的产品设计及 Web 原型范围，并额外接入李彦颜 V0.2 真实公开数据做联调。实现六页导航；运营总览显示账号、内容、计划和原始指标；账号管理支持搜索、筛选、详情、新增与编辑。其他四页提供基础数据展示及明确的未实现说明。
+ 
+-产品架构、业务流程、UI 规范、数据访问层和接口反馈均已落盘。前端以 V0.1 建议契约六类对象的原样 DEMO JSON 为输入，账号本地演示编辑使用浏览器存储。
++产品架构、业务流程、UI 规范、数据访问层和接口反馈均已落盘。前端以 V0.1 建议契约六类对象的原样 DEMO JSON 为输入，账号本地演示编辑使用浏览器存储。新增“DEMO 样例 / 真实公开数据 V0.2”数据源开关：真实模式读取 `src/mock/real/` 的 15 账号、15 案例、3 条离线 AI 选题，只读，Post / Metric / Plan 缺失时显示空状态，不与 DEMO 混用。
+ 
+ ## 实际协作
+ 
+@@ -16,10 +16,10 @@
+ 
+ ## 验证与限制
+ 
+-`npm install` 成功；`npm run build` 已通过 TypeScript 和 Vite 生产构建。实际浏览器验证及截图见测试报告。当前所有指标为 DEMO，不能用于业务决策。未接入机构真实数据、AI 服务、后端或平台 API。
++`npm install` 成功；`npm run build` 已通过 TypeScript 和 Vite 生产构建；`npm test` 6 项通过（3 项 DEMO + 3 项 V0.2 真实快照）。V0.2 真实数据模式完成 19 项浏览器联调，截图见 `screenshots/real-*.png`。真实快照为 2026-11-30 公开数据，不能用于业务决策；未接入机构授权后台、AI 服务、后端或平台 API。
+ 
+ ## 后续交接
+ 
+-李彦颜确认数据契约及缺失字段；张红交案例及研究结论；郭宇交账号样例与功能取舍；机构确认真实可用数据与更新频率。第二周建议任务见 `docs/week2_backlog.md`。
++李彦颜 V0.2 契约与真实快照已收到并接入；张红需确认案例 CSV 与 AI 选题证据，郭宇需补 `pilot_recommendation.md` 并确认账号台账；机构确认真实可用数据、更新时间与平台授权。第二周建议任务见 `docs/week2_backlog.md` 与 `docs/data_source_integration.md`。
+ 
+-项目位置：`D:\Projects\Qizhi_AI_Operations`。
++项目位置：`D:\Wowland_V1.2\第一周交付\Qizhi_AI_Operations`（原开发路径 `D:\Projects\Qizhi_AI_Operations` 的交付副本）。
+diff --git "a/deliverables/\351\241\271\347\233\256\344\275\277\347\224\250\350\257\264\346\230\216.md" "b/deliverables/\351\241\271\347\233\256\344\275\277\347\224\250\350\257\264\346\230\216.md"
+index 8a4a4ff..f646b14 100644
+--- "a/deliverables/\351\241\271\347\233\256\344\275\277\347\224\250\350\257\264\346\230\216.md"
++++ "b/deliverables/\351\241\271\347\233\256\344\275\277\347\224\250\350\257\264\346\230\216.md"
+@@ -1,9 +1,10 @@
+ # 项目使用说明
+ 
+-1. 在 `D:\Projects\Qizhi_AI_Operations\frontend` 执行 `npm ci`、`npm run dev`。
+-2. 浏览器打开本地地址。侧边栏可进入六个页面。
+-3. 账号管理支持搜索、平台及状态筛选、查看详情、新增和编辑。新增与编辑只保存到当前浏览器，均为 DEMO。
+-4. 数据源位于 `frontend/src/mock/`，与 `contracts/examples/` 的建议接口样例一致。替换正式数据前应由李彦颜确认契约版本。
+-5. 页面中的演示统计和图表不能作为机构运营结论；没有月捐来源归因数据时不计算月捐转化。
++1. 在交付目录的 `Qizhi_AI_Operations/frontend` 执行 `npm ci`、`npm run dev`，浏览器打开终端显示的本地地址。
++2. 侧边栏可进入六个页面；底部“数据源”可在 **DEMO 样例** 与 **真实公开数据 V0.2** 之间切换，选择会保存在当前浏览器。
++3. DEMO 模式：账号管理支持搜索、平台及状态筛选、查看详情、新增和编辑；新增与编辑只保存到当前浏览器，均标记 DEMO。
++4. 真实数据模式：读取 `frontend/src/mock/real/` 的 V0.2 快照（15 账号、15 案例、3 条离线 AI 选题），账号页只读；Post / Metric / Plan 尚未导入，相关页面显示空状态，不用 DEMO 数据填充。
++5. 数据入口为 `frontend/src/services/data.ts` 的 `loadData(source)`；页面只依赖 `ContractData`。第二周接正式 API 时只替换该函数内部实现，说明见 `docs/data_source_integration.md`。
++6. 页面中的投入与互动指标不能作为机构运营结论；没有可靠归因数据时不计算月捐转化。DEMO 与真实数据不得混用。
+ 
+ 技术与交接细节见仓库根目录 `README.md` 和 `docs/frontend_api_requirements.md`。
+diff --git a/docs/contract_feedback.md b/docs/contract_feedback.md
+index 9d1653e..133ed0d 100644
+--- a/docs/contract_feedback.md
++++ b/docs/contract_feedback.md
+@@ -1,6 +1,6 @@
+-# 建议接口 V0.1 反馈（待李彦颜确认）
++# 建议接口 V0.1 反馈（李彦颜 V0.2 已回复）
+ 
+-本文件只记录前端需求，不修改 `contracts/`。
++本文件只记录前端需求，不修改 `contracts/`。2026-11-30 李彦颜 V0.2 已在首周交付包的 `李彦颜_首轮交付物_V0.2/contracts/CHANGELOG.md` 末尾逐项回复：本轮不新增字段，`activity_status` 维持自由文本，时间与外键规则按 ISO 8601/现存记录校验；本文件保留首轮建议原文。
+ 
+ | 优先级 | 对象 / 字段 | 观察与影响 | 建议 |
+ |---|---|---|---|
+diff --git a/docs/data_source_integration.md b/docs/data_source_integration.md
+new file mode 100644
+index 0000000..eab1c21
+--- /dev/null
++++ b/docs/data_source_integration.md
+@@ -0,0 +1,96 @@
++# 前端与 V0.2 真实数据联调说明
++
++更新：2026-11-30｜契约：李彦颜 V0.2（预检版）｜范围：黄小娟首周 Web 原型
++
++## 1. 联调目标
++
++把李彦颜 V0.2 的 `contracts/real_data/` 与 `analysis_results.json` 接入现有六页原型，同时保留随包 DEMO 演示能力，做到：
++
++- 同一套页面、同一个读取入口，可在 DEMO 与真实公开数据之间切换；
++- 真实数据只读，不把 `public` 记录改成本地 `demo`；
++- 真实数据缺失的 Post / Metric / Plan 用明确空状态表达，不拿 DEMO 数据冒充；
++- 第二周接正式 API 时只改数据层，不改页面组件。
++
++## 2. 数据源与文件
++
++| 数据源 | 路径 | 内容 | 可写 |
++|---|---|---|---|
++| DEMO | `frontend/src/mock/*.json` | V0.1 六类对象 DEMO 样例 | 账号新增/编辑写 localStorage |
++| 真实公开数据 | `frontend/src/mock/real/*.json` | 15 个账号、15 条案例、3 条离线 AI 选题；Post/Metric/Plan 为空数组 | 只读 |
++
++真实快照来源：首周交付包 `李彦颜_首轮交付物_V0.2/`
++
++- `contracts/real_data/channels.json` → `mock/real/channels.json`
++- `contracts/real_data/cases.json` → `mock/real/cases.json`
++- `analysis_results.json` → `mock/real/topics.json`
++- `posts.json` / `metrics.json` / `plans.json`：空数组，未用 DEMO 填充
++
++来源、条数与更新方法见 `frontend/src/mock/real/README.md`。
++
++## 3. 前端实现
++
++### 3.1 数据层
++
++`frontend/src/services/data.ts` 导出：
++
++```ts
++export type DataSource = 'demo' | 'real';
++export const DATA_SOURCE_META: Record<DataSource, {...}>;
++export async function loadData(source?: DataSource): Promise<ContractData>;
++```
++
++- `loadData('demo')`：读取 DEMO 六份 JSON，并叠加浏览器本地账号编辑（key 仍为 `qizhi-demo-channels-v01`）。
++- `loadData('real')`：直接返回 V0.2 真实快照，不叠加任何本地覆盖层。
++- `DATA_SOURCE_META` 统一提供页面徽标、顶栏说明、侧栏版本和加载文案，避免各页面硬编码“DEMO”。
++
++页面仍只依赖 `ContractData` 六类数组，没有为真实数据新增字段或分支数据结构。
++
++### 3.2 交互与只读约束
++
++- 侧边栏“数据源”分组提供 `DEMO 样例` / `真实公开数据 V0.2` 两个按钮，选择写入 `localStorage` 的 `qizhi-data-source-v02`，刷新后保持。
++- 真实模式下：
++  - 账号页隐藏“新增账号”和“编辑”，详情显示“公开信息”“首轮未导入 Post 记录”；
++  - 案例详情展示原始指标、传播特征、参考价值和可点击原文链接；
++  - AI 选题展示 `review_status=pending`、证据案例标题与局限；
++  - 概览、日历、传播分析对缺失集合显示解释性空状态。
++- DEMO 模式下原有账号新增/编辑、URL 校验、本地保存行为不变。
++
++## 4. 第二周接正式 API
++
++页面不需要改，只替换 `loadData()` 内部实现，例如：
++
++```ts
++const API = import.meta.env.VITE_API_BASE ?? '/api/v1';
++export async function loadData(source: DataSource): Promise<ContractData> {
++  if (source === 'demo') return demoSources();
++  const [channels, posts, cases, metrics, topics, plans] = await Promise.all(
++    ['channels', 'posts', 'cases', 'metrics', 'topics', 'plans'].map(async (name) => {
++      const res = await fetch(`${API}/${name}`);
++      if (!res.ok) throw new Error(`${name} 读取失败：${res.status}`);
++      return res.json();
++    }),
++  );
++  return { channels, posts, cases, metrics, topics, plans };
++}
++```
++
++接入前需李彦颜确认接口分页、空值（`null`）和错误结构；真实写入需要权限与审核，不在首周范围。
++
++## 5. 验证
++
++```powershell
++cd Qizhi_AI_Operations\frontend
++npm test
++npm run build
++npm run dev
++```
++
++- `npm test`：6 项通过（3 项 DEMO + 3 项 V0.2 真实快照：条数/来源、ID 与引用、来源链接与 null 口径）。
++- 浏览器联调 19 项通过，截图见 `screenshots/real-overview.png`、`real-accounts.png`、`real-cases.png`、`real-topics.png`；详细记录见 `docs/test_report.md` 的“V0.2 真实数据联调”一节。
++
++## 6. 已知边界
++
++- 真实快照没有 Post / Metric / Plan，因此无法演示“内容→传播→复盘”的完整链路；这是数据缺口，不是前端隐藏。
++- V0.2 未提供 Channel `updated_at` / `source_note` 与 Topic 目标受众，页面继续显示“待确认”。
++- 真实数据为 2026-11-30 快照，不是平台实时数据；互动数值会随平台变化。
++- 浏览器本地编辑只属于 DEMO，不会写回真实快照或契约。
+diff --git a/docs/feature_list.csv b/docs/feature_list.csv
+index a515cd2..5ceebe5 100644
+--- a/docs/feature_list.csv
++++ b/docs/feature_list.csv
+@@ -9,3 +9,17 @@ HXJ-07,传播效果分析,原始指标与口径展示,P0,基础页面,Metric|Pos
+ HXJ-08,数据层,统一JSON样例与DEMO标识,P0,实现,contracts/examples/*.json,可替换的数据访问接口,李彦颜统一契约
+ HXJ-09,自动发布,平台授权后发布,P1,未实现,授权与正式API,发布结果,待后续评审
+ HXJ-10,内容生成,AI文案脚本视频,P1,未实现,独立内容产线,宣传成品,待后续评审
++A1,数据导入,CSV导入校验与导入批次,P0,未实现（12-01建议）,契约CSV模板|试点账号后台导出,入库记录|校验错误清单|导入批次,李彦颜确认导入批次字段
++A2,传播效果分析,单条作品复盘卡,P0,未实现（12-01建议）,Post|Metric,固定窗口指标|复盘结论,试点账号后台导出；李彦颜确认Metric新字段
++A3,传播效果分析,24小时与7天固定观察窗口,P0,未实现（12-01建议）,Metric,同账号可比指标,运营人员按时点录入；Metric window字段
++A4,传播效果分析,同账号基线对比,P0,未实现（12-01建议）,Post|Metric,高于/接近/低于基线,同账号至少10条带窗口指标的Post
++A5,运营总览,账号周数据看板,P1,未实现（12-01建议）,ChannelSnapshot,本周发布数|粉丝净增|总播放,每周账号快照；李彦颜确认新对象
++A6,运营日历,发布前检查清单与审核状态,P0,未实现（12-01建议）,Plan,审核状态|已完成检查项,机构确认清单条目与审核人角色
++A7,运营日历,公益节点月周视图,P1,未实现（12-01建议）,Plan|CalendarEvent,日历视图|公益节点,机构确认年度节点
++A8,AI分析与选题,选题池与来源标记,P1,未实现（12-01建议）,Topic,带来源的选题池,Topic source_type字段
++A9,AI分析与选题,选题验证结论回写,P0,未实现（12-01建议）,Topic|Plan|Post|Metric,假设已验证/未验证/不成立,A2与A3先落地；Plan须填topic_id与post_id
++A10,传播效果分析,评论抽样编码,P1,未实现（12-01建议）,CommentCoding,评论分类计数,张红确定编码规则；不存昵称与原文
++A11,账号管理,合集与系列标记,P1,未实现（12-01建议）,Post,按系列复盘,Post series字段
++A12,运营总览,每周运营目标进度,P1,未实现（12-01建议）,Plan|ChannelSnapshot,目标完成进度,机构确认目标；不设月捐目标
++A13,传播效果分析,粉丝汇总画像,暂缓,未实现,后台汇总分布,触达人群判断,机构授权；不建个人画像
++A14,数据层,开放平台自动同步,暂缓,未实现,平台OAuth授权,自动更新指标,企业开发者资质与后端token存储
+diff --git a/docs/frontend_api_requirements.md b/docs/frontend_api_requirements.md
+index cca0d2c..57f1bf1 100644
+--- a/docs/frontend_api_requirements.md
++++ b/docs/frontend_api_requirements.md
+@@ -2,9 +2,9 @@
+ 
+ ## 当前接入
+ 
+-- 契约来源：`contracts/` 的建议接口 V0.1，由李彦颜维护。前端的 `src/types/contract.ts` 仅是相同字段的 TypeScript 映射。
+-- `frontend/src/mock/*.json` 是 `contracts/examples/*.json` 的 DEMO 快照；`src/services/data.ts` 集中导入并提供 `loadData()`。页面不直接读取各个 JSON。
+-- `loadData(): Promise<ContractData>` 返回 `channels`、`posts`、`cases`、`metrics`、`topics`、`plans` 六个数组。首周没有真实 API，也没有真实账号授权。
++- 契约来源：`contracts/` 的 V0.1 建议接口与李彦颜 V0.2 修订（结构未变，新增 `real_data/`）。前端的 `src/types/contract.ts` 仅是相同字段的 TypeScript 映射。
++- `frontend/src/mock/*.json` 是 `contracts/examples/*.json` 的 DEMO 快照；`frontend/src/mock/real/*.json` 是 V0.2 `real_data/` 与 `analysis_results.json` 的真实公开快照。`src/services/data.ts` 集中导入并提供 `loadData(source)`。页面不直接读取各个 JSON。
++- `loadData(source: 'demo' | 'real'): Promise<ContractData>` 返回 `channels`、`posts`、`cases`、`metrics`、`topics`、`plans` 六个数组。真实模式只读，不叠加浏览器本地账号编辑；首周没有正式 API，也没有机构授权后台数据。
+ - 账号新增和编辑由 `saveChannels()` 存到当前浏览器的 localStorage。再次刷新仍可看到，但其他设备不可见，也不会写回 `contracts/`。不应当作正式业务记录。
+ - 必填字段会做轻量检查；正式导入需要按 JSON Schema 及跨表引用完整校验。未知数字保持 `null`，界面应显示“暂无数据”。
+ 
+@@ -21,6 +21,19 @@
+ 
+ 未来接口可按契约 README 建议的 `/api/v1/channels` 等资源设计。前端保留 `loadData()` 作为唯一入口，后续可替换其内部实现。账号写入需补正式 API 和权限后再替换 localStorage。
+ 
++## V0.2 真实数据接入（2026-11-30）
++
++| 项 | 实现 |
++|---|---|
++| 快照位置 | `frontend/src/mock/real/`：`channels.json` 15 条、`cases.json` 15 条、`topics.json` 3 条；`posts/metrics/plans.json` 为空数组 |
++| 数据来源 | 首周交付包 `李彦颜_首轮交付物_V0.2/contracts/real_data/` 与根目录 `analysis_results.json` |
++| 读取入口 | `loadData('real')`；`DATA_SOURCE_META.real` 提供界面标签 |
++| 写入 | 不支持；真实模式隐藏账号新增/编辑，不叠加 localStorage |
++| 数据状态 | 全部 `public`；Topic `review_status=pending`，须人工复核 |
++| 缺失集合 | Post / Metric / Plan 用解释性空状态，禁止用 DEMO 数据补齐 |
++
++第二周若改为正式 API，建议按 `/api/v1/{resource}` 返回与 `ContractData` 同构的数组；前端只替换 `loadData()` 内部实现。
++
+ ## 验证与交接
+ 
+ 1. 李彦颜确认契约版本后，比较 `contracts/examples` 与 `frontend/src/mock`，更新快照并测试构建。
+diff --git a/docs/product_architecture.md b/docs/product_architecture.md
+index 58e5736..c5bf2e8 100644
+--- a/docs/product_architecture.md
++++ b/docs/product_architecture.md
+@@ -1,6 +1,10 @@
+ # 产品功能架构｜首周 Web 原型
+ 
+-版本：首周预检版（2026-11-30）｜对应建议数据契约：V0.1，待李彦颜确认
++版本：首周交接版（2026-12-01）｜对应建议数据契约：V0.2（李彦颜 2026-11-30 预检版，结构未变）
++
++> 12-01 更新：新增“参考抖音创作者中心的功能补充”一节，列出第 2 周起建议增加的功能、优先级与数据依赖。其中涉及的新字段均为**给李彦颜的契约建议**，未改动 `contracts/`。
++
++> V0.2 更新：真实公开数据已接入前端数据源开关，见 `data_source_integration.md`。李彦颜对本文“本轮最需回复的四项”的回复见首周交付包 `李彦颜_首轮交付物_V0.2/contracts/CHANGELOG.md` 末尾；本轮不新增 Channel `updated_at/source_note` 与 Topic 目标受众字段。
+ 
+ ## 目标与边界
+ 
+@@ -18,6 +22,7 @@
+ | 公益案例库 | 内容研究与选题 | 浏览案例、查看出处与详情 | Case | 案例列表、事实字段和参考价值 | P0 业务能力；首周页面 P1 深度 | 基础布局；真实案例由张红提供 |
+ | AI 分析与选题 | 内容研究与选题 | 浏览建议、证据案例、理由、验证指标与局限 | Topic，关联 Case | 建议详情和审核状态 | P0 业务能力；首周页面 P1 深度 | 展示统一 DEMO JSON；不接 AI 服务 |
+ | 传播效果分析 | 传播复盘 | 查看内容数据、平台口径、采集日期 | Metric，关联 Post、Channel | 同平台可比指标与来源说明 | P0 业务能力；首周页面 P1 深度 | 基础图表或列表；不计算捐赠转化 |
++| 数据导入（12-01 建议新增） | 传播复盘；多平台管理 | 上传运营人员从平台后台导出或抄录的 CSV，预览、校验后入库 | 契约 CSV 模板 | 导入结果、校验错误清单、导入批次与时间 | P0（第 2 周） | 未实现；是后续所有真实指标的入口，见下节 A1 |
+ 
+ ## 核心流程
+ 
+@@ -27,6 +32,48 @@
+ 
+ 详见 [business_flow.mmd](business_flow.mmd)。
+ 
++## 参考抖音创作者中心的功能补充（12-01 建议，待第 2 周评审）
++
++### 为什么参考、参考什么
++
++抖音创作者中心（creator.douyin.com）是单个账号的运营后台，核心思路是“发布 → 看单条作品数据 → 看账号整体变化 → 找灵感 → 再发布”的闭环。它的主要模块包括数据中心（数据总览、作品数据、粉丝数据）、内容管理（作品、草稿、合集、定时发布）、互动管理（评论、私信）和创作灵感（热点、活动）。具体指标名称和导出方式以机构账号后台实际界面为准，第 2 周由有账号权限的运营人员截图确认。
++
++本工作台与它的定位不同：创作者中心只管一个平台的一个账号，而齐志有 15 个渠道，需要**跨平台汇总台账、计划和复盘**。因此不复制它的发布、私信等能力，只借鉴三点：① 以“单条作品复盘”为最小分析单位；② 用固定观察窗口和账号自身基线做比较；③ 把灵感、计划、发布、复盘串成一条闭环。
++
++数据获取原则不变：由机构运营人员登录**自家账号后台**导出或抄录数据，再导入本工作台；不爬取、不索取密码、不保存平台凭证。抖音开放平台 OAuth 自动同步需要企业应用审核和后端存储 token，列为暂缓。
++
++### 与本项目“破圈拉新”目标最相关的指标
++
++项目重点是破圈拉新。创作者中心里最接近“破圈”的是**非粉丝观看占比、推荐页流量占比、粉丝净增和主页访问**，而不是点赞总数。这些指标仍然只说明触达，不说明月捐；月捐结果只从机构官方月捐渠道取得。
++
++### 建议新增功能
++
++| 编号 | 功能 | 参考的创作者中心能力 | 本工作台做法 | 优先级 | 数据依赖 / 前置条件 | 契约影响（建议，交李彦颜决定） |
++|---|---|---|---|---|---|---|
++| A1 | 数据导入中心 | 后台数据导出 | 上传 CSV，按契约逐行校验（必填、ID 唯一、外键存在、未知值不填 0），预览后确认入库；记录导入批次、导入人角色、导入时间 | P0 | 契约 CSV 模板；试点账号的后台导出样例 1 份 | 建议新增导入批次元信息 `import_batch_id`、`imported_at`，可顺带解决 Channel 缺“更新时间”的问题 |
++| A2 | 单条作品复盘卡 | 作品数据：播放、完播率、平均播放时长、互动、流量来源 | 账号详情和传播分析页展示每条 Post 的固定窗口指标，附运营人员填写的一句话复盘结论 | P0（仅试点平台） | 试点账号后台导出；确定观察窗口 | Metric 建议新增可空字段：`window`（如 `24h`/`7d`）、`completion_rate`、`avg_watch_seconds`、`saves`、`followers_gained`、`profile_visits`、`traffic_source`（各来源占比，JSON）；Post 新增 `review_note` |
++| A3 | 固定观察窗口 | 作品数据随时间累计 | 每条作品只在发布后 24 小时、7 天两个时点记录指标，保证同账号作品之间可比 | P0 | 运营人员按时点抄录或导出 | 同 A2 的 `window` 字段；`collected_at` 继续保留 |
++| A4 | 同账号基线对比 | 账号诊断、同类作品对比 | 某条作品的 7 天指标与本账号近 N 条作品中位数相比，显示“高于 / 接近 / 低于基线”，不跨账号、不跨平台比较 | P0（满 10 条后启用） | 同一账号至少 10 条带窗口指标的 Post | 无新字段，前端计算；样本不足时显示“样本不足” |
++| A5 | 账号周数据看板 | 数据总览（粉丝净增、播放、主页访问） | 运营总览增加“本周”视图：各试点账号本周发布数、粉丝总数与净增、总播放；数值保持平台原口径，不跨平台相加 | P1 | 每周一次账号级快照 | 建议新增对象 `ChannelSnapshot`：`channel_id, period_start, period_end, followers, followers_net, posts_count, views_total, collected_at, data_status` |
++| A6 | 发布前检查清单与审核状态 | 发布设置（封面、话题、合集、定时） | 计划在“待审核 → 已审核”之间强制勾选：未成年人肖像与信息已获授权或已处理、金额与物资信息已核对、月捐入口为机构官方渠道、话题与合集已选 | P0 | 机构确认审核人角色与清单条目 | Plan `status` 建议扩展为 `draft / pending_review / approved / scheduled / published / cancelled`；新增 `checklist`（已完成条目数组）与 `reviewer_role` |
++| A7 | 公益节点日历 | 创作灵感、官方活动 | 运营日历改为月 / 周视图，预置公益节点（如 9 月 5 日中华慈善日、9 月 7–9 日 99 公益日、六一儿童节、4 月 23 日世界读书日），并可手动添加平台官方活动 | P1 | 机构确认年度节点清单 | 建议新增轻量对象 `CalendarEvent`：`event_id, name, start_date, end_date, source` |
++| A8 | 选题池与来源标记 | 热点榜、创作灵感 | 选题除 AI 建议外，允许运营人员手动加入从热点榜或活动页看到的灵感，标明来源链接；不批量抓取热点榜 | P1 | 无 | Topic 建议新增 `source_type`（`case_analysis / hotspot / manual`）与 `source_url` |
++| A9 | 选题验证结论回写 | 无直接对应（本项目特有） | Post 复盘后，在对应 Topic 上记录“已验证 / 未验证 / 不成立”及依据的 Post ID，使 H1–H3 这类假设形成闭环 | P0 | A2、A3 先落地；Plan 的 `topic_id` 与 `post_id` 必须填写 | Topic 建议新增 `validation_result`、`validation_post_ids` |
++| A10 | 评论抽样编码 | 评论管理 | 对每条试点作品人工抽样若干评论，按“捐赠渠道 / 资金用途 / 执行进度 / 情感支持 / 其他”计数后录入；只存分类计数，不存用户昵称与评论原文 | P1 | 张红确定编码规则；H1、H2 的验证指标依赖它 | 建议新增对象 `CommentCoding`：`post_id, sampled_count, category_counts, coded_at, coder_role` |
++| A11 | 合集 / 系列 | 合集管理 | Post 可标记所属系列（如“童行百书”“长期陪伴故事”），复盘时按系列查看表现 | P1 | 无 | Post 建议新增可空 `series` |
++| A12 | 每周运营目标 | 无直接对应 | 每个试点账号设定每周发布数等可控目标，总览显示完成进度；不设“月捐增长”类目标 | P1 | 机构确认目标 | 可放在 `ChannelSnapshot` 或独立配置，待定 |
++| A13 | 粉丝画像 | 粉丝数据（年龄、地域、兴趣分布） | 只记录后台给出的**汇总分布**截图或数字，用于判断是否触达新人群；不建立任何个人画像 | 暂缓 | 机构授权；确认汇总数据的存放边界 | 暂不设计 |
++| A14 | 开放平台自动同步 | 开放平台视频数据、粉丝数据接口 | 机构授权后由后端定时拉取 | 暂缓 | 企业开发者资质与应用审核、后端与 token 安全存储 | 暂不设计 |
++| A15 | 评论回复与私信 | 互动管理 | 不做，继续在平台内处理 | 不做 | 涉及用户个人信息与平台授权 | — |
++
++### 第 2 周最小可交付组合
++
++建议只在**一个试点账号**（抖音或 B站，由郭宇试点建议和机构决定）上做 A1 + A2 + A3 + A6 + A9。这五项能跑通“选题 → 审核 → 人工发布 → 导入 7 天数据 → 复盘结论回写选题”的完整一轮，正好对应 `week2_backlog.md` 中“与机构确认一个从选题到复盘的人工运营流程”。A4 需要至少 10 条作品，预计第 3 周才有足够样本。
++
++### 月捐结果的可靠取得方式（待机构确认）
++
++创作者中心不提供月捐数据。若机构希望知道哪个渠道带来了月捐，最低成本的可靠做法是：每个渠道使用不同的官方月捐入口（不同二维码或带渠道参数的官方链接），由月捐管理工具一侧统计各入口的新增人数，再按月导入本工作台。在此之前，传播分析页继续只展示传播指标，不计算转化率。
++
+ ## 页面字段需求（交李彦颜确认）
+ 
+ 以下是**前端使用需求和契约修改建议**，不是已批准的新字段。V0.1 的现有字段仍以 `contracts/data_dictionary.csv` 和 Schema 为准；黄小娟不会自行修改契约。请先确认字段语义及样例，再决定是否改 Schema、CSV 模板和 JSON 样例。
+@@ -81,3 +128,6 @@
+ 2. 账号详情所需的更新时间、账号状态枚举与真实来源字段。
+ 3. “目标受众”是 Topic 的正式字段、独立研究注释，还是首周暂不展示。
+ 4. 机构实际使用者、获准账号数据、各平台指标口径和第 2 周试点渠道。
++5. 试点账号后台实际能导出哪些指标（完播率、平均播放时长、流量来源、粉丝净增、主页访问），由有账号权限的运营人员截图确认后，李彦颜再决定 A2 的 Metric 字段。
++6. 观察窗口是否采用“发布后 24 小时 + 7 天”；发布前检查清单的具体条目和审核人角色。
++7. 机构是否愿意为各渠道设置不同的官方月捐入口，以便后续取得可靠的渠道月捐数据。
+diff --git a/docs/test_report.md b/docs/test_report.md
+index cb17158..62da5e9 100644
+--- a/docs/test_report.md
++++ b/docs/test_report.md
+@@ -1,10 +1,10 @@
+ # 首周 Web 原型独立测试报告
+ 
+-测试日期：2026-11-30（Asia/Shanghai）｜对象：`frontend/` 与随包 V0.1 DEMO 契约
++测试日期：2026-11-30（Asia/Shanghai）｜对象：`frontend/`、V0.1 DEMO 契约与李彦颜 V0.2 `real_data`
+ 
+ ## 结论
+ 
+-首周重点页面在本地 Chrome 中可加载，账号搜索空状态、表单 URL 校验及新增保存已实际操作通过。`npm run build` 与 `npm test` 通过。六页路由已在源码中配置；浏览器逐页实际操作覆盖首页与账号管理，其他四页仍属基础展示，未声称完成完整业务功能。
++首周重点页面在本地浏览器中可加载，账号搜索空状态、表单 URL 校验及新增保存已实际操作通过。`npm run build` 与 `npm test`（6 项）通过。六页路由已在源码中配置；V0.2 真实公开数据模式完成 19 项浏览器联调，真实账号页只读，案例、选题、空状态与来源标签均验证通过。
+ 
+ ## 第一轮：发现问题
+ 
+@@ -30,13 +30,38 @@
+ 
+ 截图：`screenshots/overview.png`、`screenshots/accounts.png`、`screenshots/accounts-empty.png`。账号截图包含仅在测试浏览器中新增的“测试账号”；它不是机构真实账号，也没有写入仓库样例 JSON。
+ 
++## 第三轮：V0.2 真实数据联调（2026-11-30）
++
++数据来源：首周交付包 `李彦颜_首轮交付物_V0.2/`；快照复制到 `frontend/src/mock/real/`，DEMO 保持不动。
++
++| 验证项 | 实际方法与结果 |
++|---|---|
++| 数据源切换 | 侧边栏切到“真实公开数据 V0.2”，徽标、顶栏、侧栏版本同步变化；刷新后保持选择 |
++| 概览 | 显示 15 公开账号、15 公开案例、3 条 AI 选题、0 条传播指标；Post / Plan / Metric 空状态有解释，不填 DEMO |
++| 账号页 | 15 行；无“新增账号”和“编辑”；详情显示“公开信息”“首轮未导入 Post 记录” |
++| 案例页 | 15 条；详情显示播放/阅读/点赞/评论/分享原始值、传播特征、参考价值和可点击原文链接 |
++| AI 选题 | 3 个面板；显示 `review_status=pending`，证据 ID 能解析到案例标题与全文 |
++| 传播分析 | 真实模式显示“未含 Metric 记录”，不生成图表、不计算月捐转化 |
++| 切回 DEMO | 徽标、样例统计与账号新增/编辑恢复 |
++| 运行时错误 | 无控制台错误；补齐 `favicon` 后无 404 |
++| Node 测试 | 6 项通过：3 项 DEMO + 3 项 V0.2 真实快照（条数/来源、ID 与引用、来源链接与 null 口径） |
++| 生产构建 | `npm run build` 通过 |
++
++截图：`screenshots/real-overview.png`、`screenshots/real-accounts.png`、`screenshots/real-cases.png`、`screenshots/real-topics.png`、`screenshots/real-analytics.png`。浏览器 QA 由 Playwright 驱动本机 Edge，无头模式执行；19 项断言全部通过。
++
+ ## 尚未完成或受限的验证
+ 
+-- 机构真实账号、案例、指标与 AI 结果尚未交接，不能验证真实运营表现。
+-- Windows 的 `python` 指向 Microsoft Store 占位程序，系统无 `py` 启动器；因此 `contracts/validate_examples.py` 未运行。Node 测试验证了引用关系、唯一 ID、DEMO 标记和 null 口径，但未替代 JSON Schema 全量验证。
+-- 浏览器测试覆盖六个路由；四个基础页面只验证加载和 DEMO 展示，尚未用真实交接数据验证完整业务流程。
+-- 未执行月捐归因或跨平台总量评估；当前 DEMO 不能作为业务效果证据。
++- 已收到李彦颜 V0.2 真实公开数据（15 账号、15 案例、3 条离线 AI 选题）；仍无机构授权后台数据、Post / Metric / Plan 与可靠的月捐归因，不能验证真实运营表现。
++- Windows 的默认 `python` 指向 Microsoft Store 占位程序，系统无 `py` 启动器；本次改用 E 盘 Anaconda Python 运行了 V0.1 与 V0.2 的 Schema/引用校验。Node 测试继续覆盖 ID、引用与 null 口径，但不替代 Schema 全量校验。
++- 真实数据模式已验证账号、案例、选题与空状态；运营日历与传播分析因缺 Post / Metric，无法验证“内容→传播→复盘”的完整链路。
++- 未执行月捐归因或跨平台总量评估；DEMO 与真实快照均不能作为业务效果证据。
+ 
+ ## 复测建议
+ 
+ 收到李彦颜确认的契约版本后，先运行 Schema 和引用校验，再以张红案例、郭宇账号样例复查列表与详情；浏览器逐页核查四个基础页面以及窄屏布局。
++
++## 2026-12-01 网页改进验证
++
++改动：选题证据可点击跳转到案例详情（`/cases?case=C002`，详情页反向显示“被以下选题引用”）；案例库按机构、发布账号属性筛选，按发布时间排序，评论数排序仅在选定单一机构后启用；账号页增加台账核实条（已核实 6 / 待核实 9 / 缺主页链接 9）与“只看需补齐”；运营日历增加月视图并预置 5 个公益节点；logo 与 favicon 改用 `BASE_URL`，支持子路径部署；新增 `src/vite-env.d.ts`。
++
++结果：`npm test` 6/6 通过；`npm run build` 通过；`vite build --base /qizhi/` 产物中 logo 路径为 `/qizhi/assets/...`。无头 Chromium 浏览器自动检查 15 项通过，控制台无错误（证据链接 11 个、跳转与返回、机构内评论排序 C001 居首、第三方个人筛选 3 条、未知案例 ID 提示、2027 年 9 月显示中华慈善日与 99 公益日、DEMO 计划出现在 12 月 2 日、DEMO 新增按钮保留）。截图：`screenshots/real-accounts-verify.png`、`real-topics-evidence.png`、`real-cases-filter.png`、`real-calendar-sep.png`、`demo-calendar.png`。
+diff --git a/docs/week2_backlog.md b/docs/week2_backlog.md
+index 3792969..0a02614 100644
+--- a/docs/week2_backlog.md
++++ b/docs/week2_backlog.md
+@@ -1,12 +1,22 @@
+ # 第 2 周候选任务（待 12 月 1 日交接评审）
+ 
++> 2026-11-30 进展：账号、公开案例、AI 选题三项已用李彦颜 V0.2 公开快照完成前端联调（只读）；仍缺机构授权数据、Post/Metric/Plan 记录与“选题到复盘”人工流程试跑。
++
+ | 优先级 | 候选任务 | 前置条件 / 验收线索 |
+ |---|---|---|
+ | P0 | 将获准账号样例接入账号页，确认字段与状态枚举 | 郭宇账号台账、李彦颜确认的数据契约；来源可追溯 |
+ | P0 | 接入张红的真实公开案例并显示原始链接 | 来源链接、采集日期、使用边界齐全 |
+ | P0 | 接入李彦颜结构化 Topic 结果，建立证据案例跳转 | Topic Schema 与 `evidence_case_ids` 关联通过校验 |
+ | P0 | 与机构确认一个“从选题到复盘”的人工运营流程 | 使用者试跑，记录耗时与问题 |
++| P0 | 数据导入中心（A1）：CSV 上传、逐行校验、导入批次 | 契约 CSV 模板；试点账号后台导出样例 1 份 |
++| P0 | 单条作品复盘卡 + 24 小时 / 7 天观察窗口（A2、A3） | 运营人员截图确认后台可导出指标；李彦颜决定 Metric 新字段 |
++| P0 | 发布前检查清单与审核状态（A6） | 机构确认清单条目（未成年人信息、金额核对、官方月捐入口）与审核人角色 |
++| P0 | 选题验证结论回写（A9） | A2、A3 落地；Plan 填写 `topic_id` 与 `post_id` |
++| P1 | 账号周数据看板、公益节点日历、选题池来源、评论抽样编码、系列标记（A5、A7、A8、A10、A11） | 详见 `product_architecture.md`“参考抖音创作者中心的功能补充” |
+ | P1 | 计划状态编辑与持久化方案 | 数据保存位置、权限与责任人确定后实施 |
+ | P1 | 同平台历史内容表现比较 | 指标定义、采集时间与样本量足够 |
+ | P1 | 正式 API 接入与数据导入 | 李彦颜确认接口；获得机构授权 |
+ | 暂缓 | 自动发布、AI 宣传成品生成、月捐归因推断 | 超出首周；需单独评审授权和业务价值 |
++| 暂缓 | 粉丝汇总画像、开放平台自动同步（A13、A14） | 机构授权；企业开发者资质与后端 token 安全存储 |
++
++> 12-01 补充：第 2 周建议只在一个试点账号上做 A1 + A2 + A3 + A6 + A9，跑通一轮完整闭环；A4 同账号基线对比需至少 10 条作品，预计第 3 周启用。
+diff --git a/frontend/index.html b/frontend/index.html
+index 13be68b..9775f51 100644
+--- a/frontend/index.html
++++ b/frontend/index.html
+@@ -1 +1 @@
+-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>齐志公益 · 运营工作台</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
++<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><link rel="icon" href="%BASE_URL%assets/qizhi-logo.png"/><title>齐志公益 · 运营工作台</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+diff --git a/frontend/src/App.tsx b/frontend/src/App.tsx
+index a113fe2..0a6ad81 100644
+--- a/frontend/src/App.tsx
++++ b/frontend/src/App.tsx
+@@ -1,54 +1,400 @@
+-import { useEffect, useState } from 'react';
+-import { NavLink, Route, Routes, Navigate, useLocation } from 'react-router-dom';
+-import { loadData, saveChannels } from './services/data';
++import { createContext, useContext, useEffect, useRef, useState } from 'react';
++import { NavLink, Route, Routes, Navigate, useLocation, useSearchParams } from 'react-router-dom';
++import { DATA_SOURCE_META, loadData, saveChannels } from './services/data';
++import type { DataSource } from './services/data';
+ import type { Channel, ContractData } from './types/contract';
+ 
+ const nav = [
+   ['/', '运营总览', '01'], ['/accounts', '账号管理', '02'], ['/calendar', '运营日历', '03'],
+   ['/cases', '公益案例库', '04'], ['/topics', 'AI 分析与选题', '05'], ['/analytics', '传播效果分析', '06'],
+ ];
++
++const SOURCE_STORAGE_KEY = 'qizhi-data-source-v02';
++
+ const blank = (value: string | number | null | undefined) => value === null || value === undefined || value === '' ? '暂无数据' : String(value);
+ const date = (value: string | null | undefined) => value ? value.slice(0, 10) : '暂无日期';
+-const demoLabel = <span className="demo-chip">DEMO 演示数据</span>;
++const statusText = (value?: string | null) => value === 'demo' ? 'DEMO' : value === 'public' ? '公开' : value === 'authorized' ? '获准' : '未标注';
++const statusDetail = (value?: string | null) => value === 'demo' ? 'DEMO 演示' : value === 'public' ? '公开信息' : value === 'authorized' ? '获准数据' : '未标注';
++const LOGO_SRC = `${import.meta.env.BASE_URL}assets/qizhi-logo.png`;
++
++/** 台账核实情况：activity_status 为“待核实”或缺公开主页链接的账号需要郭宇补齐。 */
++const needsCheck = (c: Channel) => c.activity_status === '待核实';
++const missingUrl = (c: Channel) => !c.profile_url;
++function verifySummary(channels: Channel[]) {
++  return { total: channels.length, pending: channels.filter(needsCheck).length, noUrl: channels.filter(missingUrl).length };
++}
++
++/** 从案例 features 中的“发布账号：名称（属性）”读出账号属性，用于筛选；读不到时为“未标注”。 */
++function accountType(features: string | null | undefined): string {
++  const attr = features?.match(/发布账号：[^（(]*[（(]([^）)]*)[）)]/)?.[1] ?? '';
++  if (!attr) return '未标注';
++  if (attr.includes('第三方')) return attr.includes('媒体') ? '第三方媒体' : attr.includes('企业') ? '第三方企业' : '第三方个人';
++  if (attr.includes('官方')) return '机构官方';
++  if (attr.includes('项目')) return '官方项目';
++  return '其他认证';
++}
++
++/** 预置公益节点，仅作排期参考；年度清单待机构确认。月份从 1 开始。 */
++const CAUSE_EVENTS: { month: number; start: number; end: number; name: string }[] = [
++  { month: 4, start: 23, end: 23, name: '世界读书日' },
++  { month: 6, start: 1, end: 1, name: '六一儿童节' },
++  { month: 9, start: 5, end: 5, name: '中华慈善日' },
++  { month: 9, start: 7, end: 9, name: '99 公益日' },
++  { month: 12, start: 5, end: 5, name: '国际志愿者日' },
++];
++const pad = (n: number) => String(n).padStart(2, '0');
++
++const SourceContext = createContext<{ source: DataSource; setSource: (source: DataSource) => void }>({
++  source: 'demo',
++  setSource: () => undefined,
++});
++const useSource = () => useContext(SourceContext);
++
++function readInitialSource(): DataSource {
++  if (typeof window === 'undefined') return 'demo';
++  try {
++    return window.localStorage.getItem(SOURCE_STORAGE_KEY) === 'real' ? 'real' : 'demo';
++  } catch {
++    return 'demo';
++  }
++}
++
++function SourceBadge() {
++  const { source } = useSource();
++  return <span className={source === 'real' ? 'source-chip' : 'demo-chip'}>{DATA_SOURCE_META[source].badge}</span>;
++}
+ 
+-function Header({ title, subtitle, action }: {title: string; subtitle: string; action?: React.ReactNode}) {
++function Header({ title, subtitle, action }: { title: string; subtitle: string; action?: React.ReactNode }) {
+   return <div className="page-head"><div><div className="eyebrow">齐志公益 · 首周原型</div><h1>{title}</h1><p>{subtitle}</p></div><div className="head-action">{action}</div></div>;
+ }
+-function Panel({ title, children, extra }: {title: string; children: React.ReactNode; extra?: React.ReactNode}) {
++
++function Panel({ title, children, extra }: { title: string; children: React.ReactNode; extra?: React.ReactNode }) {
+   return <section className="panel"><div className="panel-head"><h2>{title}</h2>{extra}</div>{children}</section>;
+ }
+-function Overview({ data }: {data: ContractData}) {
+-  const recent = [...data.posts].sort((a,b)=> (b.publish_time ?? '').localeCompare(a.publish_time ?? '')).slice(0,5);
++
++function Empty({ text }: { text: string }) {
++  return <div className="empty">{text}</div>;
++}
++
++function Stat({ label, value, note }: { label: string; value: number; note: string }) {
++  return <div className="stat"><span>{label}</span><strong>{value}</strong><small>{note}</small></div>;
++}
++
++function Overview({ data }: { data: ContractData }) {
++  const { source } = useSource();
++  const meta = DATA_SOURCE_META[source];
++  const isReal = source === 'real';
++  const recent = [...data.posts].sort((a, b) => (b.publish_time ?? '').localeCompare(a.publish_time ?? '')).slice(0, 5);
+   const knownViews = data.metrics.filter(m => m.views !== null && m.views !== undefined);
+-  return <><Header title="运营总览" subtitle="集中查看账号、近期内容与待办。当前仅展示契约样例。" action={demoLabel}/>
+-    <div className="notice">当前为本地演示环境；所有样例均非机构真实运营数据。尚无真实数据更新时点。</div>
+-    <div className="stats"><div className="stat"><span>样例账号</span><strong>{data.channels.length}</strong><small>来源：Channel 样例</small></div><div className="stat"><span>样例内容记录</span><strong>{data.posts.length}</strong><small>来源：Post 样例</small></div><div className="stat"><span>样例运营计划</span><strong>{data.plans.length}</strong><small>来源：Plan 样例</small></div><div className="stat"><span>有播放值的记录</span><strong>{knownViews.length}</strong><small>仅记录条数，不跨平台求和</small></div></div>
+-    <div className="grid-two"><Panel title="近期内容" extra={<NavLink to="/calendar" className="text-link">查看运营日历 →</NavLink>}>{recent.length ? <div className="rows">{recent.map(p=><div className="row" key={p.post_id}><span className="date-box">{date(p.publish_time)}</span><div className="row-main"><b>{p.title}</b><small>{blank(data.channels.find(c=>c.channel_id===p.channel_id)?.account_name)} · {blank(p.topic)}</small></div><span className="small-tag">演示</span></div>)}</div> : <Empty text="暂无内容记录"/>}</Panel>
+-      <Panel title="待处理计划" extra={<NavLink to="/calendar" className="text-link">查看全部 →</NavLink>}>{data.plans.length ? <div className="rows">{data.plans.slice(0,5).map(p=><div className="row" key={p.plan_id}><span className="date-box">{date(p.scheduled_at)}</span><div className="row-main"><b>{p.plan_title}</b><small>{blank(p.owner_role)} · {blank(data.channels.find(c=>c.channel_id===p.channel_id)?.account_name)}</small></div><span className="small-tag">{blank(p.status)}</span></div>)}</div> : <Empty text="暂无运营计划"/>}</Panel></div>
+-    <div className="grid-two"><Panel title="各平台运营概况"><div className="rows">{data.channels.map(c=><div className="row" key={c.channel_id}><span className="platform-mark">{c.platform.slice(0,1)}</span><div className="row-main"><b>{c.account_name}</b><small>{c.platform} · {blank(c.activity_status)}</small></div><span className="small-tag">{c.data_status === 'demo' ? '演示' : c.data_status}</span></div>)}</div></Panel><Panel title="传播数据记录"><p className="muted">首周仅展示原始指标。播放、阅读、互动各有独立口径；暂无可用的跨期趋势与月捐归因数据。</p>{data.metrics.map(m=><div className="metric-line" key={m.metric_id}><span>{date(m.collected_at)} · {m.post_id}</span><b>播放 {blank(m.views)} · 阅读 {blank(m.reads)} · 点赞 {blank(m.likes)}</b></div>)}</Panel></div>
++  return <>
++    <Header title="运营总览" subtitle={isReal ? '只读查看公开账号台账与案例；内容、计划与传播指标尚未导入。' : '集中查看账号、近期内容与待办。当前仅展示契约样例。'} action={<SourceBadge />} />
++    <div className="notice">{meta.note}</div>
++    {isReal ? <div className="stats">
++      <Stat label="公开账号" value={data.channels.length} note={`待核实 ${verifySummary(data.channels).pending} · 缺主页链接 ${verifySummary(data.channels).noUrl}`} />
++      <Stat label="公开案例" value={data.cases.length} note="来源：V0.2 real_data/cases.csv" />
++      <Stat label="AI 选题" value={data.topics.length} note="离线最小验证，review_status=pending" />
++      <Stat label="传播指标" value={data.metrics.length} note="首轮未导入 Metric 记录" />
++    </div> : <div className="stats">
++      <Stat label="样例账号" value={data.channels.length} note="来源：Channel 样例" />
++      <Stat label="样例内容记录" value={data.posts.length} note="来源：Post 样例" />
++      <Stat label="样例运营计划" value={data.plans.length} note="来源：Plan 样例" />
++      <Stat label="有播放值的记录" value={knownViews.length} note="仅记录条数，不跨平台求和" />
++    </div>}
++    <div className="grid-two">
++      <Panel title="近期内容" extra={<NavLink to="/calendar" className="text-link">查看运营日历 →</NavLink>}>
++        {recent.length ? <div className="rows">{recent.map(p => <div className="row" key={p.post_id}><span className="date-box">{date(p.publish_time)}</span><div className="row-main"><b>{p.title}</b><small>{blank(data.channels.find(c => c.channel_id === p.channel_id)?.account_name)} · {blank(p.topic)}</small></div><span className="small-tag">{statusText(p.data_status)}</span></div>)}</div> : <Empty text={isReal ? '真实数据首轮未含 Post 记录；等待账号历史内容导入。' : '暂无内容记录'} />}
++      </Panel>
++      <Panel title="待处理计划" extra={<NavLink to="/calendar" className="text-link">查看全部 →</NavLink>}>
++        {data.plans.length ? <div className="rows">{data.plans.slice(0, 5).map(p => <div className="row" key={p.plan_id}><span className="date-box">{date(p.scheduled_at)}</span><div className="row-main"><b>{p.plan_title}</b><small>{blank(p.owner_role)} · {blank(data.channels.find(c => c.channel_id === p.channel_id)?.account_name)}</small></div><span className="small-tag">{blank(p.status)}</span></div>)}</div> : <Empty text={isReal ? '真实数据首轮未含 Plan 记录。' : '暂无运营计划'} />}
++      </Panel>
++    </div>
++    <div className="grid-two">
++      <Panel title="各平台运营概况"><div className="rows">{data.channels.map(c => <div className="row" key={c.channel_id}><span className="platform-mark">{c.platform.slice(0, 1)}</span><div className="row-main"><b>{c.account_name}</b><small>{c.platform} · {blank(c.activity_status)}</small></div><span className="small-tag">{statusText(c.data_status)}</span></div>)}</div></Panel>
++      <Panel title="传播数据记录">
++        <p className="muted">首周仅展示原始指标。播放、阅读、互动各有独立口径；暂无可用的跨期趋势与月捐归因数据。</p>
++        {data.metrics.length ? data.metrics.map(m => <div className="metric-line" key={m.metric_id}><span>{date(m.collected_at)} · {m.post_id}</span><b>播放 {blank(m.views)} · 阅读 {blank(m.reads)} · 点赞 {blank(m.likes)}</b></div>) : <Empty text={isReal ? '真实数据首轮未含 Metric 记录；传播分析待授权数据接入。' : '暂无传播数据'} />}
++      </Panel>
++    </div>
+   </>;
+ }
+-function Empty({text}: {text:string}) {return <div className="empty">{text}</div>}
+-const emptyForm = {platform:'',account_name:'',profile_url:'',content_type:'',activity_status:'',available_metrics:'',pilot_suggestion:''};
++
++const emptyForm = { platform: '', account_name: '', profile_url: '', content_type: '', activity_status: '', available_metrics: '', pilot_suggestion: '' };
+ type Form = typeof emptyForm;
+-function Accounts({ data, onSave }: {data:ContractData;onSave:(channels:Channel[])=>void}) {
+-  const [query,setQuery]=useState(''); const [platform,setPlatform]=useState(''); const [status,setStatus]=useState(''); const [selected,setSelected]=useState<Channel|null>(null); const [editing,setEditing]=useState<Channel|null>(null); const [form,setForm]=useState<Form>(emptyForm); const [error,setError]=useState('');
+-  const platforms=[...new Set(data.channels.map(c=>c.platform))];
+-  const filtered=data.channels.filter(c=>(!platform||c.platform===platform)&&(!status||(c.activity_status??'')===status)&&(!query||`${c.account_name} ${c.platform}`.toLowerCase().includes(query.trim().toLowerCase())));
+-  const open=(channel:Channel|null)=>{setEditing(channel);setForm(channel?{platform:channel.platform,account_name:channel.account_name,profile_url:channel.profile_url??'',content_type:channel.content_type??'',activity_status:channel.activity_status??'',available_metrics:channel.available_metrics??'',pilot_suggestion:channel.pilot_suggestion??''}:emptyForm);setError('')};
+-  const submit=(event:React.FormEvent)=>{event.preventDefault();if(!form.platform.trim()||!form.account_name.trim()){setError('请填写平台和账号名称。');return} if(form.profile_url.trim()){try {const url=new URL(form.profile_url);if(!['http:','https:'].includes(url.protocol)) throw new Error()} catch {setError('公开主页链接应为 http 或 https 地址。');return}}
+-    const channel:Channel={channel_id:editing?.channel_id ?? `CHANNEL_DEMO_${Date.now()}`,platform:form.platform.trim(),account_name:form.account_name.trim(),profile_url:form.profile_url.trim()||null,content_type:form.content_type.trim()||null,activity_status:form.activity_status.trim()||null,available_metrics:form.available_metrics.trim()||null,pilot_suggestion:form.pilot_suggestion.trim()||null,data_status:'demo'};
+-    const next=editing?data.channels.map(c=>c.channel_id===editing.channel_id?channel:c):[...data.channels,channel];try {onSave(next)} catch {setError('本地保存失败，请检查浏览器存储权限。');return}setEditing(null);setSelected(channel);setForm(emptyForm);(document.getElementById('account-dialog') as HTMLDialogElement).close();};
+-  return <><Header title="账号管理" subtitle="维护平台账号台账；本地新增和编辑记录均标记为演示数据。" action={<><span className="demo-chip">DEMO 演示数据</span><button className="primary" onClick={()=>{open(null);(document.getElementById('account-dialog') as HTMLDialogElement).showModal()}}>＋ 新增账号</button></>}/>
+-    <div className="notice">台账不代表已授权平台账号或已接入 API。页面修改仅保存在当前浏览器。</div>
+-    <Panel title="账号列表" extra={<span className="muted">共 {filtered.length} 条</span>}><div className="filters"><label>搜索账号<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="输入账号名称或平台"/></label><label>平台筛选<select value={platform} onChange={e=>setPlatform(e.target.value)}><option value="">全部平台</option>{platforms.map(p=><option key={p}>{p}</option>)}</select></label><label>运营状态<select value={status} onChange={e=>setStatus(e.target.value)}><option value="">全部状态</option>{[...new Set(data.channels.map(c=>c.activity_status).filter((x):x is string=>Boolean(x)))].map(s=><option key={s}>{s}</option>)}</select></label><button className="secondary" onClick={()=>{setQuery('');setPlatform('');setStatus('')}}>清除筛选</button></div>
+-    {filtered.length?<div className="table-wrap"><table><thead><tr><th>平台 / 账号</th><th>内容类型</th><th>运营状态</th><th>可得指标</th><th>来源</th><th>操作</th></tr></thead><tbody>{filtered.map(c=><tr key={c.channel_id}><td><b>{c.account_name}</b><small>{c.platform}</small></td><td>{blank(c.content_type)}</td><td>{blank(c.activity_status)}</td><td>{blank(c.available_metrics)}</td><td><span className="small-tag">{c.data_status==='demo'?'DEMO':c.data_status}</span></td><td><button className="link-button" onClick={()=>setSelected(c)}>详情</button><button className="link-button" onClick={()=>{open(c);(document.getElementById('account-dialog') as HTMLDialogElement).showModal()}}>编辑</button></td></tr>)}</tbody></table></div>:<Empty text="没有符合条件的账号；可调整筛选或新增演示账号。"/>}</Panel>
+-    {selected&&<Panel title="账号详情" extra={<button className="link-button" onClick={()=>setSelected(null)}>关闭</button>}><div className="detail-grid"><div><span>平台</span><b>{selected.platform}</b></div><div><span>账号名称</span><b>{selected.account_name}</b></div><div><span>运营状态</span><b>{blank(selected.activity_status)}</b></div><div><span>数据来源</span><b>{selected.data_status==='demo'?'DEMO 演示':'来源待核'}</b></div><div><span>数据更新时间</span><b>契约未提供，待确认</b></div><div><span>历史内容</span><b>{data.posts.filter(p=>p.channel_id===selected.channel_id).length} 条样例</b></div></div><div className="rows">{data.posts.filter(p=>p.channel_id===selected.channel_id).map(p=><div className="row" key={p.post_id}><span className="date-box">{date(p.publish_time)}</span><span className="row-main"><b>{p.title}</b><small>{blank(p.topic)}</small></span></div>)}</div>{selected.profile_url&&<a className="text-link" href={selected.profile_url} target="_blank" rel="noreferrer">打开公开主页 →</a>}</Panel>}
+-    <dialog id="account-dialog" className="dialog"><form onSubmit={submit}><div className="dialog-head"><h2>{editing?'编辑账号':'新增演示账号'}</h2><button type="button" className="close" onClick={()=>{(document.getElementById('account-dialog') as HTMLDialogElement).close();setError('')}} aria-label="关闭">×</button></div><p className="muted">本地台账演示；不会连接真实平台。</p><div className="form-grid">{([['platform','平台 *'],['account_name','账号名称 *'],['profile_url','公开主页链接'],['content_type','主要内容类型'],['activity_status','运营状态'],['available_metrics','可得指标'],['pilot_suggestion','试点建议']] as [keyof Form,string][]).map(([key,label])=><label key={key}>{label}<input value={form[key]} onChange={e=>setForm({...form,[key]:e.target.value})} placeholder={key==='platform'?'例如：微信视频号':undefined}/></label>)}</div>{error&&<p className="form-error" role="alert">{error}</p>}<div className="dialog-actions"><button type="button" className="secondary" onClick={()=>{(document.getElementById('account-dialog') as HTMLDialogElement).close();setError('')}}>取消</button><button type="submit" className="primary">保存演示账号</button></div></form></dialog>
++
++function Accounts({ data, onSave }: { data: ContractData; onSave: (channels: Channel[]) => void }) {
++  const { source } = useSource();
++  const readOnly = source === 'real';
++  const [query, setQuery] = useState('');
++  const [platform, setPlatform] = useState('');
++  const [status, setStatus] = useState('');
++  const [onlyIssues, setOnlyIssues] = useState(false);
++  const [selected, setSelected] = useState<Channel | null>(null);
++  const [editing, setEditing] = useState<Channel | null>(null);
++  const [form, setForm] = useState<Form>(emptyForm);
++  const [error, setError] = useState('');
++  const platforms = [...new Set(data.channels.map(c => c.platform))];
++  const summary = verifySummary(data.channels);
++  const filtered = data.channels.filter(c => (!onlyIssues || needsCheck(c) || missingUrl(c)) && (!platform || c.platform === platform) && (!status || (c.activity_status ?? '') === status) && (!query || `${c.account_name} ${c.platform}`.toLowerCase().includes(query.trim().toLowerCase())));
++  const history = selected ? data.posts.filter(p => p.channel_id === selected.channel_id) : [];
++  const open = (channel: Channel | null) => {
++    setEditing(channel);
++    setForm(channel ? { platform: channel.platform, account_name: channel.account_name, profile_url: channel.profile_url ?? '', content_type: channel.content_type ?? '', activity_status: channel.activity_status ?? '', available_metrics: channel.available_metrics ?? '', pilot_suggestion: channel.pilot_suggestion ?? '' } : emptyForm);
++    setError('');
++  };
++  const submit = (event: React.FormEvent) => {
++    event.preventDefault();
++    if (!form.platform.trim() || !form.account_name.trim()) { setError('请填写平台和账号名称。'); return; }
++    if (form.profile_url.trim()) {
++      try { const url = new URL(form.profile_url); if (!['http:', 'https:'].includes(url.protocol)) throw new Error(); } catch { setError('公开主页链接应为 http 或 https 地址。'); return; }
++    }
++    const channel: Channel = { channel_id: editing?.channel_id ?? `CHANNEL_DEMO_${Date.now()}`, platform: form.platform.trim(), account_name: form.account_name.trim(), profile_url: form.profile_url.trim() || null, content_type: form.content_type.trim() || null, activity_status: form.activity_status.trim() || null, available_metrics: form.available_metrics.trim() || null, pilot_suggestion: form.pilot_suggestion.trim() || null, data_status: 'demo' };
++    const next = editing ? data.channels.map(c => c.channel_id === editing.channel_id ? channel : c) : [...data.channels, channel];
++    try { onSave(next); } catch { setError('本地保存失败，请检查浏览器存储权限。'); return; }
++    setEditing(null); setSelected(channel); setForm(emptyForm);
++    (document.getElementById('account-dialog') as HTMLDialogElement).close();
++  };
++  const closeDialog = () => { (document.getElementById('account-dialog') as HTMLDialogElement).close(); setError(''); };
++  return <>
++    <Header title="账号管理" subtitle={readOnly ? '只读查看 15 个公开账号台账；真实数据不在浏览器内修改。' : '维护平台账号台账；本地新增和编辑记录均标记为演示数据。'} action={<>{readOnly && <span className="small-tag">只读</span>}<SourceBadge />{!readOnly && <button className="primary" onClick={() => { open(null); (document.getElementById('account-dialog') as HTMLDialogElement).showModal(); }}>＋ 新增账号</button>}</>} />
++    <div className="notice">{readOnly ? '公开台账只读：数据状态为 public，账号更新时间与平台授权状态待确认；本页不会写入真实数据。' : '台账不代表已授权平台账号或已接入 API。页面修改仅保存在当前浏览器。'}</div>
++    <div className="verify-bar" aria-label="台账核实情况">
++      <span>台账核实：</span>
++      <b>已核实 {summary.total - summary.pending}</b>
++      <b className={summary.pending ? 'warn' : ''}>待核实 {summary.pending}</b>
++      <b className={summary.noUrl ? 'warn' : ''}>缺主页链接 {summary.noUrl}</b>
++      <label className="check"><input type="checkbox" checked={onlyIssues} onChange={e => setOnlyIssues(e.target.checked)} />只看需补齐</label>
++    </div>
++    <Panel title="账号列表" extra={<span className="muted">共 {filtered.length} 条</span>}>
++      <div className="filters">
++        <label>搜索账号<input value={query} onChange={e => setQuery(e.target.value)} placeholder="输入账号名称或平台" /></label>
++        <label>平台筛选<select value={platform} onChange={e => setPlatform(e.target.value)}><option value="">全部平台</option>{platforms.map(p => <option key={p}>{p}</option>)}</select></label>
++        <label>运营状态<select value={status} onChange={e => setStatus(e.target.value)}><option value="">全部状态</option>{[...new Set(data.channels.map(c => c.activity_status).filter((x): x is string => Boolean(x)))].map(s => <option key={s}>{s}</option>)}</select></label>
++        <button className="secondary" onClick={() => { setQuery(''); setPlatform(''); setStatus(''); setOnlyIssues(false); }}>清除筛选</button>
++      </div>
++      {filtered.length ? <div className="table-wrap"><table><thead><tr><th>平台 / 账号</th><th>内容类型</th><th>运营状态</th><th>可得指标</th><th>来源</th><th>操作</th></tr></thead><tbody>{filtered.map(c => <tr key={c.channel_id}><td><b>{c.account_name}</b><small>{c.platform}{missingUrl(c) && <span className="warn-tag">缺主页链接</span>}</small></td><td>{blank(c.content_type)}</td><td>{blank(c.activity_status)}</td><td>{blank(c.available_metrics)}</td><td><span className="small-tag">{statusText(c.data_status)}</span></td><td><button className="link-button" onClick={() => setSelected(c)}>详情</button>{!readOnly && <button className="link-button" onClick={() => { open(c); (document.getElementById('account-dialog') as HTMLDialogElement).showModal(); }}>编辑</button>}</td></tr>)}</tbody></table></div> : <Empty text={readOnly ? '没有符合条件的公开账号。' : '没有符合条件的账号；可调整筛选或新增演示账号。'} />}
++    </Panel>
++    {selected && <Panel title="账号详情" extra={<button className="link-button" onClick={() => setSelected(null)}>关闭</button>}>
++      <div className="detail-grid">
++        <div><span>平台</span><b>{selected.platform}</b></div>
++        <div><span>账号名称</span><b>{selected.account_name}</b></div>
++        <div><span>运营状态</span><b>{blank(selected.activity_status)}</b></div>
++        <div><span>数据来源</span><b>{statusDetail(selected.data_status)}</b></div>
++        <div><span>数据更新时间</span><b>契约未提供，待确认</b></div>
++        <div><span>历史内容</span><b>{history.length ? `${history.length} 条${readOnly ? '记录' : '样例'}` : (readOnly ? '首轮未导入 Post 记录' : '暂无关联内容')}</b></div>
++      </div>
++      {history.length > 0 && <div className="rows">{history.map(p => <div className="row" key={p.post_id}><span className="date-box">{date(p.publish_time)}</span><span className="row-main"><b>{p.title}</b><small>{blank(p.topic)}</small></span></div>)}</div>}
++      {selected.profile_url && <a className="text-link" href={selected.profile_url} target="_blank" rel="noreferrer">打开公开主页 →</a>}
++    </Panel>}
++    {!readOnly && <dialog id="account-dialog" className="dialog"><form onSubmit={submit}>
++      <div className="dialog-head"><h2>{editing ? '编辑账号' : '新增演示账号'}</h2><button type="button" className="close" onClick={closeDialog} aria-label="关闭">×</button></div>
++      <p className="muted">本地台账演示；不会连接真实平台。</p>
++      <div className="form-grid">{([['platform', '平台 *'], ['account_name', '账号名称 *'], ['profile_url', '公开主页链接'], ['content_type', '主要内容类型'], ['activity_status', '运营状态'], ['available_metrics', '可得指标'], ['pilot_suggestion', '试点建议']] as [keyof Form, string][]).map(([key, label]) => <label key={key}>{label}<input value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })} placeholder={key === 'platform' ? '例如：微信视频号' : undefined} /></label>)}</div>
++      {error && <p className="form-error" role="alert">{error}</p>}
++      <div className="dialog-actions"><button type="button" className="secondary" onClick={closeDialog}>取消</button><button type="submit" className="primary">保存演示账号</button></div>
++    </form></dialog>}
++  </>;
++}
++
++function MonthView({ data }: { data: ContractData }) {
++  const firstPlan = [...data.plans].map(p => p.scheduled_at).filter((x): x is string => Boolean(x)).sort()[0];
++  const today = new Date();
++  const [cursor, setCursor] = useState(() => {
++    const base = firstPlan ? new Date(`${firstPlan.slice(0, 10)}T00:00:00`) : today;
++    return { y: base.getFullYear(), m: base.getMonth() + 1 };
++  });
++  const { y, m } = cursor;
++  const days = new Date(y, m, 0).getDate();
++  const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7; // 周一为一周第一天
++  const prefix = `${y}-${pad(m)}-`;
++  const todayKey = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
++  const move = (step: number) => setCursor(({ y: cy, m: cm }) => {
++    const n = cm + step;
++    return n < 1 ? { y: cy - 1, m: 12 } : n > 12 ? { y: cy + 1, m: 1 } : { y: cy, m: n };
++  });
++  const cells: (number | null)[] = [...Array(lead).fill(null), ...Array.from({ length: days }, (_, i) => i + 1)];
++  while (cells.length % 7) cells.push(null);
++  return <Panel title={`${y} 年 ${m} 月`} extra={<div className="month-nav">
++    <button className="secondary" onClick={() => move(-1)} aria-label="上个月">‹ 上月</button>
++    <button className="secondary" onClick={() => setCursor({ y: today.getFullYear(), m: today.getMonth() + 1 })}>本月</button>
++    <button className="secondary" onClick={() => move(1)} aria-label="下个月">下月 ›</button>
++  </div>}>
++    <div className="month-grid" role="grid" aria-label={`${y} 年 ${m} 月运营日历`}>
++      {['一', '二', '三', '四', '五', '六', '日'].map(d => <div key={d} className="month-head" role="columnheader">周{d}</div>)}
++      {cells.map((day, i) => {
++        if (day === null) return <div key={`b${i}`} className="month-cell blank" />;
++        const key = `${prefix}${pad(day)}`;
++        const plans = data.plans.filter(p => p.scheduled_at?.slice(0, 10) === key);
++        const events = CAUSE_EVENTS.filter(e => e.month === m && day >= e.start && day <= e.end);
++        return <div key={key} className={`month-cell${key === todayKey ? ' today' : ''}`} role="gridcell">
++          <span className="month-day">{day}</span>
++          {events.map(e => <span key={e.name} className="cause-event">{e.name}</span>)}
++          {plans.map(p => <span key={p.plan_id} className="plan-chip" title={`${p.plan_title} · ${blank(p.status)}`}>{p.plan_title}</span>)}
++        </div>;
++      })}
++    </div>
++    <p className="muted">橙色为预置公益节点（世界读书日、六一、中华慈善日、99 公益日、国际志愿者日），仅作排期参考，年度清单待机构确认；蓝色为运营计划。</p>
++  </Panel>;
++}
++
++function Calendar({ data }: { data: ContractData }) {
++  const { source } = useSource();
++  const isReal = source === 'real';
++  return <>
++    <Header title="运营日历" subtitle={isReal ? '真实数据首轮未含 Plan 记录；月视图仅显示预置公益节点。' : '按月查看计划与公益节点；下方为计划列表。'} action={<SourceBadge />} />
++    <MonthView data={data} />
++    <Panel title="计划记录">{data.plans.length ? <div className="rows">{data.plans.map(p => <div className="row" key={p.plan_id}><span className="date-box">{date(p.scheduled_at)}</span><div className="row-main"><b>{p.plan_title}</b><small>{blank(data.channels.find(c => c.channel_id === p.channel_id)?.account_name)} · 负责人：{blank(p.owner_role)}</small></div><span className="small-tag">{blank(p.status)}</span></div>)}</div> : <Empty text={isReal ? '真实数据首轮未含 Plan 记录。' : '暂无计划记录'} />}</Panel>
++  </>;
++}
++
++function Cases({ data }: { data: ContractData }) {
++  const { source } = useSource();
++  const isReal = source === 'real';
++  const [params, setParams] = useSearchParams();
++  const selected = params.get('case');
++  const setSelected = (id: string | null) => setParams(id ? { case: id } : {}, { replace: false });
++  const [org, setOrg] = useState('');
++  const [acct, setAcct] = useState('');
++  const [sort, setSort] = useState<'default' | 'comments' | 'date'>('default');
++  const detailRef = useRef<HTMLDivElement>(null);
++  const citedBy = (id: string) => data.topics.filter(t => t.evidence_case_ids.includes(id));
++  const current = data.cases.find(c => c.case_id === selected);
++  useEffect(() => { if (current) detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [current]);
++  const orgs = [...new Set(data.cases.map(c => c.organization).filter((x): x is string => Boolean(x)))];
++  const accts = [...new Set(data.cases.map(c => accountType(c.features)))];
++  const list = data.cases.filter(c => (!org || c.organization === org) && (!acct || accountType(c.features) === acct));
++  // 评论数排序只在单一机构内启用，避免跨账号比较绝对数；未知值排在最后。
++  const sorted = sort === 'comments' && org
++    ? [...list].sort((a, b) => (b.comments ?? -1) - (a.comments ?? -1))
++    : sort === 'date' ? [...list].sort((a, b) => (b.publish_time ?? '').localeCompare(a.publish_time ?? '')) : list;
++  return <>
++    <Header title="公益案例库" subtitle={isReal ? '15 条公开抖音案例，均保留来源链接与采集日期；指标为页面可见值。' : '案例列表和详情布局；真实案例由研究负责人后续提供。'} action={<SourceBadge />} />
++    <Panel title="参考案例" extra={<span className="muted">共 {sorted.length} 条</span>}>
++      <div className="filters">
++        <label>机构<select value={org} onChange={e => setOrg(e.target.value)}><option value="">全部机构</option>{orgs.map(o => <option key={o}>{o}</option>)}</select></label>
++        <label>发布账号属性<select value={acct} onChange={e => setAcct(e.target.value)}><option value="">全部属性</option>{accts.map(a => <option key={a}>{a}</option>)}</select></label>
++        <label>排序<select value={sort} onChange={e => setSort(e.target.value as typeof sort)}><option value="default">默认（案例编号）</option><option value="date">发布时间（新→旧）</option><option value="comments" disabled={!org}>评论数（需先选机构）</option></select></label>
++        <button className="secondary" onClick={() => { setOrg(''); setAcct(''); setSort('default'); }}>清除筛选</button>
++      </div>
++      {sort === 'comments' && !org && <p className="muted">评论数排序仅在选定单一机构后生效，不跨账号比较。</p>}
++      {sorted.length ? <div className="rows">{sorted.map(c => <button className={`row row-button${c.case_id === selected ? ' row-active' : ''}`} key={c.case_id} onClick={() => setSelected(c.case_id)}><span className="platform-mark">{c.case_id}</span><span className="row-main"><b>{c.title}</b><small>{c.organization} · {accountType(c.features)} · {blank(c.topic)} · 评论 {blank(c.comments)}</small></span><span className="small-tag">{statusText(c.data_status)}</span><span className="text-link">查看详情 →</span></button>)}</div> : <Empty text="没有符合条件的案例" />}
++    </Panel>
++    {selected && !current && <div className="error" role="alert">未找到案例 {selected}，可能不属于当前数据源。</div>}
++    {current && <div ref={detailRef}><Panel title={`案例详情 · ${current.case_id}`} extra={<button className="link-button" onClick={() => setSelected(null)}>关闭</button>}>
++      <p>{blank(current.summary)}</p>
++      <div className="detail-grid">
++        <div><span>机构</span><b>{blank(current.organization)}</b></div>
++        <div><span>平台 / 形式</span><b>{blank(current.platform)} · {blank(current.content_type)}</b></div>
++        <div><span>主题</span><b>{blank(current.topic)}</b></div>
++        <div><span>发布时间</span><b>{date(current.publish_time)}</b></div>
++        <div><span>采集日期</span><b>{date(current.collected_at)}</b></div>
++        <div><span>数据状态</span><b>{statusDetail(current.data_status)}</b></div>
++      </div>
++      <div className="case-metrics">
++        <div><span>播放</span><b>{blank(current.views)}</b></div>
++        <div><span>阅读</span><b>{blank(current.reads)}</b></div>
++        <div><span>点赞</span><b>{blank(current.likes)}</b></div>
++        <div><span>评论</span><b>{blank(current.comments)}</b></div>
++        <div><span>分享</span><b>{blank(current.shares)}</b></div>
++      </div>
++      {current.features && <p className="muted">传播特征：{current.features}</p>}
++      {current.reference_value && <p className="muted">参考价值：{current.reference_value}</p>}
++      {current.source_url ? <a className="text-link" href={current.source_url} target="_blank" rel="noreferrer">打开原文链接 →</a> : <p className="muted">无公开原文链接。</p>}
++      {citedBy(current.case_id).length > 0 && <p className="muted">被以下选题引用：{citedBy(current.case_id).map(t => <NavLink key={t.topic_id} className="text-link evidence-link" to="/topics">{t.topic_title}</NavLink>)}</p>}
++    </Panel></div>}
++  </>;
++}
++
++function Topics({ data }: { data: ContractData }) {
++  const { source } = useSource();
++  const isReal = source === 'real';
++  const caseById = new Map(data.cases.map(c => [c.case_id, c]));
++  const evidence = (ids: string[]) => ids.length ? <span className="evidence-list">{ids.map(id => {
++    const item = caseById.get(id);
++    return item
++      ? <NavLink key={id} className="text-link evidence-link" to={`/cases?case=${encodeURIComponent(id)}`} title={item.title}>{id}《{item.title.length > 18 ? `${item.title.slice(0, 18)}…` : item.title}》</NavLink>
++      : <span key={id} className="warn-tag">{id}（案例库中不存在）</span>;
++  })}</span> : '暂无数据';
++  return <>
++    <Header title="AI 分析与选题" subtitle={isReal ? '李彦颜 V0.2 离线最小验证输出（3 条）；证据与局限待张红复核，review_status 均为 pending。' : '仅展示结构化选题样例；真实分析由接口负责人交接。'} action={<SourceBadge />} />
++    {data.topics.length ? data.topics.map(t => <Panel key={t.topic_id} title={t.topic_title} extra={<><span className="small-tag">审核：{t.review_status}</span> <span className="small-tag">{statusText(t.data_status)}</span></>}>
++      <div className="detail-grid">
++        <div><span>推荐依据</span><b>{blank(t.recommendation_reason)}</b></div>
++        <div><span>推荐平台</span><b>{t.recommended_platforms?.join('、') || '暂无数据'}</b></div>
++        <div><span>参考案例</span><b>{evidence(t.evidence_case_ids)}</b></div>
++        <div><span>建议形式</span><b>{blank(t.suggested_format)}</b></div>
++        <div><span>验证指标</span><b>{t.validation_metrics?.join('、') || '暂无数据'}</b></div>
++        <div><span>局限</span><b>{blank(t.limitations)}</b></div>
++      </div>
++      <p className="muted">目标受众：契约 V0.2 未定义该字段，待接口负责人确认；AI 输出需人工审核后才可作为正式选题。</p>
++    </Panel>) : <Panel title="选题建议"><Empty text={isReal ? '真实数据首轮未含 Topic 记录。' : '暂无选题'} /></Panel>}
++  </>;
++}
++
++function Analytics({ data }: { data: ContractData }) {
++  const { source } = useSource();
++  const isReal = source === 'real';
++  return <>
++    <Header title="传播效果分析" subtitle={isReal ? '真实数据首轮未含 Metric 记录；接入授权指标后展示同平台比较。' : '按原始指标展示基础分析；暂无真实归因时不计算月捐转化。'} action={<SourceBadge />} />
++    <div className="notice">{isReal ? '真实快照未导入传播指标；页面保留原始口径展示区，不计算月捐转化。' : '播放、阅读与互动指标分别展示。所有当前数值仅用于页面验证。'}</div>
++    <Panel title="内容指标">{data.metrics.length ? <div className="table-wrap"><table><thead><tr><th>内容 ID</th><th>采集日期</th><th>播放</th><th>阅读</th><th>点赞</th><th>评论</th><th>转发</th></tr></thead><tbody>{data.metrics.map(m => <tr key={m.metric_id}><td>{m.post_id}</td><td>{date(m.collected_at)}</td><td>{blank(m.views)}</td><td>{blank(m.reads)}</td><td>{blank(m.likes)}</td><td>{blank(m.comments)}</td><td>{blank(m.shares)}</td></tr>)}</tbody></table></div> : <Empty text={isReal ? '真实数据首轮未含 Metric 记录。' : '暂无传播数据'} />}</Panel>
++    <Panel title="单条内容原始指标图">
++      {data.metrics.length ? <>{data.metrics.map(m => <div key={m.metric_id} className="chart-group"><div className="muted">{m.post_id} · {date(m.collected_at)}</div>{([['播放', m.views], ['阅读', m.reads], ['点赞', m.likes], ['评论', m.comments], ['转发', m.shares]] as [string, number | null | undefined][]).map(([label, value]) => <div className="chart-row" key={label}><span>{label}</span><div className="chart-track"><div className="chart-bar" style={{ width: value == null ? '0%' : `${Math.min(100, Math.max(5, value / Math.max(1, ...[m.views, m.reads, m.likes, m.comments, m.shares].filter((n): n is number => n != null)) * 100))}%` }} /></div><b>{blank(value)}</b></div>)}</div>)}<p className="muted">仅展示单条内容的原始量级，不作跨平台比较。</p></> : <Empty text={isReal ? '尚无指标记录，暂不生成图表。' : '暂无可视化数据'} />}
++    </Panel>
++    <Panel title="趋势与渠道比较"><Empty text={isReal ? '真实数据首轮未含 Metric / Post 记录，不足以形成同平台趋势。' : '样例不足以形成同平台跨期趋势；接入获准数据后展示。'} /></Panel>
+   </>;
+ }
+-function Calendar({data}:{data:ContractData}) {return <><Header title="运营日历" subtitle="按计划日期查看选题与发布状态；首周提供计划列表。" action={demoLabel}/><Panel title="计划记录">{data.plans.length?<div className="rows">{data.plans.map(p=><div className="row" key={p.plan_id}><span className="date-box">{date(p.scheduled_at)}</span><div className="row-main"><b>{p.plan_title}</b><small>{blank(data.channels.find(c=>c.channel_id===p.channel_id)?.account_name)} · 负责人：{blank(p.owner_role)}</small></div><span className="small-tag">{blank(p.status)}</span></div>)}</div>:<Empty text="暂无计划记录"/>}</Panel></>}
+-function Cases({data}:{data:ContractData}) {const [selected,setSelected]=useState<string|null>(null); const current=data.cases.find(c=>c.case_id===selected);return <><Header title="公益案例库" subtitle="案例列表和详情布局；真实案例由研究负责人后续提供。" action={demoLabel}/><Panel title="参考案例">{data.cases.length?<div className="rows">{data.cases.map(c=><button className="row row-button" key={c.case_id} onClick={()=>setSelected(c.case_id)}><span className="platform-mark">案</span><span className="row-main"><b>{c.title}</b><small>{c.organization} · {c.platform} · {blank(c.topic)}</small></span><span className="text-link">查看详情 →</span></button>)}</div>:<Empty text="暂无案例"/>}</Panel>{current&&<Panel title="案例详情" extra={<button className="link-button" onClick={()=>setSelected(null)}>关闭</button>}><p>{blank(current.summary)}</p><p className="muted">主题：{blank(current.topic)} · 形式：{blank(current.content_type)} · 来源：{blank(current.source_url)} · 采集：{date(current.collected_at)}</p></Panel>}</>}
+-function Topics({data}:{data:ContractData}) {return <><Header title="AI 分析与选题" subtitle="仅展示结构化选题样例；真实分析由接口负责人交接。" action={demoLabel}/>{data.topics.map(t=><Panel key={t.topic_id} title={t.topic_title}><div className="detail-grid"><div><span>推荐依据</span><b>{blank(t.recommendation_reason)}</b></div><div><span>推荐平台</span><b>{t.recommended_platforms?.join('、')||'暂无数据'}</b></div><div><span>参考案例 ID</span><b>{t.evidence_case_ids?.join('、')||'暂无数据'}</b></div><div><span>建议形式</span><b>{blank(t.suggested_format)}</b></div><div><span>验证指标</span><b>{t.validation_metrics?.join('、')||'暂无数据'}</b></div><div><span>局限</span><b>{blank(t.limitations)}</b></div></div><p className="muted">目标受众：当前 V0.1 Topic 契约未定义，待接口负责人确认。</p></Panel>)}</>}
+-function Analytics({data}:{data:ContractData}) {return <><Header title="传播效果分析" subtitle="按原始指标展示基础分析；暂无真实归因时不计算月捐转化。" action={demoLabel}/><div className="notice">播放、阅读与互动指标分别展示。所有当前数值仅用于页面验证。</div><Panel title="内容指标">{data.metrics.length?<div className="table-wrap"><table><thead><tr><th>内容 ID</th><th>采集日期</th><th>播放</th><th>阅读</th><th>点赞</th><th>评论</th><th>转发</th></tr></thead><tbody>{data.metrics.map(m=><tr key={m.metric_id}><td>{m.post_id}</td><td>{date(m.collected_at)}</td><td>{blank(m.views)}</td><td>{blank(m.reads)}</td><td>{blank(m.likes)}</td><td>{blank(m.comments)}</td><td>{blank(m.shares)}</td></tr>)}</tbody></table></div>:<Empty text="暂无传播数据"/>}</Panel><Panel title="单条内容原始指标图">{data.metrics.map(m=><div key={m.metric_id} className="chart-group"><div className="muted">{m.post_id} · {date(m.collected_at)}</div>{([["播放",m.views],["阅读",m.reads],["点赞",m.likes],["评论",m.comments],["转发",m.shares]] as [string,number|null|undefined][]).map(([label,value])=><div className="chart-row" key={label}><span>{label}</span><div className="chart-track"><div className="chart-bar" style={{width:value==null?"0%":`${Math.min(100,Math.max(5,value/Math.max(1,...[m.views,m.reads,m.likes,m.comments,m.shares].filter((n):n is number=>n!=null))*100))}%`}}/></div><b>{blank(value)}</b></div>)}</div>)}<p className="muted">仅展示单条内容的原始量级，不作跨平台比较。</p></Panel><Panel title="趋势与渠道比较"><Empty text="样例不足以形成同平台跨期趋势；接入获准数据后展示。"/></Panel></>}
+-export default function App(){const [data,setData]=useState<ContractData|null>(null);const [error,setError]=useState('');const route=useLocation();useEffect(()=>{loadData().then(setData).catch(e=>setError(e instanceof Error?e.message:'数据读取失败'))},[]);const save=(channels:Channel[])=>{saveChannels(channels);setData(current=>current?{...current,channels}:current)};const label=nav.find(([path])=>path===route.pathname)?.[1]??'运营总览';return <div className="shell"><aside className="sidebar"><div className="brand"><img src="/assets/qizhi-logo.png" alt="齐志社工中心标志"/><span className="brand-subtitle">AI 运营工作台</span></div><div className="nav-caption">工作空间</div><nav aria-label="主导航">{nav.map(([path,title,number])=><NavLink key={path} to={path} end={path==='/'} className={({isActive})=>`nav-item${isActive?' active':''}`}><span>{number}</span>{title}</NavLink>)}</nav><div className="sidebar-foot">第一周 Web 原型<br/>数据契约 V0.1 · DEMO</div></aside><main className="main"><div className="topbar"><span>工作台 / {label}</span><span className="topbar-right">本地演示 · 无真实账号接入</span></div><div className="content">{error?<div className="error" role="alert">数据读取失败：{error}</div>:!data?<div className="loading">正在读取演示数据…</div>:<Routes><Route path="/" element={<Overview data={data}/>}/><Route path="/accounts" element={<Accounts data={data} onSave={save}/>}/><Route path="/calendar" element={<Calendar data={data}/>}/><Route path="/cases" element={<Cases data={data}/>}/><Route path="/topics" element={<Topics data={data}/>}/><Route path="/analytics" element={<Analytics data={data}/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes>}</div></main></div>}
++
++export default function App() {
++  const [data, setData] = useState<ContractData | null>(null);
++  const [error, setError] = useState('');
++  const [source, setSource] = useState<DataSource>(readInitialSource);
++  const route = useLocation();
++  const meta = DATA_SOURCE_META[source];
++
++  useEffect(() => {
++    let active = true;
++    setError('');
++    setData(null);
++    try { window.localStorage.setItem(SOURCE_STORAGE_KEY, source); } catch { /* 本地存储不可用时仅影响记忆，不影响演示 */ }
++    loadData(source)
++      .then(next => { if (active) setData(next); })
++      .catch(e => { if (active) setError(e instanceof Error ? e.message : '数据读取失败'); });
++    return () => { active = false; };
++  }, [source]);
++
++  const save = (channels: Channel[]) => {
++    saveChannels(channels);
++    setData(current => current ? { ...current, channels } : current);
++  };
++  const label = nav.find(([path]) => path === route.pathname)?.[1] ?? '运营总览';
++
++  return <SourceContext.Provider value={{ source, setSource }}>
++    <div className="shell">
++      <aside className="sidebar">
++        <div className="brand"><img src={LOGO_SRC} alt="齐志社工中心标志" /><span className="brand-subtitle">AI 运营工作台</span></div>
++        <div className="nav-caption">工作空间</div>
++        <nav aria-label="主导航">{nav.map(([path, title, number]) => <NavLink key={path} to={path} end={path === '/'} className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}><span>{number}</span>{title}</NavLink>)}</nav>
++        <div className="source-switch" role="group" aria-label="数据源切换">
++          <div className="source-switch-label">数据源</div>
++          <button type="button" className={source === 'demo' ? 'active' : ''} aria-pressed={source === 'demo'} onClick={() => setSource('demo')}>DEMO 样例</button>
++          <button type="button" className={source === 'real' ? 'active' : ''} aria-pressed={source === 'real'} onClick={() => setSource('real')}>真实公开数据 V0.2</button>
++        </div>
++        <div className="sidebar-foot">第一周 Web 原型<br />{meta.foot}</div>
++      </aside>
++      <main className="main">
++        <div className="topbar"><span>工作台 / {label}</span><span className="topbar-right">{meta.topbar}</span></div>
++        <div className="content">
++          {error ? <div className="error" role="alert">数据读取失败：{error}</div> : !data ? <div className="loading">{meta.loading}</div> : <Routes>
++            <Route path="/" element={<Overview data={data} />} />
++            <Route path="/accounts" element={<Accounts data={data} onSave={save} />} />
++            <Route path="/calendar" element={<Calendar data={data} />} />
++            <Route path="/cases" element={<Cases data={data} />} />
++            <Route path="/topics" element={<Topics data={data} />} />
++            <Route path="/analytics" element={<Analytics data={data} />} />
++            <Route path="*" element={<Navigate to="/" replace />} />
++          </Routes>}
++        </div>
++      </main>
++    </div>
++  </SourceContext.Provider>;
++}
+diff --git a/frontend/src/mock/real/README.md b/frontend/src/mock/real/README.md
+new file mode 100644
+index 0000000..9a735fa
+--- /dev/null
++++ b/frontend/src/mock/real/README.md
+@@ -0,0 +1,17 @@
++# 真实公开数据快照（契约 V0.2）
++
++来源：首周交付包 `李彦颜_首轮交付物_V0.2/`
++
++| 文件 | 来源 | 条数 | 说明 |
++|---|---|---|---|
++| `channels.json` | `contracts/real_data/channels.json` | 15 | 郭宇账号台账，经李彦颜转换为契约 JSON；`data_status=public` |
++| `cases.json` | `contracts/real_data/cases.json` | 15 | 张红公开抖音案例，`collected_at` 已转 ISO 8601 |
++| `topics.json` | `analysis_results.json` | 3 | 离线最小 AI 验证输出，`review_status=pending` |
++| `posts.json` / `metrics.json` / `plans.json` | 无 | 0 | 首轮未导入；空数组，未用 DEMO 数据填充 |
++
++约束：
++
++- 真实数据与 DEMO 分目录存放；页面切换数据源时不得混用。
++- 真实数据只读：账号新增/编辑只在 DEMO 模式下可用，避免把 `public` 记录改成本地 `demo`。
++- 本快照用于首周联调演示，不是平台 API 实时数据；指标口径与更新时间以李彦颜 `validation_notes.md` 为准。
++- 如果 `real_data` 更新，重新复制本目录六份 JSON，并同步运行 `npm test` 中的真实数据校验；若条数变化，同时更新 `tests/data-sources.test.mjs` 的期望值。
+diff --git a/frontend/src/mock/real/cases.json b/frontend/src/mock/real/cases.json
+new file mode 100644
+index 0000000..0ceea7b
+--- /dev/null
++++ b/frontend/src/mock/real/cases.json
+@@ -0,0 +1,302 @@
++[
++  {
++    "case_id": "C001",
++    "organization": "中华少年儿童慈善救助基金会",
++    "platform": "抖音",
++    "title": "关爱女童，我们在行动，希望每个女童都能被温柔以待，拥有美好未来 #益起呵护未来 #dou爱公益日 #守护女童的健康未来 @中华儿慈会健康未来",
++    "source_url": "https://www.douyin.com/video/7275234743627615549",
++    "publish_time": "2023-09-05T15:06",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "短视频",
++    "summary": "第三方账号发布的女童保护倡导内容，@中华儿慈会健康未来；未确认发布者与机构官方账号的关系。",
++    "views": null,
++    "reads": null,
++    "likes": null,
++    "comments": 347,
++    "shares": 177,
++    "features": "发布账号：兰研许晓兰（第三方）；点赞页面显示1.7万，未换算为精确整数，CSV留空；收藏961不纳入shares。",
++    "reference_value": "可研究女童保护议题如何通过公益日话题和@机构账号进行传播；评论量较高但发布者体量较大，不能归因于内容质量。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C002",
++    "organization": "中国儿童少年基金会",
++    "platform": "抖音",
++    "title": "青年演员白鹿向中国儿童少年基金会捐赠30万元，用于为河北涿州地区的受灾儿童及家庭提供1000套应急救灾包。",
++    "source_url": "https://www.douyin.com/note/7263728917608008994",
++    "publish_time": "2023-08-05T14:58:07",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "图文笔记",
++    "summary": "第三方图文内容转述白鹿通过中国儿童少年基金会捐赠30万元、支持1000套应急救灾包，并提及首批500套已发往涿州。",
++    "views": null,
++    "reads": null,
++    "likes": 292,
++    "comments": 11,
++    "shares": 10,
++    "features": "发布账号：奶油橘子喵（第三方）；页面无独立标题，title取正文首句；收藏13不纳入shares。",
++    "reference_value": "可用于观察明星捐赠信息在第三方账号中的转述方式，以及金额、物资数量和执行进度对信息可信度的作用。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C003",
++    "organization": "深圳市罗湖区艺启梦想公益服务中心",
++    "platform": "抖音",
++    "title": "第5次上榜！这个月影响力的名次又上升了！",
++    "source_url": "https://www.douyin.com/note/7472225986910686527",
++    "publish_time": "2025-02-17T11:36:18",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "教育公益；志愿服务",
++    "content_type": "图文笔记",
++    "summary": "艺启梦想公益项目“乡村孩子的美育课”第5次登上字节跳动公益平台公益项目影响力月榜，内容感谢爱心伙伴并强调持续记录公益历程。",
++    "views": null,
++    "reads": null,
++    "likes": 8,
++    "comments": 0,
++    "shares": null,
++    "features": "发布账号：艺启梦想公益在行动（认证账号，备选样本）；评论区显示0；分享无可见数字，留空；收藏1不纳入shares。",
++    "reference_value": "作为低互动普通样本，可用于分析榜单叙事、项目背书与团队感谢语的信息结构；机构不在用户给定三家机构清单内。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C004",
++    "organization": "中国儿童少年基金会",
++    "platform": "抖音",
++    "title": "#白鹿资助88名灾区女生小学生活费用 近日，北京密云地区发生洪涝，许多家庭遭受了严重的损失，导致部分学生面临生活和学习上的困难。",
++    "source_url": "https://www.douyin.com/video/7533143384182082854",
++    "publish_time": "2025-07-31T15:23",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "短视频",
++    "summary": "荔枝新闻转述白鹿携手中国儿童少年基金会资助88名受灾地区女生的小学生活费用，并回顾此前应急物资调配。",
++    "views": null,
++    "reads": null,
++    "likes": 1964,
++    "comments": 67,
++    "shares": 115,
++    "features": "发布账号：荔枝新闻（认证媒体，第三方）；收藏87不纳入shares。",
++    "reference_value": "可用于观察紧急事件中的明星联动、受益人数和资金用途如何形成较完整的新闻叙事。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C005",
++    "organization": "中国儿童少年基金会",
++    "platform": "抖音",
++    "title": "《崩坏：星穹铁道》公益第二卷：「当一颗星照亮夜空」",
++    "source_url": "https://www.douyin.com/video/7663399248007826731",
++    "publish_time": "2026-07-18T12:00",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；教育公益",
++    "content_type": "短视频",
++    "summary": "游戏官方账号公布向中国儿童少年基金会捐赠115万元，为300余名困境儿童发放关爱金，并开展50余场科技教育与美育主题活动，项目将惠及2000余名儿童。",
++    "views": null,
++    "reads": null,
++    "likes": null,
++    "comments": 7303,
++    "shares": null,
++    "features": "发布账号：崩坏星穹铁道（认证企业账号，第三方）；点赞显示24.5万、分享显示3.1万，均为缩写，未换算，CSV留空；收藏2.1万不纳入shares。",
++    "reference_value": "高评论样本，可用于研究企业游戏账号如何将捐赠金额、活动场次和覆盖人数转化为项目叙事；不能把高互动简单归因于公益主题。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C006",
++    "organization": "中国儿童少年基金会",
++    "platform": "抖音",
++    "title": "昨晚刀郎老师线上演唱会直播+回放的最后数据来啦！",
++    "source_url": "https://www.douyin.com/note/7409071834278235430",
++    "publish_time": "2024-08-31T07:03:14",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "图文笔记",
++    "summary": "第三方账号称刀郎线上演唱会直播期间打赏收入全部捐赠给中国儿童少年基金会“守护新疆儿童成长”项目，并列出直播观看与点赞数据。",
++    "views": null,
++    "reads": null,
++    "likes": 6631,
++    "comments": 813,
++    "shares": 302,
++    "features": "发布账号：蘭⁶²²（第三方）；页面无独立标题，title取正文首句；收藏320不纳入shares。",
++    "reference_value": "高评论样本，可用于分析大型文娱事件与公益捐赠结合时的讨论触发点；文中直播数据未独立核实，仅作为帖子自述保留。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C007",
++    "organization": "儿童发展专项基金",
++    "platform": "抖音",
++    "title": "2022年儿童发展专项基金在山西、四川、广西等18个省开展了发放营养包、女童卫生包、助学金活动",
++    "source_url": "https://www.douyin.com/video/7195112327677578551",
++    "publish_time": "2023-02-01T17:10",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "短视频",
++    "summary": "儿童发展专项基金汇报2022年在18省开展营养包、女童卫生包和助学金活动，以及科学喂养、卫生与感恩励志课程，并列出年度受益人数。",
++    "views": null,
++    "reads": null,
++    "likes": 68,
++    "comments": 20,
++    "shares": 8,
++    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏7不纳入shares。",
++    "reference_value": "适合研究年度成果汇报中的地域、项目类型和受益人数表达，可作为项目账号的普通互动基线。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C008",
++    "organization": "儿童发展专项基金",
++    "platform": "抖音",
++    "title": "改善偏远地区儿童营养，助其健康成长。@中华儿慈会 #dou爱公益日 #益起呵护未来",
++    "source_url": "https://www.douyin.com/video/7275238942960553252",
++    "publish_time": "2023-09-05T15:23",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "短视频",
++    "summary": "儿童发展专项基金以简短口号倡导改善偏远地区儿童营养，并使用公益日话题和@中华儿慈会。",
++    "views": null,
++    "reads": null,
++    "likes": 1911,
++    "comments": 24,
++    "shares": 7,
++    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏12不纳入shares。",
++    "reference_value": "可与C001对照，观察同一公益日话题下不同账号基础和内容完整度对应的互动差异。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C009",
++    "organization": "儿童发展专项基金",
++    "platform": "抖音",
++    "title": "从初中到大学，一路看着俊彤成长起来……",
++    "source_url": "https://www.douyin.com/video/7132001970868456711",
++    "publish_time": "2022-08-15T15:30",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；志愿服务",
++    "content_type": "短视频",
++    "summary": "以一位受助学生从初中到大学的成长为主线，穿插志愿者对2019年爱心晚会的回忆，强调长期陪伴与正能量回忆。",
++    "views": null,
++    "reads": null,
++    "likes": 176,
++    "comments": 10,
++    "shares": 10,
++    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏18不纳入shares；不收录受益人更多身份细节。",
++    "reference_value": "适合研究纵向成长故事与志愿者记忆如何表达长期陪伴；互动不高，但提供了项目叙事的深度样本。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C010",
++    "organization": "儿童发展专项基金",
++    "platform": "抖音",
++    "title": "还记得第一次见薇薇的时候，她想当一名研究心理学犯罪的人民警察",
++    "source_url": "https://www.douyin.com/video/7131283681162906917",
++    "publish_time": "2022-08-13T17:03",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；志愿服务",
++    "content_type": "短视频",
++    "summary": "以一位受助学生职业理想的变化为线索，从想成为警察转为学医，表达个人成长与公益助力的关系。",
++    "views": null,
++    "reads": null,
++    "likes": 164,
++    "comments": 10,
++    "shares": 14,
++    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏14不纳入shares；不收录受益人更多身份细节。",
++    "reference_value": "可作为“理想变化＋长期陪伴”的普通样本，用于比较故事型内容与成果汇报型内容的表达差异。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C011",
++    "organization": "儿童发展专项基金",
++    "platform": "抖音",
++    "title": "降低婴幼儿奶粉价格，减轻家庭养育负担 。#奶粉 #婴幼儿 #养育#两会代表委员有话说",
++    "source_url": "https://www.douyin.com/video/7073675678620732705",
++    "publish_time": "2022-03-11T11:14",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长",
++    "content_type": "短视频",
++    "summary": "围绕降低婴幼儿奶粉价格、减轻家庭养育负担展开政策倡导，使用两会相关话题标签。",
++    "views": null,
++    "reads": null,
++    "likes": 147,
++    "comments": 16,
++    "shares": 28,
++    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏10不纳入shares。",
++    "reference_value": "可作为项目账号从直接救助转向政策倡导的样本，观察家庭养育压力议题如何借助两会语境传播。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C012",
++    "organization": "中华少年儿童慈善救助基金会",
++    "platform": "抖音",
++    "title": "中华慈善日·益起呵护未来 主题公益活动圆满举行",
++    "source_url": "https://www.douyin.com/video/7683462535038684456",
++    "publish_time": "2026-09-09T17:18",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；志愿服务",
++    "content_type": "短视频",
++    "summary": "中华儿慈会在北京莲花池公园举办中华慈善日主题活动，通过节目表演、公益健步走和趣味体验传播慈善理念，并联合专项基金开展线上打卡。",
++    "views": null,
++    "reads": null,
++    "likes": 10,
++    "comments": 1,
++    "shares": 2,
++    "features": "发布账号：中华儿慈会（机构官方认证账号）；收藏无数字，留空；页面标注内容由AI生成。",
++    "reference_value": "可用于研究官方账号如何把线下活动拆分为健步走、体验、线上打卡等参与场景；AI生成章节信息需与正文区分。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C013",
++    "organization": "中华少年儿童慈善救助基金会",
++    "platform": "抖音",
++    "title": "爱在东方小志愿者来普法宣传啦 以法护航，以爱守护！",
++    "source_url": "https://www.douyin.com/video/7681621101339807028",
++    "publish_time": "2026-09-04T18:13",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；志愿服务",
++    "content_type": "短视频",
++    "summary": "中华儿慈会“爱在东方法律援助计划”的小志愿者通过短剧解读新版未成年人保护法，涉及禁止校园欺凌、公共场所保护和司法特殊保护。",
++    "views": null,
++    "reads": null,
++    "likes": 4,
++    "comments": 0,
++    "shares": null,
++    "features": "发布账号：中华儿慈会（机构官方认证账号）；评论显示0；分享无可见数字，留空；收藏无数字；页面标注内容由AI生成。",
++    "reference_value": "可作为志愿服务与未成年人保护结合的普通样本，观察官方账号如何用短剧和章节要点降低法律信息理解门槛。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C014",
++    "organization": "中华少年儿童慈善救助基金会",
++    "platform": "抖音",
++    "title": "中华儿慈会“童行百书”诵读主题活动圆满举办 少年儿童心向党 诵读启智伴成长",
++    "source_url": "https://www.douyin.com/video/7662566601572568355",
++    "publish_time": "2026-07-15T09:52",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；教育公益",
++    "content_type": "短视频",
++    "summary": "中华儿慈会“童行百书”诵读主题活动暨2026年东城区暑期关爱服务活动举办情况，以少年儿童诵读和阅读成长为主题。",
++    "views": null,
++    "reads": null,
++    "likes": 5,
++    "comments": 0,
++    "shares": null,
++    "features": "发布账号：中华儿慈会（机构官方认证账号）；评论显示0；分享无可见数字，留空；收藏1不纳入shares。",
++    "reference_value": "可作为阅读教育公益活动记录的普通样本，与C015配套观察项目从启动会到诵读活动的传播链条。",
++    "data_status": "public"
++  },
++  {
++    "case_id": "C015",
++    "organization": "中华少年儿童慈善救助基金会",
++    "platform": "抖音",
++    "title": "“童行百书”儿童阅读公益行动启动会圆满举行",
++    "source_url": "https://www.douyin.com/video/7646707389156068623",
++    "publish_time": "2026-06-02T16:10",
++    "collected_at": "2026-11-30T00:00:00",
++    "topic": "儿童成长；教育公益",
++    "content_type": "短视频",
++    "summary": "中华儿慈会启动“童行百书”儿童阅读公益行动，旨在让优质童书触手可及、弥合城乡儿童阅读差距，汇聚政府部门、教育界和公益组织嘉宾。",
++    "views": null,
++    "reads": null,
++    "likes": 7,
++    "comments": 0,
++    "shares": null,
++    "features": "发布账号：中华儿慈会（机构官方认证账号）；评论显示0；分享无可见数字，留空；收藏2不纳入shares。",
++    "reference_value": "适合研究阅读公益项目的启动叙事、跨界参与和城乡儿童阅读桥梁定位；与C014构成同一项目的连续传播样本。",
++    "data_status": "public"
++  }
++]
+\ No newline at end of file
+diff --git a/frontend/src/mock/real/channels.json b/frontend/src/mock/real/channels.json
+new file mode 100644
+index 0000000..1515ef9
+--- /dev/null
++++ b/frontend/src/mock/real/channels.json
+@@ -0,0 +1,167 @@
++[
++  {
++    "channel_id": "GY_CHANNEL_001",
++    "platform": "官方网站",
++    "account_name": "广州公益网",
++    "profile_url": "http://www.gongyi020.com",
++    "content_type": "论坛/图文",
++    "activity_status": "活跃",
++    "available_metrics": "公开文章阅读与评论；具体统计口径待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_002",
++    "platform": "手机APP",
++    "account_name": "广州公益网",
++    "profile_url": "https://sj.qq.com/appdetail/com.appbyme.app268666",
++    "content_type": "图文/论坛",
++    "activity_status": "待核实",
++    "available_metrics": "公开网页无法核验；可得数据待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_003",
++    "platform": "微信小程序",
++    "account_name": "广州公益网",
++    "profile_url": null,
++    "content_type": "小程序",
++    "activity_status": "待核实",
++    "available_metrics": "需在微信内查看；公开网页不可得，待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_004",
++    "platform": "微信服务号",
++    "account_name": "齐志社会工作服务中心（qizhi115）",
++    "profile_url": null,
++    "content_type": "图文",
++    "activity_status": "待核实",
++    "available_metrics": "需微信内查看；公开网页不可得，待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_005",
++    "platform": "微信订阅号",
++    "account_name": "齐志社工中心（qizhi114）",
++    "profile_url": null,
++    "content_type": "图文",
++    "activity_status": "待核实",
++    "available_metrics": "需微信内查看；公开网页不可得，待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_006",
++    "platform": "微信视频号",
++    "account_name": "齐志公益",
++    "profile_url": null,
++    "content_type": "视频",
++    "activity_status": "待核实",
++    "available_metrics": "需微信内查看；公开网页不可得，待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_007",
++    "platform": "抖音",
++    "account_name": "齐志社工中心（qizhigongyi）",
++    "profile_url": null,
++    "content_type": "视频",
++    "activity_status": "活跃",
++    "available_metrics": "公开点赞、评论、分享；播放量不公开",
++    "pilot_suggestion": "建议试点，理由见pilot_recommendation.md",
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_008",
++    "platform": "哔哩哔哩",
++    "account_name": "齐志公益",
++    "profile_url": "https://space.bilibili.com/628100114",
++    "content_type": "视频",
++    "activity_status": "活跃",
++    "available_metrics": "公开播放、点赞、弹幕、评论、粉丝数",
++    "pilot_suggestion": "建议试点，理由见pilot_recommendation.md",
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_009",
++    "platform": "小红书",
++    "account_name": "齐志公益",
++    "profile_url": null,
++    "content_type": "图文/视频",
++    "activity_status": "待核实",
++    "available_metrics": "公开点赞、收藏、评论；部分需登录查看，主页链接待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_010",
++    "platform": "微博",
++    "account_name": "齐志社工中心",
++    "profile_url": "https://weibo.com/u/1735871172",
++    "content_type": "图文/视频",
++    "activity_status": "活跃",
++    "available_metrics": "公开粉丝、转发、评论、点赞；最近更新2026-08-18",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_011",
++    "platform": "百度号",
++    "account_name": "齐志社工中心",
++    "profile_url": null,
++    "content_type": "图文",
++    "activity_status": "待核实",
++    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_012",
++    "platform": "南方+",
++    "account_name": "齐志社工中心",
++    "profile_url": null,
++    "content_type": "图文",
++    "activity_status": "待核实",
++    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_013",
++    "platform": "今日头条",
++    "account_name": "齐志社工中心",
++    "profile_url": null,
++    "content_type": "图文/视频",
++    "activity_status": "待核实",
++    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_014",
++    "platform": "网易号",
++    "account_name": "齐志社工中心",
++    "profile_url": "https://c.m.163.com/news/sub/T1463032172353.html",
++    "content_type": "图文",
++    "activity_status": "活跃",
++    "available_metrics": "公开阅读与评论；2026-08仍有更新",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  },
++  {
++    "channel_id": "GY_CHANNEL_015",
++    "platform": "搜狐号",
++    "account_name": "齐志社工中心",
++    "profile_url": "https://m.sohu.com/media/424097",
++    "content_type": "图文",
++    "activity_status": "活跃",
++    "available_metrics": "公开阅读与评论；2026-08仍有更新",
++    "pilot_suggestion": null,
++    "data_status": "public"
++  }
++]
+\ No newline at end of file
+diff --git a/frontend/src/mock/real/metrics.json b/frontend/src/mock/real/metrics.json
+new file mode 100644
+index 0000000..fe51488
+--- /dev/null
++++ b/frontend/src/mock/real/metrics.json
+@@ -0,0 +1 @@
++[]
+diff --git a/frontend/src/mock/real/plans.json b/frontend/src/mock/real/plans.json
+new file mode 100644
+index 0000000..fe51488
+--- /dev/null
++++ b/frontend/src/mock/real/plans.json
+@@ -0,0 +1 @@
++[]
+diff --git a/frontend/src/mock/real/posts.json b/frontend/src/mock/real/posts.json
+new file mode 100644
+index 0000000..fe51488
+--- /dev/null
++++ b/frontend/src/mock/real/posts.json
+@@ -0,0 +1 @@
++[]
+diff --git a/frontend/src/mock/real/topics.json b/frontend/src/mock/real/topics.json
+new file mode 100644
+index 0000000..aba2c97
+--- /dev/null
++++ b/frontend/src/mock/real/topics.json
+@@ -0,0 +1,38 @@
++[
++  {
++    "topic_id": "TOPIC_H1_001",
++    "topic_title": "紧急事件中的公益资助，如何让公众看懂钱、物资和受益对象",
++    "evidence_case_ids": ["C002", "C004", "C005"],
++    "recommendation_reason": "三条案例均把捐赠金额、物资数量、受益人数与执行用途写进完整叙事：C005（企业游戏账号）评论7303，为样本最高；C004（认证媒体）以紧急灾害、明星联动和受益人数构成新闻叙事，评论67、分享115；C002（第三方图文）转述30万元捐赠与1000套救灾物资，评论11。研究发现一指出高讨论更常出现在事件/明星/IP+明确公益信息的组合中；但C002同样含明星捐赠信息却互动较低，说明明星并非充分条件，账号基础、事件热度与信息完整度可能同时起作用。此选题对齐齐志灾害救助、紧急筹款与企业联合项目的传播需求。",
++    "recommended_platforms": ["抖音"],
++    "suggested_format": "短视频或图文，完整列出金额、物资、受益对象、执行进度四项信息",
++    "validation_metrics": ["评论数", "分享数", "评论中关于金额/用途/执行进度的提问占比", "完播率与互动率（如后续取得播放量）"],
++    "limitations": "高讨论案例多为第三方或大账号，未控制粉丝量、推荐流量与事件热度，不能证明内容结构本身导致高互动；views/reads 在样本中均留空，无法比较触达；点赞1.7万、24.5万等非精确值未入库。仅为待验证假设，不代表增加月捐。",
++    "review_status": "pending",
++    "data_status": "public"
++  },
++  {
++    "topic_id": "TOPIC_H2_002",
++    "topic_title": "年度成果汇报用关键数字加一个具体变化提升信息可读性",
++    "evidence_case_ids": ["C007", "C009", "C010", "C011", "C014", "C015"],
++    "recommendation_reason": "六条案例分别提供不同深度的项目信息：C007用省份、项目类型和受益人数做年度汇报；C009、C010用受助者成长与志愿者记忆表达长期陪伴；C011从直接救助转向家庭养育政策倡导；C014、C015以阅读公益项目从启动会到诵读活动的连续记录呈现教育公益路径。研究发现二指出成果数字提供可信度、长期成长故事提供项目深度，但二者未必带来高互动——这些案例点赞4—1911、评论0—20，互动不高，信息却完整。适合齐志项目年报、周年回顾、阶段性成果发布与志愿者故事。",
++    "recommended_platforms": ["抖音"],
++    "suggested_format": "图文或短视频，关键数字+一个具体变化+项目叙事",
++    "validation_metrics": ["评论中事实性提问与信任性表达的比例", "分享数", "收藏数（需先解决收藏字段缺失问题）", "平均观看时长（如取得播放量）"],
++    "limitations": "没有同账号对照组，也没有受众问卷；收藏数未进入CSV（记在features），不能据此判断内容是否被收藏备用；样本互动不高，不能证明该结构能提升传播效果或月捐。仅为待验证假设。",
++    "review_status": "pending",
++    "data_status": "public"
++  },
++  {
++    "topic_id": "TOPIC_H3_003",
++    "topic_title": "公益日联动采用机构账号发布主信息加合作账号分发同一议题",
++    "evidence_case_ids": ["C001", "C008"],
++    "recommendation_reason": "C001与C008同在2023-09-05发布，均围绕儿童成长并使用相近公益话题；C001由第三方账号发布，获评论347、分享177；C008由专项基金官方项目账号发布，获评论24、分享7。研究发现三指出同一议题跨账号传播可能扩大讨论，但账号基线会严重干扰判断，不能简单解释为第三方文案更好。此选题对齐齐志公益日、联合项目发布与议题倡导活动的分发组合。",
++    "recommended_platforms": ["抖音"],
++    "suggested_format": "同一议题两份内容：机构账号主信息+合作账号分发",
++    "validation_metrics": ["按账号粉丝量或历史均值校正后的评论/分享表现", "跨账号链接点击", "合作发布后的新增关注", "播放量补齐后再比较触达"],
++    "limitations": "目前只有两条同议题案例，缺少同账号不同内容的基线和合作链路数据，只能作为待验证方向；账号体量和推荐机制明显不同，不能直接比较绝对互动数，也不能据此推断传播效果或月捐增长。",
++    "review_status": "pending",
++    "data_status": "public"
++  }
++]
+diff --git a/frontend/src/services/data.ts b/frontend/src/services/data.ts
+index e76e270..6f4bc47 100644
+--- a/frontend/src/services/data.ts
++++ b/frontend/src/services/data.ts
+@@ -1,21 +1,69 @@
+-import channelsJson from '../mock/channels.json';
+-import postsJson from '../mock/posts.json';
+-import casesJson from '../mock/cases.json';
+-import metricsJson from '../mock/metrics.json';
+-import topicsJson from '../mock/topics.json';
+-import plansJson from '../mock/plans.json';
++import demoChannelsJson from '../mock/channels.json';
++import demoPostsJson from '../mock/posts.json';
++import demoCasesJson from '../mock/cases.json';
++import demoMetricsJson from '../mock/metrics.json';
++import demoTopicsJson from '../mock/topics.json';
++import demoPlansJson from '../mock/plans.json';
++import realChannelsJson from '../mock/real/channels.json';
++import realCasesJson from '../mock/real/cases.json';
++import realTopicsJson from '../mock/real/topics.json';
++import realPostsJson from '../mock/real/posts.json';
++import realMetricsJson from '../mock/real/metrics.json';
++import realPlansJson from '../mock/real/plans.json';
+ import type { Channel, ContractData } from '../types/contract';
+ 
+-const CHANNEL_STORAGE_KEY = 'qizhi-demo-channels-v01';
+-const initialData: ContractData = {
+-  channels: channelsJson as Channel[],
+-  posts: postsJson as ContractData['posts'],
+-  cases: casesJson as ContractData['cases'],
+-  metrics: metricsJson as ContractData['metrics'],
+-  topics: topicsJson as ContractData['topics'],
+-  plans: plansJson as ContractData['plans'],
++/**
++ * 首周原型有两个互不混用的数据集：
++ * - demo：随包 V0.1 DEMO 样例，可本地新增/编辑账号；
++ * - real：李彦颜 V0.2 真实公开数据快照（15 账号 / 15 案例 / 3 条离线 AI 选题），只读。
++ *
++ * 页面只依赖 loadData()；第二周接入正式 API 时替换本文件内部实现即可。
++ */
++export type DataSource = 'demo' | 'real';
++
++export const DATA_SOURCE_META: Record<DataSource, {
++  badge: string;
++  foot: string;
++  topbar: string;
++  note: string;
++  loading: string;
++}> = {
++  demo: {
++    badge: 'DEMO 演示数据',
++    foot: '数据契约 V0.1 · DEMO',
++    topbar: '本地演示 · 无真实账号接入',
++    note: '当前为本地演示环境；所有样例均非机构真实运营数据，尚无真实数据更新时点。',
++    loading: '正在读取 DEMO 样例…',
++  },
++  real: {
++    badge: 'V0.2 公开数据',
++    foot: '数据契约 V0.2 · 公开数据',
++    topbar: '公开数据只读 · 未连接平台 API',
++    note: '真实公开数据快照：15 个账号、15 条案例、3 条离线 AI 选题；不含 Post / Metric / Plan 记录，未连接平台 API。',
++    loading: '正在读取真实公开数据…',
++  },
+ };
+ 
++const DEMO_DATA: ContractData = {
++  channels: demoChannelsJson as Channel[],
++  posts: demoPostsJson as ContractData['posts'],
++  cases: demoCasesJson as ContractData['cases'],
++  metrics: demoMetricsJson as ContractData['metrics'],
++  topics: demoTopicsJson as ContractData['topics'],
++  plans: demoPlansJson as ContractData['plans'],
++};
++
++const REAL_DATA: ContractData = {
++  channels: realChannelsJson as Channel[],
++  posts: realPostsJson as ContractData['posts'],
++  cases: realCasesJson as ContractData['cases'],
++  metrics: realMetricsJson as ContractData['metrics'],
++  topics: realTopicsJson as ContractData['topics'],
++  plans: realPlansJson as ContractData['plans'],
++};
++
++const CHANNEL_STORAGE_KEY = 'qizhi-demo-channels-v01';
++
+ function validChannel(value: unknown): value is Channel {
+   if (typeof value !== 'object' || value === null) return false;
+   const candidate = value as Partial<Channel>;
+@@ -43,15 +91,18 @@ function readSavedChannels(): Channel[] | null {
+   }
+ }
+ 
+-/** Loads V0.1 DEMO snapshots and a browser-local overlay for account edits. */
+-export async function loadData(): Promise<ContractData> {
++/**
++ * 读取指定数据源。真实数据不叠加浏览器本地编辑，避免 public 记录被 DEMO 覆盖层污染。
++ */
++export async function loadData(source: DataSource = 'demo'): Promise<ContractData> {
++  if (source === 'real') return REAL_DATA;
+   return {
+-    ...initialData,
+-    channels: readSavedChannels() ?? initialData.channels,
++    ...DEMO_DATA,
++    channels: readSavedChannels() ?? DEMO_DATA.channels,
+   };
+ }
+ 
+-/** Browser-local prototype persistence; no backend or institutional account is changed. */
++/** 仅用于 DEMO 模式的浏览器本地持久化；不会写入契约或真实数据快照。 */
+ export function saveChannels(channels: Channel[]): void {
+   if (typeof window === 'undefined') throw new Error('仅支持浏览器本地保存');
+   if (!channels.every(validChannel)) throw new Error('账号数据缺少契约必填字段');
+@@ -64,5 +115,3 @@ export function saveChannels(channels: Channel[]): void {
+ export function resetChannels(): void {
+   if (typeof window !== 'undefined') window.localStorage.removeItem(CHANNEL_STORAGE_KEY);
+ }
+-
+-export const dataSourceLabel = 'DEMO · 数据契约 V0.1 样例';
+diff --git a/frontend/src/style.css b/frontend/src/style.css
+index 84e5390..0cd9bc8 100644
+--- a/frontend/src/style.css
++++ b/frontend/src/style.css
+@@ -24,3 +24,37 @@
+ .shell:before{content:"";position:fixed;left:0;top:0;width:218px;height:4px;background:linear-gradient(90deg,#0094dd 0 25%,#dc137b 25% 50%,#e77817 50% 75%,#84c224 75%);z-index:5}
+ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#0094dd}
+ @media(max-width:700px){.brand{display:flex;justify-content:flex-start;padding-bottom:9px}.brand img{width:114px}.shell:before{width:100%}}
++
++/* V0.2 真实数据源开关、来源徽标与案例指标 */
++.grid-two{align-items:start}
++.source-switch{margin:23px 4px 0;padding:11px;border:1px solid #626974;border-radius:9px;display:grid;gap:6px;background:rgba(255,255,255,.035)}
++.source-switch-label{font-size:10px;letter-spacing:.12em;color:#becbd3;margin-bottom:2px}
++.source-switch button{border:1px solid #6b737d;background:transparent;color:#e3e8ed;border-radius:6px;padding:7px 9px;font-size:11px;text-align:left;line-height:1.4}
++.source-switch button:hover{border-color:#9fb1bd}
++.source-switch button.active{background:#007bb6;border-color:#007bb6;color:#fff;font-weight:700}
++.source-chip{display:inline-block;color:#006593;background:#e9f3f8;border:1px solid #bfe0ef;border-radius:99px;font-size:11px;font-weight:700;padding:6px 10px;white-space:nowrap}
++.case-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
++.case-metrics div{background:#f6f9fb;border:1px solid #e2ecf2;border-radius:7px;padding:10px 11px}
++.case-metrics span{display:block;font-size:10px;color:#7d8b81;margin-bottom:4px}
++.case-metrics b{font-size:15px;font-weight:600}
++@media(max-width:700px){.source-switch{display:flex;flex-wrap:wrap;align-items:center;margin-top:10px;padding:8px}.source-switch-label{margin:0 4px 0 0}.source-switch button{padding:6px 8px}.case-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
++
++/* 12-01：台账核实条、案例筛选、证据跳转、运营日历月视图 */
++.verify-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 16px;padding:10px 14px;background:#fff;border:1px solid #e1e7e3;border-radius:9px;font-size:13px}
++.verify-bar b{font-weight:600}
++.verify-bar .warn,.warn-tag{color:#a34a0b}
++.verify-bar .check{display:flex;align-items:center;gap:6px;margin-left:auto;cursor:pointer}
++.warn-tag{display:inline-block;margin-left:6px;padding:1px 6px;font-size:11px;background:#fff2e7;border:1px solid #f4d3b4;border-radius:99px}
++.row-active{outline:2px solid #0094dd;outline-offset:-2px}
++.evidence-list{display:flex;flex-wrap:wrap;gap:4px 10px}
++.evidence-link{margin-right:8px}
++.month-nav{display:flex;gap:6px}
++.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
++.month-head{font-size:12px;color:#6a7a70;text-align:center;padding:4px 0}
++.month-cell{min-height:78px;padding:6px;background:#fff;border:1px solid #e6ebe7;border-radius:6px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
++.month-cell.blank{background:transparent;border-color:transparent}
++.month-cell.today{border-color:#0094dd;box-shadow:inset 0 0 0 1px #0094dd}
++.month-day{font-size:12px;color:#5d6c63}
++.cause-event,.plan-chip{font-size:11px;line-height:1.35;padding:2px 5px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.cause-event{background:#fff2e7;color:#a34a0b}
++.plan-chip{background:#e9f3f8;color:#006593}
+diff --git a/frontend/src/vite-env.d.ts b/frontend/src/vite-env.d.ts
+new file mode 100755
+index 0000000..11f02fe
+--- /dev/null
++++ b/frontend/src/vite-env.d.ts
+@@ -0,0 +1 @@
++/// <reference types="vite/client" />
+diff --git a/tests/data-sources.test.mjs b/tests/data-sources.test.mjs
+new file mode 100644
+index 0000000..23468ec
+--- /dev/null
++++ b/tests/data-sources.test.mjs
+@@ -0,0 +1,48 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { fileURLToPath } from 'node:url';
++import path from 'node:path';
++
++const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const read = (name) => JSON.parse(readFileSync(path.join(root, 'frontend', 'src', 'mock', 'real', `${name}.json`), 'utf8'));
++const real = Object.fromEntries(['channels', 'posts', 'cases', 'metrics', 'topics', 'plans'].map(name => [name, read(name)]));
++
++test('V0.2 real snapshot has expected counts and public provenance', () => {
++  assert.equal(real.channels.length, 15);
++  assert.equal(real.cases.length, 15);
++  assert.equal(real.topics.length, 3);
++  assert.equal(real.posts.length, 0);
++  assert.equal(real.metrics.length, 0);
++  assert.equal(real.plans.length, 0);
++  for (const [name, rows] of Object.entries(real)) {
++    assert.ok(rows.every(row => row.data_status === 'public'), `${name} must be public`);
++  }
++});
++
++test('V0.2 real ids are unique and cross-references resolve', () => {
++  const idField = { channels: 'channel_id', posts: 'post_id', cases: 'case_id', metrics: 'metric_id', topics: 'topic_id', plans: 'plan_id' };
++  for (const [name, rows] of Object.entries(real)) {
++    const ids = rows.map(row => row[idField[name]]);
++    assert.equal(new Set(ids).size, ids.length, `${name} ids unique`);
++  }
++  const caseIds = new Set(real.cases.map(row => row.case_id));
++  for (const topic of real.topics) {
++    assert.ok(topic.evidence_case_ids.length > 0, `${topic.topic_id} evidence`);
++    for (const id of topic.evidence_case_ids) assert.ok(caseIds.has(id), `${topic.topic_id} -> ${id}`);
++  }
++});
++
++test('V0.2 real cases preserve provenance and null discipline', () => {
++  for (const row of real.cases) {
++    assert.ok(row.source_url, `${row.case_id} source_url`);
++    assert.ok(row.collected_at, `${row.case_id} collected_at`);
++    assert.equal(row.data_status, 'public');
++    assert.notEqual(row.views, 0, `${row.case_id} views must stay null when unknown`);
++    assert.notEqual(row.reads, 0, `${row.case_id} reads must stay null when unknown`);
++  }
++  for (const topic of real.topics) {
++    assert.equal(topic.review_status, 'pending');
++    assert.ok(topic.limitations.length > 0);
++  }
++});

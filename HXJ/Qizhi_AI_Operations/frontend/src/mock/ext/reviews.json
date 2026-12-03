@@ -1,0 +1,16 @@
+[
+  {
+    "post_id": "POST_DEMO_EXT_06",
+    "review_note": "DEMO：预告类内容非粉丝占比高，推荐流量为主；评论多问“怎么参与”，下次在简介放官方月捐入口说明。",
+    "reviewer_role": "运营人员",
+    "reviewed_at": "2026-10-14",
+    "data_status": "demo"
+  },
+  {
+    "post_id": "POST_DEMO_EXT_08",
+    "review_note": "DEMO：资金去向说明完播率偏低，前 5 秒信息太密；保留金额清单，改为分屏呈现。",
+    "reviewer_role": "运营人员",
+    "reviewed_at": "2026-10-28",
+    "data_status": "demo"
+  }
+]

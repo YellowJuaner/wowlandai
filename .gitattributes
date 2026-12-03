@@ -1,0 +1,16 @@
+# 统一行尾符：文本入库为 LF，避免 Windows 协作时反复出现整文件 diff
+* text=auto eol=lf
+
+# 二进制文件不做行尾转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.xlsx binary
+*.docx binary
+
+# 补丁按原始字节保存，避免行尾归一化后无法应用
+*.patch -text
+*.sha256 text eol=lf

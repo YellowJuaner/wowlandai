@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Channel V0.1",
+  "type": "object",
+  "properties": {
+    "channel_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "账号唯一编号"
+    },
+    "platform": {
+      "type": "string",
+      "minLength": 1,
+      "description": "平台名称或统一代码"
+    },
+    "account_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "账号名称"
+    },
+    "profile_url": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "公开主页链接"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "公开主页链接"
+    },
+    "content_type": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "主要内容类型"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "主要内容类型"
+    },
+    "activity_status": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "更新状态，未知留空"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "更新状态，未知留空"
+    },
+    "available_metrics": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "可获取数据字段及限制"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "可获取数据字段及限制"
+    },
+    "pilot_suggestion": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "试点建议及理由"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "试点建议及理由"
+    },
+    "data_status": {
+      "type": "string",
+      "enum": [
+        "public",
+        "authorized",
+        "demo"
+      ],
+      "description": "来源类别：public 公开 / authorized 获准 / demo 演示"
+    }
+  },
+  "required": [
+    "channel_id",
+    "platform",
+    "account_name",
+    "data_status"
+  ],
+  "additionalProperties": false
+}

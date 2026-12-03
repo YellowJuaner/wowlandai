@@ -1,0 +1,11 @@
+﻿feature,reference_product,need_fit,difficulty,data_dependency,maintenance_cost,decision,reason,evidence_url
+多平台账号统一管理,新榜矩阵通,高,低,低,低,P0,账号台账是其他模块基础，基于公开主页信息即可填写，四周内可交付且不依赖平台授权，先做台账不做自动接入,https://www.gzqz.org/thread-1256-1-1.html
+内容素材库与历史留存,新榜矩阵通,中,中,中,中,P1,先做轻量内容索引与来源链接留存，完整素材库涉及存储与版权，第二周再扩展,https://data.newrank.cn
+运营日历与定时发布,Buffer,高,高,高,高,P1,只做日历与计划Plan管理可低维护落地；自动发布需各平台官方授权，AGENTS明确首轮不做全平台自动发布，自动发布暂缓,https://buffer.com/pricing
+内容审核与团队审批,Buffer,中,中,低,低,P1,先用Plan状态字段实现简单审批，完整多级工作流第二周再做,https://buffer.com/pricing
+热点趋势与内容研究,新榜,高,低,低,低,P0,免费榜单与公开报告零成本即可用于对标和选题，契合内容研究需求且维护低,https://www.newrank.cn/intro/ranklist
+AI辅助创作,蝉妈妈,中,高,高,高,暂缓,AGENTS约定首轮不开发自动内容生成，最小AI仅做选题Topic并引用案例ID、不输出宣传成品,https://www.chanmama.com
+数据分析与报表,蝉妈妈,高,中,中,中,P0,基于公开指标建Metric台账与基础报表，保留各平台原始口径不合并，四周可落地，深度数据待授权后扩展,https://www.chanmama.com
+数据导出与API,Buffer,中,中,中,中,P1,首轮先保证CSV导出与飞书表格导入，内部REST API按/api/v1资源第二周对接前端,https://buffer.com/pricing
+评论与社区互动管理,Buffer,中,高,高,高,暂缓,统一收件箱需各平台授权与接口对接，首轮不做，避免重复建设与合规风险,https://buffer.com
+（注：部分内容由豆包 AI 生成）

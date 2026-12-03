@@ -1,0 +1,13 @@
+[
+  {
+    "topic_id": "TOPIC_DEMO_001",
+    "validation_result": "inconclusive",
+    "validation_post_ids": [
+      "POST_DEMO_EXT_01",
+      "POST_DEMO_EXT_10"
+    ],
+    "note": "DEMO：两条志愿者叙事作品 7 天播放接近账号基线，评论数高于基线；样本只有 2 条，暂不能下结论。",
+    "updated_at": "2026-11-20",
+    "data_status": "demo"
+  }
+]

@@ -1,0 +1,246 @@
+{
+  "source": "https://my.feishu.cn/drive/folder/DlfIf4hXPlxaSLdZLgCc7p6qnCh",
+  "downloaded_at": "2026-11-30T14:03:33.057Z",
+  "files": [
+    {
+      "path": "ai_demo/convert_real_data.py",
+      "size": 3425,
+      "sha256": "6566d95ca8a169f95c9ac15f2680611d4b27c0b27b0fee6d39d334286074d5b0",
+      "source_url": "https://my.feishu.cn/drive/folder/QdzXf6mQTlTEDpdHemFcKN2Cn6b"
+    },
+    {
+      "path": "ai_demo/prompt.md",
+      "size": 1711,
+      "sha256": "6332ecb01b6b140963b1f01effd20c3a193f870744851d65bfd0f0d621f198bc",
+      "source_url": "https://my.feishu.cn/drive/folder/QdzXf6mQTlTEDpdHemFcKN2Cn6b"
+    },
+    {
+      "path": "ai_demo/README.md",
+      "size": 2878,
+      "sha256": "7f2325993615e365fa1fd916e4ce791d33df1a2bfbbddaec99060fbcfab91490",
+      "source_url": "https://my.feishu.cn/drive/folder/QdzXf6mQTlTEDpdHemFcKN2Cn6b"
+    },
+    {
+      "path": "contracts/examples/cases_demo.csv",
+      "size": 392,
+      "sha256": "88bad200ecc3192ac98a8730b14bc5b271e36b7713e52e0a368bb52a97d73a72",
+      "source_url": "https://my.feishu.cn/drive/folder/AG5NfJvsvlnD9Bd2nz8cqWSmnRc"
+    },
+    {
+      "path": "contracts/examples/cases.json",
+      "size": 578,
+      "sha256": "5d73e2cfaa120c5dd9bc2c616fcc4b8e46994693dd973d38df62702e081b1a5e",
+      "source_url": "https://my.feishu.cn/drive/folder/AG5NfJvsvlnD9Bd2nz8cqWSmnRc"
+    },
+    {
+      "path": "contracts/examples/channels_demo.csv",
+      "size": 196,
+      "sha256": "9e5b36adb9d34e905facb7904de2d4c9a6e34c8e7965f3c267a2b0b40e6959ce",
+      "source_url": "https://my.feishu.cn/drive/folder/AG5NfJvsvlnD9Bd2nz8cqWSmnRc"
+    },
+    {
+      "path": "contracts/examples/channels.json",
+      "size": 296,
+      "sha256": "64c2db9867ecafea944ecd8dbc67b6739eba544cb09f0a34fec828e1e14495a7",
+      "source_url": "https://my.feishu.cn/drive/folder/AG5NfJvsvlnD9Bd2nz8cqWSmnRc"
+    },
+    {
+      "path": "contracts/examples/metrics_demo.csv",
+      "size": 169,
+      "sha256": "563e0fe6fd60e07c5a0283f04a4093b5c8933f8007204aac19cb5b7e058f5bdf",
+      "source_url": "https://my.feishu.cn/drive/folder/AG5NfJvsvlnD9Bd2nz8cqWSmnRc"
+    },
+    {
+      "path": "contracts/examples/metrics.json",
+      "size": 273,
+      "sha256": "d6e4022a5c731913c3ef8238a2d9cafba07200eacb28ed032366605720c9fac4",
+      "source_url": "https://my.feishu.cn/drive/folder/AG5NfJvsvlnD9Bd2nz8cqWSmnRc"
+    },
+    {
+      "path": "contracts/examples/plans_demo.csv",
+      "size": 195,
+      "sha256": "4209017d6a6fea9dabe5152ff35da2eb219a0bb9fcc3eace7e046e82e115d605",
+      "source_url": "https://my.feishu.cn/drive/folder/AG5NfJvsvlnD9Bd2nz8cqWSmnRc"
+    },
+    {
+      "path": "contracts/examples/plans.json",
+      "size": 293,
+      "sha256": "49d5269b04c7c333df8fc868cc6bc9904825bc421d1a0320d9fbcf23fc3ac7c2",
+      "source_url": "https://my.feishu.cn/drive/folder/AG5NfJvsvlnD9Bd2nz8cqWSmnRc"
+    },
+    {
+      "path": "contracts/examples/posts_demo.csv",
+      "size": 170,
+      "sha256": "59753a8ee6b4c7550d83165a86a4d1339970410ea380262e22fcb1ea9d321ed9",
+      "source_url": "https://my.feishu.cn/drive/folder/AG5NfJvsvlnD9Bd2nz8cqWSmnRc"
+    },
+    {
+      "path": "contracts/examples/posts.json",
+      "size": 258,
+      "sha256": "103c58913e5baa1ae3a28c8a682cb28fbab0bc902d45d26e74ae5c28f79927bf",
+      "source_url": "https://my.feishu.cn/drive/folder/AG5NfJvsvlnD9Bd2nz8cqWSmnRc"
+    },
+    {
+      "path": "contracts/examples/topics_demo.csv",
+      "size": 409,
+      "sha256": "a08b1835bd60b308c32b059123417a07337c56ccec255ec364095ff572bb4193",
+      "source_url": "https://my.feishu.cn/drive/folder/AG5NfJvsvlnD9Bd2nz8cqWSmnRc"
+    },
+    {
+      "path": "contracts/examples/topics.json",
+      "size": 533,
+      "sha256": "78dc86ed349515eaba2f1e34d2509333f22dfb0909d6f5c510842e57bbca50e1",
+      "source_url": "https://my.feishu.cn/drive/folder/AG5NfJvsvlnD9Bd2nz8cqWSmnRc"
+    },
+    {
+      "path": "contracts/real_data/cases.csv",
+      "size": 10885,
+      "sha256": "c794c460b472459d2c644743890c245664bd2b19f948c1cfbd6b6cbca8acfed0",
+      "source_url": "https://my.feishu.cn/drive/folder/ZbxFfKt5Tlh3d1dkUy4ct1atnLg"
+    },
+    {
+      "path": "contracts/real_data/cases.json",
+      "size": 16381,
+      "sha256": "e787dbbff540791eafe17d5de3e8540e97a9a0f32a54d45d42259ba077456fe9",
+      "source_url": "https://my.feishu.cn/drive/folder/ZbxFfKt5Tlh3d1dkUy4ct1atnLg"
+    },
+    {
+      "path": "contracts/real_data/channels.csv",
+      "size": 2408,
+      "sha256": "ab7fa6f356b84958f37bd51200c98ce2f07daee81244040cf9ad081672e1b0da",
+      "source_url": "https://my.feishu.cn/drive/folder/ZbxFfKt5Tlh3d1dkUy4ct1atnLg"
+    },
+    {
+      "path": "contracts/real_data/channels.json",
+      "size": 5765,
+      "sha256": "b4989cd12f27abc984bb74a504189ca2ed3e97edac759a6efed820056b4babfe",
+      "source_url": "https://my.feishu.cn/drive/folder/ZbxFfKt5Tlh3d1dkUy4ct1atnLg"
+    },
+    {
+      "path": "contracts/schemas/case.schema.json",
+      "size": 4598,
+      "sha256": "b47a047780bdff2172830d20e084c48581c760cb200e9aa757da49c31455714f",
+      "source_url": "https://my.feishu.cn/drive/folder/R1apfP4WIlvQqhdAQn1cyLhmnOh"
+    },
+    {
+      "path": "contracts/schemas/channel.schema.json",
+      "size": 2236,
+      "sha256": "4d68e61ba47979d5cbfc792623a79ee6f87262217b5318f1fe29e726a59b60ef",
+      "source_url": "https://my.feishu.cn/drive/folder/R1apfP4WIlvQqhdAQn1cyLhmnOh"
+    },
+    {
+      "path": "contracts/schemas/metric.schema.json",
+      "size": 2361,
+      "sha256": "b2b02a11dfc593cbdb03a54c253ec5dbed8e63a8aeaa37e9741ecaabab970f7a",
+      "source_url": "https://my.feishu.cn/drive/folder/R1apfP4WIlvQqhdAQn1cyLhmnOh"
+    },
+    {
+      "path": "contracts/schemas/plan.schema.json",
+      "size": 2326,
+      "sha256": "27d90fed3eeb22c1c92b3ec2b11683a32576060faee99560d2095eb448cf4163",
+      "source_url": "https://my.feishu.cn/drive/folder/R1apfP4WIlvQqhdAQn1cyLhmnOh"
+    },
+    {
+      "path": "contracts/schemas/post.schema.json",
+      "size": 1890,
+      "sha256": "59191d61f5845e6107c78859660c6930dff10f1fb3cb56f592bb280dd5322d46",
+      "source_url": "https://my.feishu.cn/drive/folder/R1apfP4WIlvQqhdAQn1cyLhmnOh"
+    },
+    {
+      "path": "contracts/schemas/topic.schema.json",
+      "size": 2503,
+      "sha256": "73f6498d1854c5fdcc591887396f6cb2b10b3f10d0dcd8bdb6ad894df7101013",
+      "source_url": "https://my.feishu.cn/drive/folder/R1apfP4WIlvQqhdAQn1cyLhmnOh"
+    },
+    {
+      "path": "contracts/templates/cases.csv",
+      "size": 175,
+      "sha256": "a89c45d448625cf0bb7c028b9c2895887598f0e578902b8af443f6460ca94920",
+      "source_url": "https://my.feishu.cn/drive/folder/YpEzfWn0OlwqykdU3NFcSExlnCc"
+    },
+    {
+      "path": "contracts/templates/channels.csv",
+      "size": 125,
+      "sha256": "07994c39842d796047ab2b3410b50ccabd30648d25ec2954595c503e1ba54747",
+      "source_url": "https://my.feishu.cn/drive/folder/YpEzfWn0OlwqykdU3NFcSExlnCc"
+    },
+    {
+      "path": "contracts/templates/metrics.csv",
+      "size": 93,
+      "sha256": "315a9d50bc2f52d5fdc2308e480a5e3aae19af28e323683b2e9fe8f2f02ee534",
+      "source_url": "https://my.feishu.cn/drive/folder/YpEzfWn0OlwqykdU3NFcSExlnCc"
+    },
+    {
+      "path": "contracts/templates/plans.csv",
+      "size": 94,
+      "sha256": "ec7b63ca3fded5355b49cd4dad8774a544bd176502edbb7daeb7962815d14af2",
+      "source_url": "https://my.feishu.cn/drive/folder/YpEzfWn0OlwqykdU3NFcSExlnCc"
+    },
+    {
+      "path": "contracts/templates/posts.csv",
+      "size": 84,
+      "sha256": "e12cd4e3a16731eed429d0873b4a58881b9bf489ac46ad3d6b8e76785e3487a8",
+      "source_url": "https://my.feishu.cn/drive/folder/YpEzfWn0OlwqykdU3NFcSExlnCc"
+    },
+    {
+      "path": "contracts/templates/topics.csv",
+      "size": 161,
+      "sha256": "b6b37f4965a534ca0fcf921676d5f8d8b18c298ada20bdbdd7d6aaf8f2dc1fe7",
+      "source_url": "https://my.feishu.cn/drive/folder/YpEzfWn0OlwqykdU3NFcSExlnCc"
+    },
+    {
+      "path": "contracts/CHANGELOG.md",
+      "size": 3231,
+      "sha256": "fe9dad86a56d1f05f0c7c45883bc08b6414e0753e0025d38f4932c42d9a90016",
+      "source_url": "https://my.feishu.cn/drive/folder/Um2QfBCQ6lufdydTbKfcEKSmnee"
+    },
+    {
+      "path": "contracts/data_dictionary.csv",
+      "size": 3287,
+      "sha256": "b31228f967ded01db6523dac6eac75bd3511f71ab7856cbc4b7b93dbda4611a2",
+      "source_url": "https://my.feishu.cn/drive/folder/Um2QfBCQ6lufdydTbKfcEKSmnee"
+    },
+    {
+      "path": "contracts/README.md",
+      "size": 2846,
+      "sha256": "96edadacfaaacc732b1d5c8719fe548eb92b803c28bb6448094e1f073de853c6",
+      "source_url": "https://my.feishu.cn/drive/folder/Um2QfBCQ6lufdydTbKfcEKSmnee"
+    },
+    {
+      "path": "contracts/validate_examples.py",
+      "size": 1018,
+      "sha256": "d5afda88360265ba51c118ea676ac3978b1e49725be88bf0564a9ecb2e4a4bb6",
+      "source_url": "https://my.feishu.cn/drive/folder/Um2QfBCQ6lufdydTbKfcEKSmnee"
+    },
+    {
+      "path": "contracts/validate_real_data.py",
+      "size": 3365,
+      "sha256": "8eca82ce69a463a014ba2758652360a591bdf227182fa26479420aad638639f5",
+      "source_url": "https://my.feishu.cn/drive/folder/Um2QfBCQ6lufdydTbKfcEKSmnee"
+    },
+    {
+      "path": "analysis_results.json",
+      "size": 4495,
+      "sha256": "7c367cf8205f22fbc52c23d4b529b4848276f85661636d8167266deb3855e1b8",
+      "source_url": "https://my.feishu.cn/drive/folder/DlfIf4hXPlxaSLdZLgCc7p6qnCh"
+    },
+    {
+      "path": "handoff.md",
+      "size": 3054,
+      "sha256": "41b517f5ada75faf5b81f6655d11f2a808bc1e86c504c486f7caf3d959360331",
+      "source_url": "https://my.feishu.cn/drive/folder/DlfIf4hXPlxaSLdZLgCc7p6qnCh"
+    },
+    {
+      "path": "README.md",
+      "size": 1616,
+      "sha256": "61209e4c81b6b6315eb9d907c3ccfba58f014fa5592a13173ee7fa4924c6d652",
+      "source_url": "https://my.feishu.cn/drive/folder/DlfIf4hXPlxaSLdZLgCc7p6qnCh"
+    },
+    {
+      "path": "validation_notes.md",
+      "size": 4254,
+      "sha256": "68cac51b61236fe10fc83748fd745668011f521676ade353243d2092ea5cc9c3",
+      "source_url": "https://my.feishu.cn/drive/folder/DlfIf4hXPlxaSLdZLgCc7p6qnCh"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "snapshot_id": "SNAP_DEMO_01",
+    "channel_id": "CHANNEL_DEMO_001",
+    "period_start": "2026-11-02",
+    "period_end": "2026-11-08",
+    "followers": 3238,
+    "followers_net": 38,
+    "posts_count": 2,
+    "views_total": 4120,
+    "profile_visits": 150,
+    "collected_at": "2026-11-09",
+    "data_status": "demo"
+  },
+  {
+    "snapshot_id": "SNAP_DEMO_02",
+    "channel_id": "CHANNEL_DEMO_001",
+    "period_start": "2026-11-09",
+    "period_end": "2026-11-15",
+    "followers": 3259,
+    "followers_net": 21,
+    "posts_count": 1,
+    "views_total": 1980,
+    "profile_visits": 71,
+    "collected_at": "2026-11-16",
+    "data_status": "demo"
+  },
+  {
+    "snapshot_id": "SNAP_DEMO_03",
+    "channel_id": "CHANNEL_DEMO_001",
+    "period_start": "2026-11-16",
+    "period_end": "2026-11-22",
+    "followers": 3323,
+    "followers_net": 64,
+    "posts_count": 3,
+    "views_total": 7350,
+    "profile_visits": 288,
+    "collected_at": "2026-11-23",
+    "data_status": "demo"
+  },
+  {
+    "snapshot_id": "SNAP_DEMO_04",
+    "channel_id": "CHANNEL_DEMO_001",
+    "period_start": "2026-11-23",
+    "period_end": "2026-11-29",
+    "followers": 3352,
+    "followers_net": 29,
+    "posts_count": 1,
+    "views_total": 2210,
+    "profile_visits": null,
+    "collected_at": "2026-11-30",
+    "data_status": "demo"
+  }
+]

@@ -1,0 +1,65 @@
+﻿entity,field,type,required,description
+channel,channel_id,id,yes,账号唯一编号
+channel,platform,str,yes,平台名称或统一代码
+channel,account_name,str,yes,账号名称
+channel,profile_url,str,no,公开主页链接
+channel,content_type,str,no,主要内容类型
+channel,activity_status,str,no,更新状态，未知留空
+channel,available_metrics,str,no,可获取数据字段及限制
+channel,pilot_suggestion,str,no,试点建议及理由
+channel,data_status,status,yes,来源类别：public 公开 / authorized 获准 / demo 演示
+post,post_id,id,yes,内容唯一编号
+post,channel_id,id,yes,所属账号编号
+post,title,str,yes,内容标题
+post,publish_time,str,no,ISO 8601 日期或日期时间
+post,content_type,str,no,内容形式
+post,topic,str,no,主题
+post,source_url,str,no,原始链接
+post,data_status,status,yes,来源类别：public 公开 / authorized 获准 / demo 演示
+case,case_id,id,yes,案例唯一编号
+case,organization,str,yes,公益机构名称
+case,platform,str,yes,平台
+case,title,str,yes,原始标题
+case,source_url,str,no,原始链接，真实案例必须填写
+case,publish_time,str,no,发布日期
+case,collected_at,str,no,采集日期/时间，真实案例必须填写
+case,topic,str,yes,内容主题
+case,content_type,str,yes,内容形式
+case,summary,str,yes,简要概括
+case,views,int,no,公开播放量；不同平台不直接合并
+case,reads,int,no,公开阅读量
+case,likes,int,no,点赞量
+case,comments,int,no,评论量
+case,shares,int,no,分享量
+case,features,str,no,传播特点
+case,reference_value,str,no,对齐志的参考价值
+case,data_status,status,yes,来源类别：public 公开 / authorized 获准 / demo 演示
+metric,metric_id,id,yes,统计记录编号
+metric,post_id,id,yes,关联内容编号
+metric,collected_at,str,yes,采集日期/时间
+metric,views,int,no,播放量
+metric,reads,int,no,阅读量
+metric,likes,int,no,点赞量
+metric,comments,int,no,评论量
+metric,shares,int,no,分享量
+metric,source_note,str,no,数据来源与统计口径
+metric,data_status,status,yes,来源类别：public 公开 / authorized 获准 / demo 演示
+topic,topic_id,id,yes,选题唯一编号
+topic,topic_title,str,yes,建议选题
+topic,evidence_case_ids,ids,yes,参考案例编号数组，CSV 使用 JSON 数组文本
+topic,recommendation_reason,str,yes,推荐理由及证据
+topic,recommended_platforms,list,no,建议平台数组
+topic,suggested_format,str,no,建议内容形式（非成品）
+topic,validation_metrics,list,no,建议验证指标数组
+topic,limitations,str,yes,局限及待验证事项
+topic,review_status,review,yes,pending / approved / rejected
+topic,data_status,status,yes,来源类别：public 公开 / authorized 获准 / demo 演示
+plan,plan_id,id,yes,运营计划编号
+plan,channel_id,id,yes,对应平台账号编号
+plan,topic_id,id,no,可选的 AI 选题编号
+plan,plan_title,str,yes,计划名称
+plan,scheduled_at,str,no,计划日期或时间
+plan,owner_role,str,no,负责角色，非个人敏感信息
+plan,status,planstatus,yes,draft / scheduled / published / cancelled
+plan,post_id,id,no,已发布内容编号，可为空
+plan,data_status,status,yes,来源类别：public 公开 / authorized 获准 / demo 演示

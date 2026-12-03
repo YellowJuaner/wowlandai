@@ -1,0 +1,14 @@
+[
+  {
+    "metric_id": "METRIC_DEMO_001",
+    "post_id": "POST_DEMO_001",
+    "collected_at": "2026-11-26",
+    "views": 120,
+    "reads": null,
+    "likes": 10,
+    "comments": 2,
+    "shares": null,
+    "source_note": "DEMO 虚构统计",
+    "data_status": "demo"
+  }
+]

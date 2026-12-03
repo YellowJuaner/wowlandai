@@ -1,0 +1,13 @@
+[
+  {
+    "plan_id": "PLAN_DEMO_001",
+    "review_state": "pending_review",
+    "checklist": [
+      "minor_privacy",
+      "facts_checked"
+    ],
+    "reviewer_role": null,
+    "updated_at": "2026-12-01",
+    "data_status": "demo"
+  }
+]

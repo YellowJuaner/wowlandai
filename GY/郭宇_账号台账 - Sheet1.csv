@@ -1,0 +1,17 @@
+﻿channel_id,platform,account_name,profile_url,content_type,activity_status,available_metrics,pilot_suggestion,data_status
+GY_CHANNEL_001,官方网站,广州公益网,http://www.gongyi020.com,论坛/图文,活跃,公开文章阅读与评论；具体统计口径待核实,,public
+GY_CHANNEL_002,手机APP,广州公益网,https://sj.qq.com/appdetail/com.appbyme.app268666,图文/论坛,待核实,公开网页无法核验；可得数据待核实,,public
+GY_CHANNEL_003,微信小程序,广州公益网,,小程序,待核实,需在微信内查看；公开网页不可得，待核实,,public
+GY_CHANNEL_004,微信服务号,齐志社会工作服务中心（qizhi115）,,图文,待核实,需微信内查看；公开网页不可得，待核实,,public
+GY_CHANNEL_005,微信订阅号,齐志社工中心（qizhi114）,,图文,待核实,需微信内查看；公开网页不可得，待核实,,public
+GY_CHANNEL_006,微信视频号,齐志公益,,视频,待核实,需微信内查看；公开网页不可得，待核实,,public
+GY_CHANNEL_007,抖音,齐志社工中心（qizhigongyi）,,视频,活跃,公开点赞、评论、分享；播放量不公开,建议试点，理由见pilot_recommendation.md,public
+GY_CHANNEL_008,哔哩哔哩,齐志公益,https://space.bilibili.com/628100114,视频,活跃,公开播放、点赞、弹幕、评论、粉丝数,建议试点，理由见pilot_recommendation.md,public
+GY_CHANNEL_009,小红书,齐志公益,,图文/视频,待核实,公开点赞、收藏、评论；部分需登录查看，主页链接待核实,,public
+GY_CHANNEL_010,微博,齐志社工中心,https://weibo.com/u/1735871172,图文/视频,活跃,公开粉丝、转发、评论、点赞；最近更新2026-08-18,,public
+GY_CHANNEL_011,百度号,齐志社工中心,,图文,待核实,机构公布渠道；主页未验证，数据待核实,,public
+GY_CHANNEL_012,南方+,齐志社工中心,,图文,待核实,机构公布渠道；主页未验证，数据待核实,,public
+GY_CHANNEL_013,今日头条,齐志社工中心,,图文/视频,待核实,机构公布渠道；主页未验证，数据待核实,,public
+GY_CHANNEL_014,网易号,齐志社工中心,https://c.m.163.com/news/sub/T1463032172353.html,图文,活跃,公开阅读与评论；2026-08仍有更新,,public
+GY_CHANNEL_015,搜狐号,齐志社工中心,https://m.sohu.com/media/424097,图文,活跃,公开阅读与评论；2026-08仍有更新,,public
+（注：部分内容由豆包 AI 生成）

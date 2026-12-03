@@ -1,0 +1,29 @@
+﻿product,feature,observed_capability,verification_status,evidence_url,review_date,notes
+Buffer,多平台账号统一管理,通过官方OAuth连接12个海外渠道账号并集中管理,已验证,https://buffer.com,2026-11-30,仅海外平台，不含微信/抖音/小红书等国内平台
+Buffer,内容素材库与历史留存,Create空间集中保存创意草稿与素材，支持标签分类与历史回看,已验证,https://buffer.com,2026-11-30,免费版限100条创意
+Buffer,运营日历与定时发布,可视化日历加Queue队列，支持定时与循环排期、跨渠道适配发布,已验证,https://buffer.com/fr/publish,2026-11-30,免费版每渠道限10条排期，付费版公平使用上限5000条
+Buffer,内容审核与团队审批,Team版提供Approve/Reject审批工作流与访问级别控制,已验证,https://buffer.com/pricing,2026-11-30,仅Team版支持
+Buffer,热点趋势与内容研究,不主打全网趋势监测，无行业榜单,已验证,https://buffer.com,2026-11-30,内容研究能力较弱
+Buffer,AI辅助创作,内置AI Assistant生成创意、改写与内容复用,已验证,https://buffer.com/pricing,2026-11-30,各套餐均含，能力绑定其自有生态
+Buffer,数据分析与报表,提供基础与高级分析，含Top posts、按月表现、覆盖与互动,已验证,https://support.buffer.com/en-us/articles/buffer-pricing-and-features-6pJrOPuzIt,2026-11-30,高级分析在付费版
+Buffer,数据导出与API,开放API并按套餐分层限流，支持报告导出,已验证,https://buffer.com/pricing,2026-11-30,免费版上限3000次请求/月，Team版上限100000次
+Buffer,评论与社区互动管理,Community inbox统一查看并回复各渠道评论,已验证,https://buffer.com,2026-11-30,依赖已授权渠道
+新榜,多平台账号统一管理,矩阵通支持多平台账号集中管理与多级分组，覆盖国内主流平台,已验证,https://chs.newrank.cn/main/pdf/newrank-introduce-2024.pdf,2026-11-30,矩阵通为企业级产品
+新榜,内容素材库与历史留存,矩阵通支持内容资产留存与跨平台内容管理,已验证,https://data.newrank.cn,2026-11-30,企业级功能
+新榜,运营日历与定时发布,矩阵通支持内容审核发布与批量发布任务,待核实,https://chs.newrank.cn/main/pdf/newrank-introduce-2024.pdf,2026-11-30,具体排期能力与套餐限制需试用确认
+新榜,内容审核与团队审批,矩阵通支持角色权限与内容审核流程,已验证,https://chs.newrank.cn/main/pdf/newrank-introduce-2024.pdf,2026-11-30,企业级功能
+新榜,热点趋势与内容研究,提供新榜指数榜单、全网热点、行业报告与白皮书,已验证,https://www.newrank.cn/intro/ranklist,2026-11-30,核心优势，公开榜单免费
+新榜,AI辅助创作,提供新榜小豆芽及文案改写、标题生成、违禁词等小工具,已验证,https://www.newrank.cn,2026-11-30,以辅助工具为主
+新榜,数据分析与报表,提供账号排行榜、阅读点赞互动数据与运营报表,已验证,https://www.newrank.cn/intro/ranklist,2026-11-30,微信阅读数为前台UV口径，10万+封顶
+新榜,数据导出与API,支持报表导出与付费数据API接口服务,已验证,https://data.newrank.cn,2026-11-30,API为付费服务，报价待核实
+新榜,评论与社区互动管理,企业套件含相关协同能力，公开资料未明确独立社区收件箱,待核实,https://chs.newrank.cn/main/pdf/newrank-introduce-2024.pdf,2026-11-30,需进一步确认
+蝉妈妈,多平台账号统一管理,聚焦抖音单平台，蝉圈圈提供达人CRM管理,已验证,https://www.chanmama.com,2026-11-30,不支持多平台统一管理
+蝉妈妈,内容素材库与历史留存,达人详情页可追溯历史直播与带货，官方称最长730天,已验证,https://www.chanmama.com/yunyingquan/question/4298.html,2026-11-30,以抖音数据为主
+蝉妈妈,运营日历与定时发布,定位数据分析非发布工具，蝉管家提供直播排班,已验证,https://www.chanmama.com,2026-11-30,无社媒内容定时发布
+蝉妈妈,内容审核与团队审批,蝉管家支持团队绩效与排班，无通用内容审批流,待核实,https://www.chanmama.com,2026-11-30,需试用确认
+蝉妈妈,热点趋势与内容研究,提供爆款素材、热门视频话题音乐、营销日历与实时热点,已验证,https://www.chanmama.com,2026-11-30,聚焦抖音电商内容
+蝉妈妈,AI辅助创作,AI助手支持对话问答、复盘归因、自定义看板与脚本灵感,已验证,https://ai.chanmama.com/article/653,2026-11-30,详情页设悬浮AI入口
+蝉妈妈,数据分析与报表,提供达人/商品/直播/视频/小店多维分析与GMV、转化、UV价值等指标,已验证,https://www.chanmama.com,2026-11-30,部分GMV为估算值，非官方精确值
+蝉妈妈,数据导出与API,支持数据导出，具体开放API口径未公开,待核实,https://www.chanmama.com,2026-11-30,API授权待核实
+蝉妈妈,评论与社区互动管理,蝉管家可看直播间评论与关键高频评论,已验证,https://www.chanmama.com,2026-11-30,限直播场景
+（注：部分内容由豆包 AI 生成）

@@ -1,0 +1,42 @@
+[
+  {
+    "donation_record_id": "DON_DEMO_01",
+    "channel_id": "CHANNEL_DEMO_001",
+    "period_start": "2026-11-02",
+    "period_end": "2026-11-08",
+    "entry_point": "DEMO 抖音主页专属官方月捐二维码",
+    "new_monthly_donors": 3,
+    "source_system": "DEMO 月捐管理工具导出（虚构）",
+    "data_status": "demo"
+  },
+  {
+    "donation_record_id": "DON_DEMO_02",
+    "channel_id": "CHANNEL_DEMO_001",
+    "period_start": "2026-11-09",
+    "period_end": "2026-11-15",
+    "entry_point": "DEMO 抖音主页专属官方月捐二维码",
+    "new_monthly_donors": 1,
+    "source_system": "DEMO 月捐管理工具导出（虚构）",
+    "data_status": "demo"
+  },
+  {
+    "donation_record_id": "DON_DEMO_03",
+    "channel_id": "CHANNEL_DEMO_001",
+    "period_start": "2026-11-16",
+    "period_end": "2026-11-22",
+    "entry_point": "DEMO 抖音主页专属官方月捐二维码",
+    "new_monthly_donors": 6,
+    "source_system": "DEMO 月捐管理工具导出（虚构）",
+    "data_status": "demo"
+  },
+  {
+    "donation_record_id": "DON_DEMO_04",
+    "channel_id": "CHANNEL_DEMO_001",
+    "period_start": "2026-11-23",
+    "period_end": "2026-11-29",
+    "entry_point": "DEMO 抖音主页专属官方月捐二维码",
+    "new_monthly_donors": null,
+    "source_system": "DEMO 月捐管理工具导出（虚构）",
+    "data_status": "demo"
+  }
+]

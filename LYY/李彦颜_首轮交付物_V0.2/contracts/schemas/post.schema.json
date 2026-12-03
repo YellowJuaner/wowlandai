@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Post V0.1",
+  "type": "object",
+  "properties": {
+    "post_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "内容唯一编号"
+    },
+    "channel_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "所属账号编号"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "内容标题"
+    },
+    "publish_time": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "ISO 8601 日期或日期时间"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ISO 8601 日期或日期时间"
+    },
+    "content_type": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "内容形式"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "内容形式"
+    },
+    "topic": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "主题"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "主题"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "原始链接"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "原始链接"
+    },
+    "data_status": {
+      "type": "string",
+      "enum": [
+        "public",
+        "authorized",
+        "demo"
+      ],
+      "description": "来源类别：public 公开 / authorized 获准 / demo 演示"
+    }
+  },
+  "required": [
+    "post_id",
+    "channel_id",
+    "title",
+    "data_status"
+  ],
+  "additionalProperties": false
+}

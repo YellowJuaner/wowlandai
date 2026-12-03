@@ -1,0 +1,23 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+
+# 浏览器自动化配置与本地状态（可能含凭据）
+.edge-qa/
+playwright-report/
+test-results/
+
+# 环境与密钥
+.env
+.env.*
+*.pem
+*.key
+
+# 本地杂项
+*.log
+.DS_Store
+Thumbs.db
