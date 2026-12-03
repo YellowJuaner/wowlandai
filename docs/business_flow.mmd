@@ -1,0 +1,13 @@
+flowchart LR
+  A[账号台账 Channel] --> B[运营总览]
+  A --> C[运营计划 Plan]
+  D[公开案例 Case<br/>张红提供] --> E[选题建议 Topic<br/>李彦颜后续输出]
+  E -->|人工审核选用| C
+  C -->|人工发布| F[历史内容 Post]
+  F --> G[传播统计 Metric]
+  G --> H[同平台复盘]
+  H --> C
+  H --> B
+  F --> B
+  C --> B
+  I[月捐结果及来源<br/>仅可靠归因时] -.-> H

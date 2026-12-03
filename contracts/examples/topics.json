@@ -1,0 +1,20 @@
+[
+  {
+    "topic_id": "TOPIC_DEMO_001",
+    "topic_title": "DEMO 志愿者参与故事",
+    "evidence_case_ids": [
+      "CASE_DEMO_001"
+    ],
+    "recommendation_reason": "演示案例提供第一人称叙事的待验证假设。",
+    "recommended_platforms": [
+      "示例平台"
+    ],
+    "suggested_format": "访谈",
+    "validation_metrics": [
+      "comments"
+    ],
+    "limitations": "演示数据；不代表真实趋势，不能证明增加月捐。",
+    "review_status": "pending",
+    "data_status": "demo"
+  }
+]

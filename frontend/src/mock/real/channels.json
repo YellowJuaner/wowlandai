@@ -1,0 +1,167 @@
+[
+  {
+    "channel_id": "GY_CHANNEL_001",
+    "platform": "官方网站",
+    "account_name": "广州公益网",
+    "profile_url": "http://www.gongyi020.com",
+    "content_type": "论坛/图文",
+    "activity_status": "活跃",
+    "available_metrics": "公开文章阅读与评论；具体统计口径待核实",
+    "pilot_suggestion": null,
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_002",
+    "platform": "手机APP",
+    "account_name": "广州公益网",
+    "profile_url": "https://sj.qq.com/appdetail/com.appbyme.app268666",
+    "content_type": "图文/论坛",
+    "activity_status": "待核实",
+    "available_metrics": "公开网页无法核验；可得数据待核实",
+    "pilot_suggestion": null,
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_003",
+    "platform": "微信小程序",
+    "account_name": "广州公益网",
+    "profile_url": null,
+    "content_type": "小程序",
+    "activity_status": "待核实",
+    "available_metrics": "需在微信内查看；公开网页不可得，待核实",
+    "pilot_suggestion": null,
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_004",
+    "platform": "微信服务号",
+    "account_name": "齐志社会工作服务中心（qizhi115）",
+    "profile_url": null,
+    "content_type": "图文",
+    "activity_status": "待核实",
+    "available_metrics": "需微信内查看；公开网页不可得，待核实",
+    "pilot_suggestion": null,
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_005",
+    "platform": "微信订阅号",
+    "account_name": "齐志社工中心（qizhi114）",
+    "profile_url": null,
+    "content_type": "图文",
+    "activity_status": "待核实",
+    "available_metrics": "需微信内查看；公开网页不可得，待核实",
+    "pilot_suggestion": null,
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_006",
+    "platform": "微信视频号",
+    "account_name": "齐志公益",
+    "profile_url": null,
+    "content_type": "视频",
+    "activity_status": "待核实",
+    "available_metrics": "需微信内查看；公开网页不可得，待核实",
+    "pilot_suggestion": null,
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_007",
+    "platform": "抖音",
+    "account_name": "齐志社工中心（qizhigongyi）",
+    "profile_url": null,
+    "content_type": "视频",
+    "activity_status": "活跃",
+    "available_metrics": "公开点赞、评论、分享；播放量不公开",
+    "pilot_suggestion": "建议试点，理由见pilot_recommendation.md",
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_008",
+    "platform": "哔哩哔哩",
+    "account_name": "齐志公益",
+    "profile_url": "https://space.bilibili.com/628100114",
+    "content_type": "视频",
+    "activity_status": "活跃",
+    "available_metrics": "公开播放、点赞、弹幕、评论、粉丝数",
+    "pilot_suggestion": "建议试点，理由见pilot_recommendation.md",
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_009",
+    "platform": "小红书",
+    "account_name": "齐志公益",
+    "profile_url": null,
+    "content_type": "图文/视频",
+    "activity_status": "待核实",
+    "available_metrics": "公开点赞、收藏、评论；部分需登录查看，主页链接待核实",
+    "pilot_suggestion": null,
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_010",
+    "platform": "微博",
+    "account_name": "齐志社工中心",
+    "profile_url": "https://weibo.com/u/1735871172",
+    "content_type": "图文/视频",
+    "activity_status": "活跃",
+    "available_metrics": "公开粉丝、转发、评论、点赞；最近更新2026-08-18",
+    "pilot_suggestion": null,
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_011",
+    "platform": "百度号",
+    "account_name": "齐志社工中心",
+    "profile_url": null,
+    "content_type": "图文",
+    "activity_status": "待核实",
+    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
+    "pilot_suggestion": null,
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_012",
+    "platform": "南方+",
+    "account_name": "齐志社工中心",
+    "profile_url": null,
+    "content_type": "图文",
+    "activity_status": "待核实",
+    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
+    "pilot_suggestion": null,
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_013",
+    "platform": "今日头条",
+    "account_name": "齐志社工中心",
+    "profile_url": null,
+    "content_type": "图文/视频",
+    "activity_status": "待核实",
+    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
+    "pilot_suggestion": null,
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_014",
+    "platform": "网易号",
+    "account_name": "齐志社工中心",
+    "profile_url": "https://c.m.163.com/news/sub/T1463032172353.html",
+    "content_type": "图文",
+    "activity_status": "活跃",
+    "available_metrics": "公开阅读与评论；2026-08仍有更新",
+    "pilot_suggestion": null,
+    "data_status": "public"
+  },
+  {
+    "channel_id": "GY_CHANNEL_015",
+    "platform": "搜狐号",
+    "account_name": "齐志社工中心",
+    "profile_url": "https://m.sohu.com/media/424097",
+    "content_type": "图文",
+    "activity_status": "活跃",
+    "available_metrics": "公开阅读与评论；2026-08仍有更新",
+    "pilot_suggestion": null,
+    "data_status": "public"
+  }
+]

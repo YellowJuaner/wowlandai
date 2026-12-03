@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plan V0.1",
+  "type": "object",
+  "properties": {
+    "plan_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "运营计划编号"
+    },
+    "channel_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "对应平台账号编号"
+    },
+    "topic_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "可选的 AI 选题编号"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "可选的 AI 选题编号"
+    },
+    "plan_title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "计划名称"
+    },
+    "scheduled_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "计划日期或时间"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "计划日期或时间"
+    },
+    "owner_role": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "负责角色，非个人敏感信息"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "负责角色，非个人敏感信息"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "scheduled",
+        "published",
+        "cancelled"
+      ],
+      "description": "draft / scheduled / published / cancelled"
+    },
+    "post_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "已发布内容编号，可为空"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "已发布内容编号，可为空"
+    },
+    "data_status": {
+      "type": "string",
+      "enum": [
+        "public",
+        "authorized",
+        "demo"
+      ],
+      "description": "来源类别：public 公开 / authorized 获准 / demo 演示"
+    }
+  },
+  "required": [
+    "plan_id",
+    "channel_id",
+    "plan_title",
+    "status",
+    "data_status"
+  ],
+  "additionalProperties": false
+}

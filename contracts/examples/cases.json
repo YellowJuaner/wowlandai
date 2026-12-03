@@ -1,0 +1,22 @@
+[
+  {
+    "case_id": "CASE_DEMO_001",
+    "organization": "DEMO 公益机构",
+    "platform": "示例平台",
+    "title": "DEMO 志愿者经历",
+    "source_url": null,
+    "publish_time": "2026-11-15",
+    "collected_at": "2026-11-26",
+    "topic": "志愿服务",
+    "content_type": "video",
+    "summary": "演示样例：志愿者分享参与过程。",
+    "views": 100,
+    "reads": null,
+    "likes": 8,
+    "comments": 1,
+    "shares": null,
+    "features": "第一人称叙事",
+    "reference_value": "可测试真实参与故事",
+    "data_status": "demo"
+  }
+]
