@@ -247,14 +247,14 @@ function Cases({ data }: { data: ContractData }) {
   return <>
     <Header title="公益案例库" subtitle={isReal ? '15 条公开抖音案例，均保留来源链接与采集日期；指标为页面可见值。' : '案例列表和详情布局；真实案例由研究负责人后续提供。'} action={<SourceBadge />} />
     <Panel title="参考案例" extra={<span className="muted">共 {sorted.length} 条</span>}>
-      <div className="filters">
+      <div className="filters case-filters">
         <label>机构<select value={org} onChange={e => setOrg(e.target.value)}><option value="">全部机构</option>{orgs.map(o => <option key={o}>{o}</option>)}</select></label>
         <label>发布账号属性<select value={acct} onChange={e => setAcct(e.target.value)}><option value="">全部属性</option>{accts.map(a => <option key={a}>{a}</option>)}</select></label>
         <label>排序<select value={sort} onChange={e => setSort(e.target.value as typeof sort)}><option value="default">默认（案例编号）</option><option value="date">发布时间（新→旧）</option><option value="comments" disabled={!org}>评论数（需先选机构）</option></select></label>
         <button className="secondary" onClick={() => { setOrg(''); setAcct(''); setSort('default'); }}>清除筛选</button>
       </div>
       {sort === 'comments' && !org && <p className="muted">评论数排序仅在选定单一机构后生效，不跨账号比较。</p>}
-      {sorted.length ? <div className="rows">{sorted.map(c => <button className={`row row-button${c.case_id === selected ? ' row-active' : ''}`} key={c.case_id} onClick={() => setSelected(c.case_id)}><span className="platform-mark">{c.case_id}</span><span className="row-main"><b>{c.title}</b><small>{c.organization} · {accountType(c.features)} · {blank(c.topic)} · 评论 {blank(c.comments)}</small></span><span className="small-tag">{statusText(c.data_status)}</span><span className="text-link">查看详情 →</span></button>)}</div> : <Empty text="没有符合条件的案例" />}
+      {sorted.length ? <div className="case-list">{sorted.map(c => <button className={`case-list-item${c.case_id === selected ? ' row-active' : ''}`} key={c.case_id} onClick={() => setSelected(c.case_id)}><span className="case-list-body"><span className="case-list-caption"><span className="case-id">{c.case_id}</span><span className="small-tag">{statusText(c.data_status)}</span></span><b className="case-list-title">{c.title}</b><span className="case-list-meta"><span>{c.organization}</span><span>{accountType(c.features)}</span><span>{blank(c.topic)}</span><span>评论 {blank(c.comments)}</span></span></span><span className="case-list-link">查看详情 <span aria-hidden="true">→</span></span></button>)}</div> : <Empty text="没有符合条件的案例" />}
     </Panel>
     {selected && !current && <div className="error" role="alert">未找到案例 {selected}，可能不属于当前数据源。</div>}
     {current && <div ref={detailRef}><Panel title={`案例详情 · ${current.case_id}`} extra={<button className="link-button" onClick={() => setSelected(null)}>关闭</button>}>
