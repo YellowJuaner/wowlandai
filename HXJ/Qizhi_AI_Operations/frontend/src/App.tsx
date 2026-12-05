@@ -23,7 +23,7 @@ const statusDetail = (value?: string | null) => value === 'demo' ? 'DEMO 演示'
 const LOGO_SRC = `${import.meta.env.BASE_URL}assets/qizhi-logo.png`;
 
 /** 台账核实情况：activity_status 为“待核实”或缺公开主页链接的账号需要郭宇补齐。 */
-const needsCheck = (c: Channel) => c.activity_status === '待核实';
+const needsCheck = (c: Channel) => /待核实|待核|待确认/.test(c.activity_status ?? '');
 const missingUrl = (c: Channel) => !c.profile_url;
 function verifySummary(channels: Channel[]) {
   return { total: channels.length, pending: channels.filter(needsCheck).length, noUrl: channels.filter(missingUrl).length };
@@ -372,7 +372,7 @@ export default function App() {
         <div className="source-switch" role="group" aria-label="数据源切换">
           <div className="source-switch-label">数据源</div>
           <button type="button" className={source === 'demo' ? 'active' : ''} aria-pressed={source === 'demo'} onClick={() => setSource('demo')}>DEMO 样例</button>
-          <button type="button" className={source === 'real' ? 'active' : ''} aria-pressed={source === 'real'} onClick={() => setSource('real')}>真实公开数据 V0.2</button>
+          <button type="button" className={source === 'real' ? 'active' : ''} aria-pressed={source === 'real'} onClick={() => setSource('real')}>真实公开数据</button>
         </div>
         <div className="sidebar-foot">第二周原型 · 扩展层为契约建议<br />{meta.foot}</div>
       </aside>
