@@ -36,10 +36,10 @@ export const DATA_SOURCE_META: Record<DataSource, {
     loading: '正在读取 DEMO 样例…',
   },
   real: {
-    badge: 'V0.2 公开数据',
-    foot: '数据契约 V0.2 · 公开数据',
+    badge: '公开数据 · 台账 12.04',
+    foot: '正式契约 V0.3 · 公开数据',
     topbar: '公开数据只读 · 未连接平台 API',
-    note: '真实公开数据快照：15 个账号、15 条案例、3 条离线 AI 选题；不含 Post / Metric / Plan 记录，未连接平台 API。',
+    note: '15 个账号来自郭宇 12.04 公开核查；15 条案例与 3 条选题已接入张红 12.05 复核，H2 不通过，其余附限制，效果均未验证。不含真实作品指标及排期，未连接平台 API，机构授权仍待确认。',
     loading: '正在读取真实公开数据…',
   },
 };

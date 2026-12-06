@@ -1,0 +1,20 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+import { parseCsv, validateImport, IMPORT_SPECS } from '../src/services/importer.ts';
+
+const source = new URL('../../../../ZH/张红_第二周交付/cases.csv', import.meta.url);
+const raw = readFileSync(source);
+const text = raw.toString('utf8');
+const result = validateImport(text, IMPORT_SPECS.find(s => s.object === 'Case' || s.key === 'cases' || s.id === 'cases' || s.columns.includes('case_id') && s.columns.includes('organization')), { posts: new Set(), channels: new Set(), topics: new Set() });
+assert.equal(result.issues.filter(i => i.level === 'error').length, 0, JSON.stringify(result.issues));
+const [headers, ...values] = parseCsv(text);
+const numeric = new Set(['views', 'reads', 'likes', 'comments', 'shares']);
+const rows = values.filter(r => r.some(Boolean)).map(r => Object.fromEntries(headers.map((key, i) => [key, !r[i] ? null : numeric.has(key) ? Number(r[i]) : r[i]])));
+assert.equal(rows.length, 15);
+assert.equal(new Set(rows.map(r => r.case_id)).size, 15);
+assert.ok(rows.every(r => r.account_type && r.data_status === 'public' && r.source_url && r.collected_at));
+const save = (name, value) => writeFileSync(new URL(`../src/mock/real/${name}.json`, import.meta.url), JSON.stringify(value, null, 2) + '\n');
+save('cases', rows);
+save('cases-source', { source: 'ZH/张红_第二周交付/cases.csv', source_sha256: createHash('sha256').update(raw).digest('hex'), review_date: '2026-12-05', count: rows.length, restricted_case_ids: ['C009', 'C010'], note: '张红复核；C009/C010 已化名，机构书面确认未取得，禁止进入创作 brief。' });
+console.log('Synced 15 public cases with account_type; original delivery preserved.');

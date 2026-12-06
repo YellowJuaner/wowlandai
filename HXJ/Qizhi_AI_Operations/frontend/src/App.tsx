@@ -23,7 +23,7 @@ const statusDetail = (value?: string | null) => value === 'demo' ? 'DEMO 演示'
 const LOGO_SRC = `${import.meta.env.BASE_URL}assets/qizhi-logo.png`;
 
 /** 台账核实情况：activity_status 为“待核实”或缺公开主页链接的账号需要郭宇补齐。 */
-const needsCheck = (c: Channel) => c.activity_status === '待核实';
+const needsCheck = (c: Channel) => /待核实|待核|待确认/.test(c.activity_status ?? '');
 const missingUrl = (c: Channel) => !c.profile_url;
 function verifySummary(channels: Channel[]) {
   return { total: channels.length, pending: channels.filter(needsCheck).length, noUrl: channels.filter(missingUrl).length };
@@ -238,23 +238,23 @@ function Cases({ data }: { data: ContractData }) {
   const current = data.cases.find(c => c.case_id === selected);
   useEffect(() => { if (current) detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [current]);
   const orgs = [...new Set(data.cases.map(c => c.organization).filter((x): x is string => Boolean(x)))];
-  const accts = [...new Set(data.cases.map(c => accountType(c.features)))];
-  const list = data.cases.filter(c => (!org || c.organization === org) && (!acct || accountType(c.features) === acct));
+  const accts = [...new Set(data.cases.map(c => (c.account_type || accountType(c.features))))];
+  const list = data.cases.filter(c => (!org || c.organization === org) && (!acct || (c.account_type || accountType(c.features)) === acct));
   // 评论数排序只在单一机构内启用，避免跨账号比较绝对数；未知值排在最后。
   const sorted = sort === 'comments' && org
     ? [...list].sort((a, b) => (b.comments ?? -1) - (a.comments ?? -1))
     : sort === 'date' ? [...list].sort((a, b) => (b.publish_time ?? '').localeCompare(a.publish_time ?? '')) : list;
   return <>
-    <Header title="公益案例库" subtitle={isReal ? '15 条公开抖音案例，均保留来源链接与采集日期；指标为页面可见值。' : '案例列表和详情布局；真实案例由研究负责人后续提供。'} action={<SourceBadge />} />
+    <Header title="公益案例库" subtitle={isReal ? '张红 12.05 复核的 15 条公开案例；已补齐账号属性，C009/C010 已化名且机构确认待补。' : '案例列表和详情布局；真实案例由研究负责人后续提供。'} action={<SourceBadge />} />
     <Panel title="参考案例" extra={<span className="muted">共 {sorted.length} 条</span>}>
-      <div className="filters">
+      <div className="filters case-filters">
         <label>机构<select value={org} onChange={e => setOrg(e.target.value)}><option value="">全部机构</option>{orgs.map(o => <option key={o}>{o}</option>)}</select></label>
         <label>发布账号属性<select value={acct} onChange={e => setAcct(e.target.value)}><option value="">全部属性</option>{accts.map(a => <option key={a}>{a}</option>)}</select></label>
         <label>排序<select value={sort} onChange={e => setSort(e.target.value as typeof sort)}><option value="default">默认（案例编号）</option><option value="date">发布时间（新→旧）</option><option value="comments" disabled={!org}>评论数（需先选机构）</option></select></label>
         <button className="secondary" onClick={() => { setOrg(''); setAcct(''); setSort('default'); }}>清除筛选</button>
       </div>
       {sort === 'comments' && !org && <p className="muted">评论数排序仅在选定单一机构后生效，不跨账号比较。</p>}
-      {sorted.length ? <div className="rows">{sorted.map(c => <button className={`row row-button${c.case_id === selected ? ' row-active' : ''}`} key={c.case_id} onClick={() => setSelected(c.case_id)}><span className="platform-mark">{c.case_id}</span><span className="row-main"><b>{c.title}</b><small>{c.organization} · {accountType(c.features)} · {blank(c.topic)} · 评论 {blank(c.comments)}</small></span><span className="small-tag">{statusText(c.data_status)}</span><span className="text-link">查看详情 →</span></button>)}</div> : <Empty text="没有符合条件的案例" />}
+      {sorted.length ? <div className="case-list">{sorted.map(c => <button className={`case-list-item${c.case_id === selected ? ' row-active' : ''}`} key={c.case_id} onClick={() => setSelected(c.case_id)}><span className="case-list-body"><span className="case-list-caption"><span className="case-id">{c.case_id}</span><span className="small-tag">{statusText(c.data_status)}</span></span><b className="case-list-title">{c.title}</b><span className="case-list-meta"><span>{c.organization}</span><span>{(c.account_type || accountType(c.features))}</span><span>{blank(c.topic)}</span><span>评论 {blank(c.comments)}</span></span></span><span className="case-list-link">查看详情 <span aria-hidden="true">→</span></span></button>)}</div> : <Empty text="没有符合条件的案例" />}
     </Panel>
     {selected && !current && <div className="error" role="alert">未找到案例 {selected}，可能不属于当前数据源。</div>}
     {current && <div ref={detailRef}><Panel title={`案例详情 · ${current.case_id}`} extra={<button className="link-button" onClick={() => setSelected(null)}>关闭</button>}>
@@ -293,10 +293,10 @@ function Topics({ data }: { data: ContractData }) {
       : <span key={id} className="warn-tag">{id}（案例库中不存在）</span>;
   })}</span> : '暂无数据';
   return <>
-    <Header title="AI 分析与选题" subtitle={isReal ? '李彦颜 V0.2 离线最小验证输出（3 条）；证据与局限待张红复核，review_status 均为 pending。' : '仅展示结构化选题样例；真实分析由接口负责人交接。'} action={<SourceBadge />} />
+    <Header title="AI 分析与选题" subtitle={isReal ? '张红已完成 3 条选题复核：H2 不通过；H1/H3 附使用限制。全部仍未完成真实效果验证。' : '仅展示结构化选题样例；真实分析由接口负责人交接。'} action={<SourceBadge />} />
     {data.topics.length ? data.topics.map(t => <Panel key={t.topic_id} title={t.topic_title} extra={<><span className="small-tag">审核：{t.review_status}</span> <span className="small-tag">{statusText(t.data_status)}</span></>}>
       <div className="detail-grid">
-        <div><span>推荐依据</span><b>{blank(t.recommendation_reason)}</b></div>
+        <div><span>推荐依据</span><b>{blank(t.recommendation_reason)}</b></div><div><span>张红复核 / 效果验证</span><b>{blank(t.validation_note)}（效果状态：{t.validation_result || 'untested'}）</b></div>
         <div><span>推荐平台</span><b>{t.recommended_platforms?.join('、') || '暂无数据'}</b></div>
         <div><span>参考案例</span><b>{evidence(t.evidence_case_ids)}</b></div>
         <div><span>建议形式</span><b>{blank(t.suggested_format)}</b></div>
@@ -372,7 +372,7 @@ export default function App() {
         <div className="source-switch" role="group" aria-label="数据源切换">
           <div className="source-switch-label">数据源</div>
           <button type="button" className={source === 'demo' ? 'active' : ''} aria-pressed={source === 'demo'} onClick={() => setSource('demo')}>DEMO 样例</button>
-          <button type="button" className={source === 'real' ? 'active' : ''} aria-pressed={source === 'real'} onClick={() => setSource('real')}>真实公开数据 V0.2</button>
+          <button type="button" className={source === 'real' ? 'active' : ''} aria-pressed={source === 'real'} onClick={() => setSource('real')}>真实公开数据</button>
         </div>
         <div className="sidebar-foot">第二周原型 · 扩展层为契约建议<br />{meta.foot}</div>
       </aside>

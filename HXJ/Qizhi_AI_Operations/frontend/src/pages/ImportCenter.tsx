@@ -3,7 +3,7 @@
  * 首版只预览，不写入；入库方式待第 2 周后端 / 李彦颜确认。
  */
 import { useState } from 'react';
-import { Header, Panel, SourceBadge, ProposalBadge, Empty } from '../ui';
+import { Header, Panel, SourceBadge, Empty } from '../ui';
 import type { PageProps } from '../ui';
 import { IMPORT_SPECS, templateCsv, validateImport } from '../services/importer';
 import type { ImportResult } from '../services/importer';
@@ -41,14 +41,14 @@ export default function ImportCenter({ data }: PageProps) {
   const shownCols = result ? result.header.filter(h => spec.columns.includes(h)) : [];
 
   return <>
-    <Header title="数据导入" subtitle="运营人员从自家账号后台（如抖音创作者中心“数据中心”）导出或抄录数据，按模板整理成 CSV 后上传，逐行校验。" action={<><ProposalBadge /><SourceBadge /></>} />
-    <div className="notice">不爬取、不索取账号密码、不保存平台凭证。本页只在浏览器内校验并预览，<b>不会写入任何数据</b>；正式入库方式待第 2 周确认。未知值请留空，不要填 0；“1.7万”这类缩写请留空并在备注说明。</div>
+    <Header title="数据导入" subtitle="运营人员从自家账号后台（如抖音创作者中心“数据中心”）导出或抄录数据，按模板整理成 CSV 后上传，逐行校验。" action={<><SourceBadge /></>} />
+    <div className="notice">不爬取、不索取账号密码、不保存平台凭证。本页只在浏览器内校验并预览，<b>不会写入任何数据</b>；正式存储接入另行验收。未知值请留空，不要填 0；“1.7万”这类缩写请留空并在备注说明。</div>
     <Panel title="1. 选择导入对象并下载模板">
       <div className="filters">
         <label>导入对象<select value={specKey} onChange={e => { setSpecKey(e.target.value); setResult(null); setFileName(''); }}>{IMPORT_SPECS.map(s => <option key={s.key} value={s.key}>{s.label}</option>)}</select></label>
         <button className="secondary" onClick={() => download(`${spec.key}_template.csv`, templateCsv(spec))}>下载空白模板</button>
       </div>
-      <p className="muted">列：{spec.columns.map(c => spec.required.includes(c) ? `${c}*` : c).join('，')}（* 为必填）。{spec.contract ? '该对象属于正式契约 V0.2。' : '该对象为契约建议，入库前需李彦颜确认字段。'}</p>
+      <p className="muted">列：{spec.columns.map(c => spec.required.includes(c) ? `${c}*` : c).join('，')}（* 为必填）。正式契约 V0.3，来源：李彦颜_12.03交付/contracts；真实后台数据仍待机构导出。</p>
     </Panel>
     <Panel title="2. 上传 CSV 并校验">
       <label className="file-drop">选择 CSV 文件<input type="file" accept=".csv,text/csv" onChange={e => onFile(e.target.files?.[0])} /></label>

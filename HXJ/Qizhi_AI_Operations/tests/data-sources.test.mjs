@@ -42,7 +42,8 @@ test('V0.2 real cases preserve provenance and null discipline', () => {
     assert.notEqual(row.reads, 0, `${row.case_id} reads must stay null when unknown`);
   }
   for (const topic of real.topics) {
-    assert.equal(topic.review_status, 'pending');
+    assert.ok(['pending', 'rejected'].includes(topic.review_status));
+    assert.equal(topic.validation_result, 'untested');
     assert.ok(topic.limitations.length > 0);
   }
 });

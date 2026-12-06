@@ -16,8 +16,8 @@
     "account_name": "广州公益网",
     "profile_url": "https://sj.qq.com/appdetail/com.appbyme.app268666",
     "content_type": "图文/论坛",
-    "activity_status": "待核实",
-    "available_metrics": "公开网页无法核验；可得数据待核实",
+    "activity_status": "活跃",
+    "available_metrics": "应用宝公开页确认应用存在且2026-01仍有版本更新（V1.3.9）；后台数据待授权",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -27,8 +27,8 @@
     "account_name": "广州公益网",
     "profile_url": null,
     "content_type": "小程序",
-    "activity_status": "待核实",
-    "available_metrics": "需在微信内查看；公开网页不可得，待核实",
+    "activity_status": "已确认存在·活跃待核",
+    "available_metrics": "官网确认小程序已上线并完成备案；无公开网页URL，需微信内搜索“广州公益网”核验",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -38,8 +38,8 @@
     "account_name": "齐志社会工作服务中心（qizhi115）",
     "profile_url": null,
     "content_type": "图文",
-    "activity_status": "待核实",
-    "available_metrics": "需微信内查看；公开网页不可得，待核实",
+    "activity_status": "已确认存在·活跃待核",
+    "available_metrics": "官网及招聘启事确认qizhi115；公众号无公开网页主页，需微信内查看，文章页可作来源",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -49,8 +49,8 @@
     "account_name": "齐志社工中心（qizhi114）",
     "profile_url": null,
     "content_type": "图文",
-    "activity_status": "待核实",
-    "available_metrics": "需微信内查看；公开网页不可得，待核实",
+    "activity_status": "已确认存在·活跃待核",
+    "available_metrics": "官网确认qizhi114；公众号无公开网页主页，需微信内查看",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -60,8 +60,8 @@
     "account_name": "齐志公益",
     "profile_url": null,
     "content_type": "视频",
-    "activity_status": "待核实",
-    "available_metrics": "需微信内查看；公开网页不可得，待核实",
+    "activity_status": "已确认存在·活跃待核",
+    "available_metrics": "官网确认视频号；视频号无公开网页URL，需微信内查看",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -72,8 +72,8 @@
     "profile_url": null,
     "content_type": "视频",
     "activity_status": "活跃",
-    "available_metrics": "公开点赞、评论、分享；播放量不公开",
-    "pilot_suggestion": "建议试点，理由见pilot_recommendation.md",
+    "available_metrics": "公开点赞评论分享；播放量不公开；主页sec_uid无法从公开搜索获得，需机构App内分享主页；视频证据见核实说明",
+    "pilot_suggestion": "建议主试点，理由见pilot_recommendation.md",
     "data_status": "public"
   },
   {
@@ -83,8 +83,8 @@
     "profile_url": "https://space.bilibili.com/628100114",
     "content_type": "视频",
     "activity_status": "活跃",
-    "available_metrics": "公开播放、点赞、弹幕、评论、粉丝数",
-    "pilot_suggestion": "建议试点，理由见pilot_recommendation.md",
+    "available_metrics": "公开播放点赞弹幕评论粉丝数；建议备选试点，理由见pilot_recommendation.md",
+    "pilot_suggestion": "建议备选试点，理由见pilot_recommendation.md",
     "data_status": "public"
   },
   {
@@ -93,8 +93,8 @@
     "account_name": "齐志公益",
     "profile_url": null,
     "content_type": "图文/视频",
-    "activity_status": "待核实",
-    "available_metrics": "公开点赞、收藏、评论；部分需登录查看，主页链接待核实",
+    "activity_status": "已确认存在·活跃待核",
+    "available_metrics": "公开点赞收藏评论；主页需user_id且公开搜索无结果，需机构App内分享主页",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -105,7 +105,7 @@
     "profile_url": "https://weibo.com/u/1735871172",
     "content_type": "图文/视频",
     "activity_status": "活跃",
-    "available_metrics": "公开粉丝、转发、评论、点赞；最近更新2026-08-18",
+    "available_metrics": "公开粉丝转发评论点赞；最近更新2026-08-18",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -115,8 +115,8 @@
     "account_name": "齐志社工中心",
     "profile_url": null,
     "content_type": "图文",
-    "activity_status": "待核实",
-    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
+    "activity_status": "已确认存在·活跃待核",
+    "available_metrics": "百家号文章落地页确认账号存在；主页需app_id且无标准公开URL，文章落地页见核实说明",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -126,8 +126,8 @@
     "account_name": "齐志社工中心",
     "profile_url": null,
     "content_type": "图文",
-    "activity_status": "待核实",
-    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
+    "activity_status": "已确认存在·活跃待核",
+    "available_metrics": "多篇南方+文章确认账号“齐志社会工作服务中心”；无标准账号主页URL，文章页见核实说明",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -137,8 +137,8 @@
     "account_name": "齐志社工中心",
     "profile_url": null,
     "content_type": "图文/视频",
-    "activity_status": "待核实",
-    "available_metrics": "机构公布渠道；主页未验证，数据待核实",
+    "activity_status": "已确认存在·活跃待核",
+    "available_metrics": "头条文章确认账号存在；早期主页链接已失效，新主页需user_id，需机构App内分享",
     "pilot_suggestion": null,
     "data_status": "public"
   },
