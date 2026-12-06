@@ -41,9 +41,11 @@ export default function Workflow({ data }: PageProps) {
     const plan = data.plans.find(p => p.plan_id === planId);
     const topic = data.topics.find(t => t.topic_id === plan?.topic_id);
     if (!plan || !topic) return;
+    try {
     const brief = buildBrief(plan, topic, data.cases, data.channels.find(c => c.channel_id === plan.channel_id)?.platform ?? null, ext.donations.find(d => d.channel_id === plan.channel_id)?.entry_point ?? null);
     setBriefs(list => [...list.filter(b => b.brief_id !== brief.brief_id), brief]);
     downloadJson(`${brief.brief_id}.json`, brief);
+    } catch (error) { setMsg({ plan: planId, text: error instanceof Error ? error.message : '无法导出简报' }); }
   };
   const onDraft = async (file: File | undefined) => {
     setDraftErrors([]);
