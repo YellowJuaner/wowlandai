@@ -1,0 +1,27 @@
+{
+  "interface_version": "0.1-draft",
+  "contract_version": "0.3",
+  "request_id": "DEMO-REPORT-001",
+  "workflow_kind": "REPORT",
+  "data_status": "demo",
+  "payload": {
+    "report_id": "DEMO-R001",
+    "period_start": "2026-12-01T00:00:00+08:00",
+    "period_end": "2026-12-07T00:00:00+08:00",
+    "channel_ids": ["DEMO-CH001"],
+    "facts": [
+      {
+        "fact_id": "DEMO-F001",
+        "channel_id": "DEMO-CH001",
+        "metric_key": "post_count",
+        "window": "period",
+        "value": 2,
+        "unit": "posts",
+        "sample_count": 2,
+        "source_refs": ["DEMO-SOURCE-01"]
+      }
+    ],
+    "data_quality": ["模拟数据；无可靠月捐归因"],
+    "permitted_context_refs": []
+  }
+}
