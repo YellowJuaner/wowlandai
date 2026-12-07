@@ -1,16 +1,5 @@
-import demoChannelsJson from '../mock/channels.json';
-import demoPostsJson from '../mock/posts.json';
-import demoCasesJson from '../mock/cases.json';
-import demoMetricsJson from '../mock/metrics.json';
-import demoTopicsJson from '../mock/topics.json';
-import demoPlansJson from '../mock/plans.json';
-import realChannelsJson from '../mock/real/channels.json';
-import realCasesJson from '../mock/real/cases.json';
-import realTopicsJson from '../mock/real/topics.json';
-import realPostsJson from '../mock/real/posts.json';
-import realMetricsJson from '../mock/real/metrics.json';
-import realPlansJson from '../mock/real/plans.json';
 import type { Channel, ContractData } from '../types/contract';
+import { api } from './api';
 
 /**
  * 首周原型有两个互不混用的数据集：
@@ -44,23 +33,9 @@ export const DATA_SOURCE_META: Record<DataSource, {
   },
 };
 
-const DEMO_DATA: ContractData = {
-  channels: demoChannelsJson as Channel[],
-  posts: demoPostsJson as ContractData['posts'],
-  cases: demoCasesJson as ContractData['cases'],
-  metrics: demoMetricsJson as ContractData['metrics'],
-  topics: demoTopicsJson as ContractData['topics'],
-  plans: demoPlansJson as ContractData['plans'],
-};
 
-const REAL_DATA: ContractData = {
-  channels: realChannelsJson as Channel[],
-  posts: realPostsJson as ContractData['posts'],
-  cases: realCasesJson as ContractData['cases'],
-  metrics: realMetricsJson as ContractData['metrics'],
-  topics: realTopicsJson as ContractData['topics'],
-  plans: realPlansJson as ContractData['plans'],
-};
+
+
 
 const CHANNEL_STORAGE_KEY = 'qizhi-demo-channels-v01';
 
@@ -95,10 +70,11 @@ function readSavedChannels(): Channel[] | null {
  * 读取指定数据源。真实数据不叠加浏览器本地编辑，避免 public 记录被 DEMO 覆盖层污染。
  */
 export async function loadData(source: DataSource = 'demo'): Promise<ContractData> {
-  if (source === 'real') return REAL_DATA;
+  const stored = await api<ContractData>(`/data?space=${source}`);
+  if (source === 'real') return stored;
   return {
-    ...DEMO_DATA,
-    channels: readSavedChannels() ?? DEMO_DATA.channels,
+    ...stored,
+    channels: readSavedChannels() ?? stored.channels,
   };
 }
 

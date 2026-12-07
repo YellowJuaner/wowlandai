@@ -9,6 +9,7 @@ import { IMPORT_SPECS, templateCsv, validateImport } from '../services/importer'
 import type { ImportResult } from '../services/importer';
 import { DEMO_EXT_POSTS } from '../services/extension';
 import { useSource } from '../ui';
+import { api } from '../services/api';
 
 function download(name: string, text: string, type = 'text/csv;charset=utf-8') {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -23,6 +24,10 @@ export default function ImportCenter({ data }: PageProps) {
   const [fileName, setFileName] = useState('');
   const [result, setResult] = useState<ImportResult | null>(null);
   const [readError, setReadError] = useState('');
+  const [csvText, setCsvText] = useState('');
+  const [sourceNote, setSourceNote] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState('');
   const spec = IMPORT_SPECS.find(s => s.key === specKey)!;
   const refs = {
     posts: new Set([...data.posts.map(p => p.post_id), ...(source === 'demo' ? DEMO_EXT_POSTS.map(p => p.post_id) : [])]),
@@ -30,11 +35,11 @@ export default function ImportCenter({ data }: PageProps) {
     topics: new Set(data.topics.map(t => t.topic_id)),
   };
   const onFile = async (file: File | undefined) => {
-    setResult(null); setReadError('');
+    setResult(null); setReadError(''); setSaved(''); setCsvText('');
     if (!file) return;
     if (file.size > 2 * 1024 * 1024) { setReadError('文件超过 2 MB，请按周或按账号拆分后再导入。'); return; }
     setFileName(file.name);
-    try { setResult(validateImport(await file.text(), spec, refs)); } catch { setReadError('读取失败：请确认文件为 UTF-8 编码的 CSV。'); }
+    try { const text = await file.text(); setCsvText(text); setResult(validateImport(text, spec, refs)); } catch { setReadError('读取失败：请确认文件为 UTF-8 编码的 CSV。'); }
   };
   const errors = result?.issues.filter(i => i.level === 'error') ?? [];
   const warnings = result?.issues.filter(i => i.level === 'warning') ?? [];
@@ -42,7 +47,7 @@ export default function ImportCenter({ data }: PageProps) {
 
   return <>
     <Header title="数据导入" subtitle="运营人员从自家账号后台（如抖音创作者中心“数据中心”）导出或抄录数据，按模板整理成 CSV 后上传，逐行校验。" action={<><SourceBadge /></>} />
-    <div className="notice">不爬取、不索取账号密码、不保存平台凭证。本页只在浏览器内校验并预览，<b>不会写入任何数据</b>；正式存储接入另行验收。未知值请留空，不要填 0；“1.7万”这类缩写请留空并在备注说明。</div>
+    <div className="notice">预览通过后可明确确认保存至本机 SQLite。DEMO 与真实数据分区保存；同一文件重复提交不新增，已有编号冲突拒绝覆盖。未知值请留空；不要提交个人信息或平台凭证。</div>
     <Panel title="1. 选择导入对象并下载模板">
       <div className="filters">
         <label>导入对象<select value={specKey} onChange={e => { setSpecKey(e.target.value); setResult(null); setFileName(''); }}>{IMPORT_SPECS.map(s => <option key={s.key} value={s.key}>{s.label}</option>)}</select></label>
@@ -71,6 +76,16 @@ export default function ImportCenter({ data }: PageProps) {
       <div className="table-wrap"><table><thead><tr>{shownCols.map(c => <th key={c}>{c}</th>)}</tr></thead><tbody>
         {result.records.slice(0, 20).map((r, k) => <tr key={k}>{shownCols.map(c => <td key={c}>{r[c] === null || r[c] === undefined ? <span className="muted">空</span> : String(r[c])}</td>)}</tr>)}
       </tbody></table></div>
+    </Panel>}
+    {result && <Panel title="5. 确认保存">
+      <label className="block-label">来源说明（填写脱敏文件编号、来源及统计周期，不填写个人信息）<input value={sourceNote} maxLength={200} onChange={e=>setSourceNote(e.target.value)} /></label>
+      <p>保存分区：{source === 'demo' ? 'DEMO 演示' : '真实公开 / 获准数据'}。来源说明不代替机构授权。</p>
+      <button disabled={saving || errors.length>0 || !result.records.length || !sourceNote.trim()} onClick={async()=>{
+        setSaving(true);setReadError('');setSaved('');
+        try { const batch = await api<{id:string;duplicate?:boolean}>('/import',{space:source,kind:spec.key,csv:csvText,source:sourceNote}); setSaved(`${batch.duplicate?'该文件已保存，未重复写入':'保存成功'}，批次 ${batch.id}。刷新页面读取最新数据。`); }
+        catch(error){setReadError(error instanceof Error?error.message:'保存失败');}finally{setSaving(false);}
+      }}>{saving?'正在保存…':'确认保存至本机数据库'}</button>
+      {saved && <p role="status">{saved} <button className="link-button" onClick={()=>window.location.reload()}>刷新数据</button></p>}
     </Panel>}
   </>;
 }

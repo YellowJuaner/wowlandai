@@ -9,11 +9,14 @@ import { SourceContext, ExtensionContext, useSource, SourceBadge, Header, Panel,
 import Dashboard from './pages/Dashboard';
 import ImportCenter from './pages/ImportCenter';
 import Workflow from './pages/Workflow';
+import Reports from './pages/Reports';
+import { api } from './services/api';
 
 const nav = [
   ['/', '运营总览', '01'], ['/dashboard', '数据看板', '02'], ['/accounts', '账号管理', '03'], ['/calendar', '运营日历', '04'],
   ['/cases', '公益案例库', '05'], ['/topics', 'AI 分析与选题', '06'], ['/workflow', '发布与验证', '07'],
   ['/analytics', '传播效果分析', '08'], ['/import', '数据导入', '09'],
+  ['/reports', '运营报告', '10'],
 ];
 
 const SOURCE_STORAGE_KEY = 'qizhi-data-source-v02';
@@ -284,6 +287,7 @@ function Cases({ data }: { data: ContractData }) {
 
 function Topics({ data }: { data: ContractData }) {
   const { source } = useSource();
+  const [workflowMessage, setWorkflowMessage] = useState('');
   const isReal = source === 'real';
   const caseById = new Map(data.cases.map(c => [c.case_id, c]));
   const evidence = (ids: string[]) => ids.length ? <span className="evidence-list">{ids.map(id => {
@@ -294,6 +298,7 @@ function Topics({ data }: { data: ContractData }) {
   })}</span> : '暂无数据';
   return <>
     <Header title="AI 分析与选题" subtitle={isReal ? '张红已完成 3 条选题复核：H2 不通过；H1/H3 附使用限制。全部仍未完成真实效果验证。' : '仅展示结构化选题样例；真实分析由接口负责人交接。'} action={<SourceBadge />} />
+    <Panel title="选题工作流"><button className="secondary" onClick={async()=>{try{await api('/topics/run',{space:source});}catch(e){setWorkflowMessage(e instanceof Error?e.message:'接口暂不可用');}}}>检查工作流接入</button><p role="status">{workflowMessage || '独立于运营报告；等待李彦颜提供第三周调用包和已确认协议。'}</p></Panel>
     {data.topics.length ? data.topics.map(t => <Panel key={t.topic_id} title={t.topic_title} extra={<><span className="small-tag">审核：{t.review_status}</span> <span className="small-tag">{statusText(t.data_status)}</span></>}>
       <div className="detail-grid">
         <div><span>推荐依据</span><b>{blank(t.recommendation_reason)}</b></div><div><span>张红复核 / 效果验证</span><b>{blank(t.validation_note)}（效果状态：{t.validation_result || 'untested'}）</b></div>
@@ -342,6 +347,12 @@ export default function App() {
     return () => { active = false; };
   }, [source]);
 
+  useEffect(() => {
+    let active=true;
+    if(source==='real') api<{window_metrics:ExtensionData['windowMetrics'];snapshots:ExtensionData['snapshots'];donations:ExtensionData['donations']}>(`/data?space=real`).then(d=>{if(active)setExt(cur=>({...cur,windowMetrics:d.window_metrics,snapshots:d.snapshots,donations:d.donations}));}).catch(()=>{/* 主数据读取错误由页面统一显示 */});
+    return()=>{active=false;};
+  },[source]);
+
   const save = (channels: Channel[]) => {
     saveChannels(channels);
     setData(current => current ? { ...current, channels } : current);
@@ -374,7 +385,7 @@ export default function App() {
           <button type="button" className={source === 'demo' ? 'active' : ''} aria-pressed={source === 'demo'} onClick={() => setSource('demo')}>DEMO 样例</button>
           <button type="button" className={source === 'real' ? 'active' : ''} aria-pressed={source === 'real'} onClick={() => setSource('real')}>真实公开数据</button>
         </div>
-        <div className="sidebar-foot">第二周原型 · 扩展层为契约建议<br />{meta.foot}</div>
+        <div className="sidebar-foot">第三周开发版 · 本机数据服务<br />{meta.foot}</div>
       </aside>
       <main className="main">
         <div className="topbar"><span>工作台 / {label}</span><span className="topbar-right">{meta.topbar}</span></div>
@@ -389,6 +400,7 @@ export default function App() {
             <Route path="/dashboard" element={<Dashboard data={data} />} />
             <Route path="/workflow" element={<Workflow data={data} />} />
             <Route path="/import" element={<ImportCenter data={data} />} />
+            <Route path="/reports" element={<Reports />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>}
         </div>

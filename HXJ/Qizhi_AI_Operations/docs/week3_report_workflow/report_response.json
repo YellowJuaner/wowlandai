@@ -1,0 +1,157 @@
+{
+  "id": "20a9d32d-1958-4cea-8ae6-7557545c2d06",
+  "request_id": "DEMO-W3-REPORT-FIXTURE",
+  "fingerprint": "{\"start\":\"2026-12-01\",\"mode\":\"offline\",\"space\":\"demo\",\"end\":\"2026-12-07\"}",
+  "space": "demo",
+  "mode": "offline",
+  "created_at": "2026-12-07T02:18:39.773Z",
+  "input": {
+    "period_start": "2026-12-01",
+    "period_end": "2026-12-07",
+    "channel_ids": [
+      "CHANNEL_DEMO_001"
+    ],
+    "facts": [
+      {
+        "fact_id": "F1",
+        "channel_id": "CHANNEL_DEMO_001",
+        "metric_key": "post_count",
+        "window": "period",
+        "value": 0,
+        "unit": "posts",
+        "sample_count": 0,
+        "source_refs": []
+      },
+      {
+        "fact_id": "F2",
+        "channel_id": "CHANNEL_DEMO_001",
+        "metric_key": "views",
+        "window": "24h",
+        "value": null,
+        "unit": "count",
+        "sample_count": 0,
+        "source_refs": []
+      },
+      {
+        "fact_id": "F3",
+        "channel_id": "CHANNEL_DEMO_001",
+        "metric_key": "likes",
+        "window": "24h",
+        "value": null,
+        "unit": "count",
+        "sample_count": 0,
+        "source_refs": []
+      },
+      {
+        "fact_id": "F4",
+        "channel_id": "CHANNEL_DEMO_001",
+        "metric_key": "comments",
+        "window": "24h",
+        "value": null,
+        "unit": "count",
+        "sample_count": 0,
+        "source_refs": []
+      },
+      {
+        "fact_id": "F5",
+        "channel_id": "CHANNEL_DEMO_001",
+        "metric_key": "shares",
+        "window": "24h",
+        "value": null,
+        "unit": "count",
+        "sample_count": 0,
+        "source_refs": []
+      },
+      {
+        "fact_id": "F6",
+        "channel_id": "CHANNEL_DEMO_001",
+        "metric_key": "saves",
+        "window": "24h",
+        "value": null,
+        "unit": "count",
+        "sample_count": 0,
+        "source_refs": []
+      },
+      {
+        "fact_id": "F7",
+        "channel_id": "CHANNEL_DEMO_001",
+        "metric_key": "views",
+        "window": "7d",
+        "value": null,
+        "unit": "count",
+        "sample_count": 0,
+        "source_refs": []
+      },
+      {
+        "fact_id": "F8",
+        "channel_id": "CHANNEL_DEMO_001",
+        "metric_key": "likes",
+        "window": "7d",
+        "value": null,
+        "unit": "count",
+        "sample_count": 0,
+        "source_refs": []
+      },
+      {
+        "fact_id": "F9",
+        "channel_id": "CHANNEL_DEMO_001",
+        "metric_key": "comments",
+        "window": "7d",
+        "value": null,
+        "unit": "count",
+        "sample_count": 0,
+        "source_refs": []
+      },
+      {
+        "fact_id": "F10",
+        "channel_id": "CHANNEL_DEMO_001",
+        "metric_key": "shares",
+        "window": "7d",
+        "value": null,
+        "unit": "count",
+        "sample_count": 0,
+        "source_refs": []
+      },
+      {
+        "fact_id": "F11",
+        "channel_id": "CHANNEL_DEMO_001",
+        "metric_key": "saves",
+        "window": "7d",
+        "value": null,
+        "unit": "count",
+        "sample_count": 0,
+        "source_refs": []
+      }
+    ],
+    "data_quality": [
+      "作品按发布时间筛选；窗口指标分别统计，未知保持 null。",
+      "无可靠月捐归因，不计算转化率；不使用累计指标替代窗口值。",
+      "零条已导入作品不代表账号实际没有发布。"
+    ]
+  },
+  "output": {
+    "summary": "离线模板摘要，未调用大模型。",
+    "findings": [
+      {
+        "statement": "已导入记录可用于描述当前覆盖情况。",
+        "fact_ids": [
+          "F1"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "statement": "补齐同口径观察数据后再评估传播表现。",
+        "fact_ids": [
+          "F1"
+        ],
+        "kind": "hypothesis"
+      }
+    ],
+    "limitations": [
+      "离线模板不代表模型调用或运营成效。",
+      "没有可靠月捐归因数据。"
+    ]
+  },
+  "human_confirmed": false
+}
