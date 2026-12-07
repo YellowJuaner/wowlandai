@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { requireValue, AppError } from './store.mjs';
+import { reportRequest, unwrapReport } from './workflow-protocol.mjs';
 
 export function statistics(data, {start,end,channel_ids=[]}) {
   requireValue(typeof start==='string' && typeof end==='string' && /^\d{4}-\d{2}-\d{2}$/.test(start) && /^\d{4}-\d{2}-\d{2}$/.test(end) && start<=end && Number.isFinite(Date.parse(end)), 'INVALID_INPUT','请选择有效起止日期');
@@ -22,6 +23,11 @@ export function statistics(data, {start,end,channel_ids=[]}) {
 export function validateReport(output,input) {
   requireValue(output && typeof output.summary==='string' && output.summary.length<=5000 && Array.isArray(output.findings) && Array.isArray(output.actions) && Array.isArray(output.limitations), 'INVALID_OUTPUT','报告结构无效',422);
   const ids=new Set(input.facts.map(f=>f.fact_id));
+  requireValue(typeof output.report_id==='string'&&output.report_id.length>0,'INVALID_OUTPUT','H01 report_id 缺失',422);
+  const itemIds=new Set();
+  for(const [items,key] of [[output.findings,'finding_id'],[output.actions,'action_id']]) for(const item of items) {
+    requireValue(item&&typeof item[key]==='string'&&item[key].trim().length>0&&!itemIds.has(item[key]),'INVALID_OUTPUT','H01 发现或行动编号缺失/重复',422);itemIds.add(item[key]);
+  }
   requireValue(Object.keys(output).every(k=>['summary','findings','actions','limitations','report_id'].includes(k))&&output.findings.length<=200&&output.actions.length<=30,'INVALID_OUTPUT','报告包含越界字段或条目过多',422);
   // Numeric values are rendered by the UI from facts; model prose must contain no digits.
   const numericText=/\d|[零〇一二三四五六七八九十百千万亿两]/;
@@ -35,7 +41,7 @@ export async function coze(kind,payload,config,fetcher=fetch) {
   requireValue(config.token&&workflow,'UPSTREAM_UNAVAILABLE','扣子工作流或权限尚未配置',503);
   let response;
   try { response=await fetcher('https://api.coze.cn/v1/workflow/run',{method:'POST',headers:{Authorization:`Bearer ${config.token}`,'Content-Type':'application/json'},body:JSON.stringify({workflow_id:workflow,parameters:{request_json:JSON.stringify(payload)}}),signal:AbortSignal.timeout(30000)}); }
-  catch { throw new AppError('UPSTREAM_UNAVAILABLE','工作流请求失败或超时，未保存结果',503); }
+  catch(error) { const timeout=['TimeoutError','AbortError'].includes(error?.name);throw new AppError(timeout?'UPSTREAM_TIMEOUT':'UPSTREAM_UNAVAILABLE',timeout?'工作流超时，未保存结果':'工作流请求失败，未保存结果',503,{retryable:timeout}); }
   requireValue(response.ok,'UPSTREAM_UNAVAILABLE','工作流服务返回失败',503);
   const body=await response.json(); requireValue(body.code===0,'UPSTREAM_UNAVAILABLE','工作流执行失败',503);
   try { const parsed=JSON.parse(body.data); return typeof parsed.output==='string'?JSON.parse(parsed.output):parsed.output??parsed; }
@@ -47,10 +53,17 @@ export async function createReport(store,request,config={}) {
   const fingerprint=JSON.stringify({...request,request_id:undefined});
   const previous=store.db.prepare('SELECT body FROM reports WHERE space=? AND id=?').get(space,request_id);
   if(previous) { const old=JSON.parse(previous.body);requireValue(old.fingerprint===fingerprint,'CONFLICT','同一请求编号不能用于不同输入',409);return old; }
-  const input=statistics(store.read(space),request);
+  const data=store.read(space);
+  const input=statistics(data,request);
+  const used=input.facts.flatMap(f=>f.source_refs).map(ref=>{const [kind,key]=ref.split(':');return data[kind]?.find(r=>r.post_id===key||r.window_metric_id===key);}).filter(Boolean);
+  const states=new Set((used.length?used:data.channels.filter(c=>input.channel_ids.includes(c.channel_id))).map(r=>r.data_status));
+  requireValue(states.size<=1,'DATA_ISOLATION','报告来源含不同数据状态，请按单一状态整理后生成');
+  const dataStatus=states.values().next().value??(space==='demo'?'demo':'public');
+  const id=randomUUID();
+  const envelope=reportRequest({...input,period_start:`${request.start}T00:00:00+08:00`,period_end:`${request.end}T23:59:59+08:00`},request_id,dataStatus,id);
   requireValue(mode!=='coze'||space==='demo','PERMISSION_DENIED','真实数据模型传输许可尚未接入，当前仅允许 DEMO 在线调用',403);
-  const output=mode==='offline'?{summary:'离线模板摘要，未调用大模型。',findings:input.facts.filter(f=>f.value!==null).map(f=>({statement:'已导入记录可用于描述当前覆盖情况。',fact_ids:[f.fact_id]})),actions:[{statement:'补齐同口径观察数据后再评估传播表现。',fact_ids:input.facts.slice(0,1).map(f=>f.fact_id),kind:'hypothesis'}],limitations:['离线模板不代表模型调用或运营成效。','没有可靠月捐归因数据。']}:await coze('REPORT',{interface_version:'0.1-draft',contract_version:'0.3',request_id,workflow_kind:'REPORT',data_status:'demo',payload:input},config);
+  const output=mode==='offline'?{report_id:id,summary:'离线模板摘要，未调用大模型。',findings:input.facts.filter(f=>f.value!==null).map((f,i)=>({finding_id:`OBS${i+1}`,statement:'已导入记录可用于描述当前覆盖情况。',fact_ids:[f.fact_id]})),actions:input.facts.length?[{action_id:'ACTION1',statement:'补齐同口径观察数据后再评估传播表现。',fact_ids:input.facts.slice(0,1).map(f=>f.fact_id),kind:'hypothesis',validation_metric_refs:[]}]:[],limitations:['离线模板不代表模型调用或运营成效。','没有可靠月捐归因数据。']}:unwrapReport(await coze('REPORT',envelope,config,config.fetcher??fetch),envelope);
   validateReport(output,input);
-  const report={id:randomUUID(),request_id,fingerprint,space,mode,created_at:new Date().toISOString(),input,output,human_confirmed:false};
+  const report={id,request_id,fingerprint,space,mode,created_at:new Date().toISOString(),input,output,human_confirmed:false,workflow_request:envelope,workflow_response:{interface_version:envelope.interface_version,contract_version:envelope.contract_version,request_id,workflow_kind:'REPORT',data_status:envelope.data_status,status:'ok',error:null,payload:output}};
   store.db.prepare('INSERT INTO reports VALUES(?,?,?)').run(space,request_id,JSON.stringify(report)); return report;
 }

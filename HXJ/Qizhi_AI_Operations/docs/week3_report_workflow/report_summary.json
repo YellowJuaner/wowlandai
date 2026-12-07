@@ -1,12 +1,24 @@
 {
-  "supported_findings": [],
-  "model_input_allowed": false,
+  "report_id": "633bfc2b-9024-420f-aeac-aa79423bf895",
   "data_status": "demo",
-  "limitations": [
-    "离线模板，未调用模型，不作为真实运营依据"
+  "period_start": "2026-12-01T00:00:00+08:00",
+  "period_end": "2026-12-07T23:59:59+08:00",
+  "fact_refs": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11"
   ],
-  "fact_refs": [],
-  "report_id": "20a9d32d-1958-4cea-8ae6-7557545c2d06",
-  "period_end": "2026-12-07",
-  "period_start": "2026-12-01"
+  "supported_findings": [],
+  "limitations": [
+    "离线DEMO摘要，未调用AI，不作为真实运营结论"
+  ],
+  "model_input_allowed": false
 }

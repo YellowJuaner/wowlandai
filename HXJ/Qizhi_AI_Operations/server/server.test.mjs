@@ -46,7 +46,7 @@ test('reports persist, reject mismatched idempotency keys and block unapproved m
     const r=await createReport(s,input);assert.equal((await createReport(s,input)).id,r.id);
     await assert.rejects(()=>createReport(s,{...input,end:'2026-12-08'}),/不同输入/);
     await assert.rejects(()=>createReport(s,{...input,space:'real',mode:'coze',request_id:'real1'}),/许可/);
-    assert.throws(()=>validateReport({...r.output,findings:[{statement:'增长百分之九十',fact_ids:['BAD']}]},r.input),/无效证据/);
+    assert.throws(()=>validateReport({...r.output,findings:[{finding_id:'OBS_BAD',statement:'增长百分之九十',fact_ids:['BAD']}]},r.input),/无效证据/);
     assert.throws(()=>validateReport({...r.output,summary:'增长99%'},r.input),/数字/);
     await assert.rejects(()=>coze('REPORT',{},{}),/尚未配置/);
     const output=await coze('REPORT',{}, {token:'TEST_ONLY',reportId:'TEST'},async()=>({ok:true,json:async()=>({code:0,data:JSON.stringify({output:JSON.stringify({ok:true})})})}));
