@@ -1,0 +1,20 @@
+{
+  "interface_version": "0.1-draft",
+  "contract_version": "0.3",
+  "request_id": "DEMO-TOPIC-001",
+  "workflow_kind": "TOPIC",
+  "data_status": "demo",
+  "payload": {
+    "case_refs": ["DEMO-C001"],
+    "permitted_cases": [
+      {
+        "case_ref": "DEMO-C001",
+        "summary": "模拟公益活动纪实案例",
+        "model_input_allowed": true
+      }
+    ],
+    "project_context_refs": [],
+    "target_channel_ids": ["DEMO-CH001"],
+    "report_summary": null
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "interface_version": "0.1-draft",
+  "contract_version": "0.3",
+  "request_id": "DEMO-TOPIC-001",
+  "workflow_kind": "TOPIC",
+  "data_status": "demo",
+  "status": "ok",
+  "error": null,
+  "payload": {
+    "candidates": [
+      {
+        "candidate_ref": "DEMO-T001",
+        "candidate_version_ref": "DEMO-T001-v1",
+        "title": "公益活动参与过程纪实（示例）",
+        "target_audience": "对公益活动感兴趣的公众",
+        "target_channel_ids": ["DEMO-CH001"],
+        "suggested_format": "活动纪实",
+        "evidence_case_refs": ["DEMO-C001"],
+        "reason": "作为待验证的叙事方向。",
+        "validation_metric_refs": [],
+        "risks": ["需核实素材授权与事实"],
+        "limitations": ["模拟案例不能证明传播或月捐效果"],
+        "review_required": true
+      }
+    ]
+  }
+}

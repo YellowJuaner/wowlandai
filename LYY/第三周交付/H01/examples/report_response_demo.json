@@ -1,0 +1,30 @@
+{
+  "interface_version": "0.1-draft",
+  "contract_version": "0.3",
+  "request_id": "DEMO-REPORT-001",
+  "workflow_kind": "REPORT",
+  "data_status": "demo",
+  "status": "ok",
+  "error": null,
+  "payload": {
+    "report_id": "DEMO-R001",
+    "summary": "当前只能描述样例账号发布情况，无法判断拉新效果。",
+    "findings": [
+      {
+        "finding_id": "DEMO-OBS01",
+        "statement": "已取得样例发布数量记录。",
+        "fact_ids": ["DEMO-F001"]
+      }
+    ],
+    "actions": [
+      {
+        "action_id": "DEMO-A01",
+        "statement": "补充同窗口的传播数据后再比较内容表现。",
+        "fact_ids": ["DEMO-F001"],
+        "kind": "hypothesis",
+        "validation_metric_refs": []
+      }
+    ],
+    "limitations": ["DEMO 不代表真实运营结果", "月捐归因数据缺失"]
+  }
+}

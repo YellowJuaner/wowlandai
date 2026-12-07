@@ -1,0 +1,15 @@
+{
+  "interface_version": "0.1-draft",
+  "contract_version": "0.3",
+  "request_id": "DEMO-TOPIC-002",
+  "workflow_kind": "TOPIC",
+  "data_status": "demo",
+  "status": "error",
+  "error": {
+    "code": "PERMISSION_DENIED",
+    "message": "请求包含未取得机构书面确认的案例 C009/C010，已在输入阶段拦截，未发送至模型。",
+    "retryable": false,
+    "field_path": "payload.case_refs[1]"
+  },
+  "payload": null
+}
