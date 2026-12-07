@@ -1,0 +1,5 @@
+# Copy approved values into server/.env (never commit that file).
+QIZHI_PORT=5180
+COZE_TOKEN=
+COZE_REPORT_WORKFLOW_ID=
+# QIZHI_DB=D:/private/qizhi.sqlite

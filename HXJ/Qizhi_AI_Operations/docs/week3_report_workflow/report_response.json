@@ -1,0 +1,37 @@
+{
+  "interface_version": "0.1-draft",
+  "contract_version": "0.3",
+  "request_id": "DEMO-H01-REPORT",
+  "workflow_kind": "REPORT",
+  "data_status": "demo",
+  "status": "ok",
+  "error": null,
+  "payload": {
+    "report_id": "633bfc2b-9024-420f-aeac-aa79423bf895",
+    "summary": "离线模板摘要，未调用大模型。",
+    "findings": [
+      {
+        "finding_id": "OBS1",
+        "statement": "已导入记录可用于描述当前覆盖情况。",
+        "fact_ids": [
+          "F1"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "action_id": "ACTION1",
+        "statement": "补齐同口径观察数据后再评估传播表现。",
+        "fact_ids": [
+          "F1"
+        ],
+        "kind": "hypothesis",
+        "validation_metric_refs": []
+      }
+    ],
+    "limitations": [
+      "离线模板不代表模型调用或运营成效。",
+      "没有可靠月捐归因数据。"
+    ]
+  }
+}

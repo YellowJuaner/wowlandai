@@ -33,7 +33,7 @@ export function SourceBadge() {
 
 /** 扩展层（契约建议）功能的统一标识。 */
 export function ProposalBadge() {
-  return <span className="proposal-chip" title="字段为前端契约建议，待李彦颜确认后迁入 contracts/">契约建议 · 待确认</span>;
+  return <span className="proposal-chip" title="字段依据李彦颜正式 V0.3 契约；真实导出仍待机构提供">正式契约 V0.3</span>;
 }
 
 export function Header({ title, subtitle, action }: { title: string; subtitle: string; action?: ReactNode }) {
@@ -54,5 +54,5 @@ export function Stat({ label, value, note }: { label: string; value: number | st
 
 /** 真实数据模式下扩展功能的统一空状态。 */
 export function PendingContract({ what }: { what: string }) {
-  return <Empty text={`真实数据模式暂无${what}：该对象为契约建议，待李彦颜确认字段、机构授权试点账号数据并通过“数据导入”入库后显示。切换到 DEMO 样例可查看效果。`} />;
+  return <Empty text={`真实数据模式暂无${what}：正式 V0.3 字段已接入，机构授权后台数据尚未交付并校验。DEMO 仅供演示，不作为真实效果。`} />;
 }
