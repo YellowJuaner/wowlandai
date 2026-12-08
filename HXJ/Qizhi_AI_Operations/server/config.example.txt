@@ -2,4 +2,6 @@
 QIZHI_PORT=5180
 COZE_TOKEN=
 COZE_REPORT_WORKFLOW_ID=
+# Wait for LYY H04 delivery before configuring TOPIC workflow ID.
+COZE_TOPIC_WORKFLOW_ID=
 # QIZHI_DB=D:/private/qizhi.sqlite

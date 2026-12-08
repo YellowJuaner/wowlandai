@@ -298,7 +298,7 @@ function Topics({ data }: { data: ContractData }) {
   })}</span> : '暂无数据';
   return <>
     <Header title="AI 分析与选题" subtitle={isReal ? '张红已完成 3 条选题复核：H2 不通过；H1/H3 附使用限制。全部仍未完成真实效果验证。' : '仅展示结构化选题样例；真实分析由接口负责人交接。'} action={<SourceBadge />} />
-    <Panel title="选题工作流"><button className="secondary" onClick={async()=>{try{await api('/topics/run',{space:source});}catch(e){setWorkflowMessage(e instanceof Error?e.message:'接口暂不可用');}}}>检查工作流接入</button><p role="status">{workflowMessage || '独立于运营报告；等待李彦颜提供第三周调用包和已确认协议。'}</p></Panel>
+    <Panel title="选题工作流"><button className="secondary" onClick={async()=>{try{await api('/topics/run',{space:source});}catch(e){setWorkflowMessage(e instanceof Error?e.message:'接口暂不可用');}}}>检查工作流接入</button><p role="status">{workflowMessage || '独立于运营报告，不循环触发；已完成 H01 协议（0.1-draft）与前置权限拦截适配，等待李彦颜交付 H04 选题调用包及张红 H02 授权清单。'}</p></Panel>
     {data.topics.length ? data.topics.map(t => <Panel key={t.topic_id} title={t.topic_title} extra={<><span className="small-tag">审核：{t.review_status}</span> <span className="small-tag">{statusText(t.data_status)}</span></>}>
       <div className="detail-grid">
         <div><span>推荐依据</span><b>{blank(t.recommendation_reason)}</b></div><div><span>张红复核 / 效果验证</span><b>{blank(t.validation_note)}（效果状态：{t.validation_result || 'untested'}）</b></div>
@@ -400,7 +400,7 @@ export default function App() {
             <Route path="/dashboard" element={<Dashboard data={data} />} />
             <Route path="/workflow" element={<Workflow data={data} />} />
             <Route path="/import" element={<ImportCenter data={data} />} />
-            <Route path="/reports" element={<Reports />} />
+            <Route path="/reports" element={<Reports data={data} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>}
         </div>

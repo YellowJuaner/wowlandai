@@ -1,6 +1,6 @@
 # REPORT 工作流交付包
 
-状态：已接收李彦颜H01初版，按0.1-draft适配并离线验证；仍待联调定稿。扣子空间工作流尚未创建/发布，真实调用未执行，不改正式V0.3业务对象。接收记录见 ../lyy_h01_integration.md。
+状态：已接收李彦颜H01初版，按0.1-draft完成服务端加固、可搭建6节点扣子蓝图、离线/Mock全量测试及浏览器端到端验证；仍待联调定稿。扣子空间工作流尚未创建/发布，真实调用未执行，不改正式V0.3业务对象。接收记录见 ../lyy_h01_integration.md，向李彦颜索要 H04 选题调用包的最小清单见 ../lyy_h04_checklist.md。
 
 运行：见 ../week3_import_guide.md。报告调用由server/reports.mjs负责。实际工作流需机构管理员允许后按workflow_design.md创建、测试、发布并通过安全配置提供ID和token。交付 workflow_ref.md 保留未验证状态，不提供虚构ID。
 

@@ -22,7 +22,10 @@ export function reportRequest(input,request_id,data_status,report_id) {
 }
 export function unwrapReport(response,request) {
   validateEnvelope(response,request);
-  if(response.status==='error') throw new AppError(response.error.code,'工作流返回失败，未保存结果',response.error.code==='PERMISSION_DENIED'?403:503,{retryable:response.error.retryable,field_path:response.error.field_path});
+  if(response.status==='error') {
+    const status=response.error.code==='PERMISSION_DENIED'?403:['INVALID_INPUT','INSUFFICIENT_DATA','INVALID_OUTPUT'].includes(response.error.code)?422:503;
+    throw new AppError(response.error.code,'工作流返回失败，未保存结果',status,{retryable:response.error.retryable,field_path:response.error.field_path??null});
+  }
   requireValue(response.payload.report_id===request.payload.report_id,'INVALID_OUTPUT','报告编号与请求不一致',422);
   return response.payload;
 }

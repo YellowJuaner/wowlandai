@@ -4,6 +4,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openStore, requireValue, AppError } from './store.mjs';
 import { createReport } from './reports.mjs';
+import { runTopic } from './topics.mjs';
 
 export function apiServer(store,config={}) {
   const inFlight=new Map();
@@ -16,7 +17,7 @@ export function apiServer(store,config={}) {
       requireValue(!req.headers.origin||allowed.includes(req.headers.origin),'PERMISSION_DENIED','来源不允许',403);
       requireValue(['127.0.0.1','localhost'].some(host=>req.headers.host?.split(':')[0]===host),'PERMISSION_DENIED','仅允许本机访问',403);
       const url=new URL(req.url,'http://localhost');
-      if(req.method==='GET'&&['/api/health','/api/ready'].includes(url.pathname)) return send(200,{status:'ok',storage:'sqlite',interface_version:'0.1-draft',report_configured:!!(config.token&&config.reportId),topic_configured:false});
+      if(req.method==='GET'&&['/api/health','/api/ready'].includes(url.pathname)) return send(200,{status:'ok',storage:'sqlite',interface_version:'0.1-draft',report_configured:!!(config.token&&config.reportId),topic_configured:!!(config.token&&config.topicId)});
       const space=url.searchParams.get('space')??'demo';
       if(req.method==='GET'&&url.pathname==='/api/data') return send(200,store.read(space));
       if(req.method==='GET'&&url.pathname==='/api/batches') return send(200,store.batches(space));
@@ -41,7 +42,10 @@ export function apiServer(store,config={}) {
           const promise=createReport(store,body,config);inFlight.set(key,{fingerprint,promise});
           try{return send(200,await promise);}finally{inFlight.delete(key);}
         }
-        if(url.pathname==='/api/topics/run') throw new AppError('UPSTREAM_UNAVAILABLE','选题工作流调用包与正式协议待李彦颜交付；未调用模型，未生成候选',503);
+        if(url.pathname==='/api/topics/run') {
+          if(!body?.payload) throw new AppError('UPSTREAM_UNAVAILABLE','选题工作流调用包与正式协议待李彦颜交付；未调用模型，未生成候选',503,{retryable:false});
+          return send(200,await runTopic(store,body,config));
+        }
       }
       throw new AppError('NOT_FOUND','接口不存在',404);
     } catch(error) { const safe=error instanceof AppError;send(safe?error.status:500,{error:{code:safe?error.code:'INTERNAL_ERROR',message:safe?error.message:'服务处理失败，未完成操作',details:safe?error.details:null},request_id:requestId}); }
@@ -51,7 +55,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const port=Number(process.env.QIZHI_PORT??5180);
   requireValue(Number.isInteger(port)&&port>0&&port<65536,'INVALID_INPUT','端口无效');
   const store=openStore(process.env.QIZHI_DB||resolve(dirname(fileURLToPath(import.meta.url)),'../.local/qizhi.sqlite'));
-  const server=apiServer(store,{token:process.env.COZE_TOKEN,reportId:process.env.COZE_REPORT_WORKFLOW_ID});
+  const server=apiServer(store,{token:process.env.COZE_TOKEN,reportId:process.env.COZE_REPORT_WORKFLOW_ID,topicId:process.env.COZE_TOPIC_WORKFLOW_ID});
   server.listen(port,'127.0.0.1',()=>console.log(JSON.stringify({event:'listening',port,host:'127.0.0.1'})));
   for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.close(()=>{store.close();process.exit(0);}));
 }
