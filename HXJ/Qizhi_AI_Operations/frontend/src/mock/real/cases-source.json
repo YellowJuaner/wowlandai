@@ -1,0 +1,11 @@
+{
+  "source": "ZH/张红_第二周交付/cases.csv",
+  "source_sha256": "dfb79d471ab0581cc317a49fdc7a79e3017b772c51e2f57eadf6ccc8f427dc93",
+  "review_date": "2026-12-05",
+  "count": 15,
+  "restricted_case_ids": [
+    "C009",
+    "C010"
+  ],
+  "note": "张红复核；C009/C010 已化名，机构书面确认未取得，禁止进入创作 brief。"
+}

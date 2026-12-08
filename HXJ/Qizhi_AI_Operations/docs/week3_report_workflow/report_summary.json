@@ -1,0 +1,12 @@
+{
+  "supported_findings": [],
+  "model_input_allowed": false,
+  "data_status": "demo",
+  "limitations": [
+    "离线模板，未调用模型，不作为真实运营依据"
+  ],
+  "fact_refs": [],
+  "report_id": "20a9d32d-1958-4cea-8ae6-7557545c2d06",
+  "period_end": "2026-12-07",
+  "period_start": "2026-12-01"
+}
