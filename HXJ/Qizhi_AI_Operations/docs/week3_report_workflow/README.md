@@ -7,3 +7,6 @@
 接口依据（2026-12-07核查）：https://docs.coze.cn/developer_guides_workflow_run 。POST https://api.coze.cn/v1/workflow/run，已发布workflow_id、parameters及run权限；返回code=0后解析data JSON。实际机构若使用不同部署环境，应先确认适配方式，不将公网扣子接口直接等同机构企业资源。
 
 请求示例与响应均为DEMO离线协议样例，不代表真实AI输出。报告中的数字由UI读取facts渲染，模型只返回引用及解释。服务端拒绝错误引用、模型数字、越权字段和部分因果断言；此校验不能替代人工事实审核。
+
+
+**不依赖扣子的替代通道**：见 [direct_workflow.md](direct_workflow.md)（本机直连 OpenAI 兼容/Ollama，仅 DEMO，真实调用待配置 Key 后冒烟）。

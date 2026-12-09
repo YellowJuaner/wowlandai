@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { openStore, requireValue, AppError } from './store.mjs';
 import { createReport } from './reports.mjs';
 import { runTopic } from './topics.mjs';
+import { isDirectLlmConfigured } from './report-workflow.mjs';
 
 export function apiServer(store,config={}) {
   const inFlight=new Map();
@@ -17,7 +18,7 @@ export function apiServer(store,config={}) {
       requireValue(!req.headers.origin||allowed.includes(req.headers.origin),'PERMISSION_DENIED','来源不允许',403);
       requireValue(['127.0.0.1','localhost'].some(host=>req.headers.host?.split(':')[0]===host),'PERMISSION_DENIED','仅允许本机访问',403);
       const url=new URL(req.url,'http://localhost');
-      if(req.method==='GET'&&['/api/health','/api/ready'].includes(url.pathname)) return send(200,{status:'ok',storage:'sqlite',interface_version:'0.1-draft',report_configured:!!(config.token&&config.reportId),topic_configured:!!(config.token&&config.topicId)});
+      if(req.method==='GET'&&['/api/health','/api/ready'].includes(url.pathname)) return send(200,{status:'ok',storage:'sqlite',interface_version:'0.1-draft',report_configured:!!(config.token&&config.reportId),topic_configured:!!(config.token&&config.topicId),direct_report_configured:isDirectLlmConfigured(config),direct_report_model:isDirectLlmConfigured(config)?config.llmModel.trim():null});
       const space=url.searchParams.get('space')??'demo';
       if(req.method==='GET'&&url.pathname==='/api/data') return send(200,store.read(space));
       if(req.method==='GET'&&url.pathname==='/api/batches') return send(200,store.batches(space));
@@ -55,7 +56,8 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const port=Number(process.env.QIZHI_PORT??5180);
   requireValue(Number.isInteger(port)&&port>0&&port<65536,'INVALID_INPUT','端口无效');
   const store=openStore(process.env.QIZHI_DB||resolve(dirname(fileURLToPath(import.meta.url)),'../.local/qizhi.sqlite'));
-  const server=apiServer(store,{token:process.env.COZE_TOKEN,reportId:process.env.COZE_REPORT_WORKFLOW_ID,topicId:process.env.COZE_TOPIC_WORKFLOW_ID});
+  const llmTimeout=Number.parseInt(process.env.LLM_TIMEOUT_MS??'',10);
+  const server=apiServer(store,{token:process.env.COZE_TOKEN,reportId:process.env.COZE_REPORT_WORKFLOW_ID,topicId:process.env.COZE_TOPIC_WORKFLOW_ID,llmBaseUrl:process.env.LLM_BASE_URL,llmApiKey:process.env.LLM_API_KEY,llmModel:process.env.LLM_MODEL,llmJsonMode:process.env.LLM_JSON_MODE!=='false',timeoutMs:Number.isInteger(llmTimeout)&&llmTimeout>0?llmTimeout:undefined});
   server.listen(port,'127.0.0.1',()=>console.log(JSON.stringify({event:'listening',port,host:'127.0.0.1'})));
   for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.close(()=>{store.close();process.exit(0);}));
 }

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { requireValue, AppError } from './store.mjs';
 import { reportRequest, unwrapReport } from './workflow-protocol.mjs';
+import { runDirectReportWorkflow } from './report-workflow.mjs';
 
 const NUMERIC_TEXT = /\d|[%％]|[零〇一二三四五六七八九十百千万亿两]/;
 const UNVERIFIED_CLAIM = /导致|证明了|显著提升|月捐增长|月捐转化提升|转化率提升|带来月捐|拉动月捐|已验证有效|批准发布/;
@@ -130,7 +131,7 @@ export async function coze(kind, payload, config, fetcher = fetch) {
 
 export async function createReport(store, request, config = {}) {
   const { space, mode = 'offline', request_id } = request;
-  requireValue(['offline', 'coze'].includes(mode) && typeof request_id === 'string' && request_id.length > 0 && request_id.length < 150, 'INVALID_INPUT', '模式或请求编号无效');
+  requireValue(['offline', 'direct', 'coze'].includes(mode) && typeof request_id === 'string' && request_id.length > 0 && request_id.length < 150, 'INVALID_INPUT', '模式或请求编号无效');
   const fingerprint = JSON.stringify({ ...request, request_id: undefined });
   const previous = store.db.prepare('SELECT body FROM reports WHERE space=? AND id=?').get(space, request_id);
   if (previous) {
@@ -146,9 +147,15 @@ export async function createReport(store, request, config = {}) {
   const dataStatus = states.values().next().value ?? (space === 'demo' ? 'demo' : 'public');
   const id = randomUUID();
   const envelope = reportRequest({ ...input, period_start: `${request.start}T00:00:00+08:00`, period_end: `${request.end}T23:59:59+08:00` }, request_id, dataStatus, id);
-  requireValue(mode !== 'coze' || space === 'demo', 'PERMISSION_DENIED', '真实数据模型传输许可尚未接入，当前仅允许 DEMO 在线调用', 403);
-  if (mode === 'coze') requireValue(input.facts.length > 0, 'INSUFFICIENT_DATA', '所选范围缺少可用统计事实，未调用模型', 422);
-  const output = mode === 'offline'
+  requireValue(mode === 'offline' || space === 'demo', 'PERMISSION_DENIED', '真实数据模型传输许可尚未接入，当前仅允许 DEMO 在线调用', 403);
+  if (mode !== 'offline') requireValue(input.facts.length > 0, 'INSUFFICIENT_DATA', '所选范围缺少可用统计事实，未调用模型', 422);
+  let workflow_trace = null;
+  let provider_meta = { provider: mode === 'coze' ? 'coze' : 'offline', model: null };
+  let output;
+  if (mode === 'direct') {
+    const direct = await runDirectReportWorkflow(envelope, config, config.fetcher ?? fetch, validateReport);
+    output = direct.payload; workflow_trace = direct.workflow_trace; provider_meta = direct.provider_meta;
+  } else output = mode === 'offline'
     ? {
         report_id: id,
         summary: '离线模板摘要，未调用大模型。',
@@ -168,6 +175,8 @@ export async function createReport(store, request, config = {}) {
     input,
     output,
     human_confirmed: false,
+    provider_meta,
+    workflow_trace,
     workflow_request: envelope,
     workflow_response: { interface_version: envelope.interface_version, contract_version: envelope.contract_version, request_id, workflow_kind: 'REPORT', data_status: envelope.data_status, status: 'ok', error: null, payload: output },
   };

@@ -33,6 +33,8 @@ interface Report {
     actions: { action_id?: string; statement: string; fact_ids: string[]; kind?: string; validation_metric_refs?: string[] }[];
     limitations: string[];
   };
+  provider_meta?: { provider: string; model: string | null };
+  workflow_trace?: { node: string; status: string; duration_ms: number; detail: string }[] | null;
   workflow_request?: { interface_version?: string; data_status?: string; payload?: { period_start?: string; period_end?: string } };
   h05_summary?: {
     report_id: string;
@@ -49,6 +51,8 @@ interface Report {
 interface HealthInfo {
   interface_version?: string;
   report_configured?: boolean;
+  direct_report_configured?: boolean;
+  direct_report_model?: string | null;
   topic_configured?: boolean;
 }
 
@@ -115,7 +119,7 @@ export default function Reports({ data }: PageProps) {
 
   return <>
     <Header title="运营报告" subtitle="先核对程序计算的统计事实，再阅读解释与待验证假设；离线模板和在线调用分别标记。" action={<SourceBadge />} />
-    <Panel title="生成报告" extra={<span className="small-tag">{health?.report_configured ? '扣子 REPORT 已配置（仅 DEMO 可在线）' : '扣子 REPORT 未配置（仅离线摘要）'}</span>}>
+    <Panel title="生成报告" extra={<><span className="small-tag">{health?.direct_report_configured ? `直连工作流：已就绪（${health.direct_report_model}）` : '直连工作流：未配置'}</span> <span className="small-tag">{health?.report_configured ? '扣子 REPORT 已配置（仅 DEMO 可在线）' : '扣子 REPORT 未配置（仅离线摘要）'}</span></>}>
       <div className="filters">
         <label>开始日期<input type="date" value={start} onChange={e => setStart(e.target.value)} /></label>
         <label>结束日期<input type="date" value={end} onChange={e => setEnd(e.target.value)} /></label>
@@ -125,6 +129,7 @@ export default function Reports({ data }: PageProps) {
         </select></label>
         <label>生成方式<select value={mode} onChange={e => setMode(e.target.value)}>
           <option value="offline">离线数据摘要（不调用 AI）</option>
+          <option value="direct" disabled={source === 'real'}>本机直连 AI 工作流（OpenAI 兼容 / Ollama，仅 DEMO）</option>
           <option value="coze" disabled={source === 'real'}>扣子运营报告（需已配置权限，仅 DEMO）</option>
         </select></label>
         <button disabled={busy || !start || !end || start > end} onClick={async () => {
@@ -153,7 +158,7 @@ export default function Reports({ data }: PageProps) {
     {!reports.length && <Panel title="历史报告"><p>暂无报告。</p></Panel>}
     {reports.map(r => <Panel
       key={r.id}
-      title={r.mode === 'offline' ? '离线数据摘要 · 未调用 AI' : '扣子运营报告 · 待人工确认'}
+      title={r.mode === 'offline' ? '离线数据摘要 · 未调用 AI' : r.mode === 'direct' ? `本机直连 AI 工作流（${r.provider_meta?.model ?? '模型未记录'}）· 待人工确认` : '扣子运营报告 · 待人工确认'}
       extra={<>
         <button className="secondary" onClick={() => downloadJson(`report-summary-${r.id}.json`, toH05Summary(r, source))}>导出 H05 摘要</button>{' '}
         <button className="secondary" onClick={() => downloadJson(`report-${r.id}.json`, r)}>导出完整 JSON</button>
@@ -169,6 +174,8 @@ export default function Reports({ data }: PageProps) {
           <tbody>{r.input.facts.map(f => <tr key={f.fact_id}><td>{f.fact_id}</td><td>{f.channel_id}</td><td>{f.metric_key}</td><td>{f.window}</td><td>{blank(f.value)}</td><td>{f.sample_count}</td><td className="muted">{f.comparability_reason ?? '—'}</td></tr>)}</tbody>
         </table>
       </div>
+      {r.workflow_trace?.length ? <details><summary>工作流节点执行轨迹（{r.workflow_trace.length} 个节点）</summary>
+        <div className="table-wrap"><table><thead><tr><th>节点</th><th>状态</th><th>耗时(ms)</th><th>说明</th></tr></thead><tbody>{r.workflow_trace.map((t, i) => <tr key={i}><td>{t.node}</td><td>{t.status}</td><td>{t.duration_ms}</td><td className="muted">{t.detail}</td></tr>)}</tbody></table></div></details> : null}
       <h3>证据支持的发现</h3>
       {r.output.findings.length ? r.output.findings.map((f, i) => <p key={f.finding_id ?? i}><b>{f.finding_id ?? `F-${i + 1}`}</b>：{f.statement} <span className="muted">（依据：{formatEvidence(f.fact_ids, r.input.facts)}）</span></p>) : <p className="muted">当前无可用发现条目。</p>}
       <h3>待验证行动建议（hypothesis）</h3>

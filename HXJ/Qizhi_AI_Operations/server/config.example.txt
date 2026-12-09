@@ -1,5 +1,22 @@
 # Copy approved values into server/.env (never commit that file).
 QIZHI_PORT=5180
+
+# --- 本机直连 AI 工作流（OpenAI 兼容；仅 DEMO 分区可在线调用）---
+# 任选其一，填写 BASE_URL / MODEL / API_KEY（本机 Ollama 可不填 API_KEY）
+LLM_BASE_URL=
+LLM_MODEL=
+LLM_API_KEY=
+# 部分模型不支持 response_format=json_object 时设为 false
+# LLM_JSON_MODE=false
+# LLM_TIMEOUT_MS=45000
+# 示例：
+#  DeepSeek:  LLM_BASE_URL=https://api.deepseek.com/v1            LLM_MODEL=deepseek-chat
+#  通义千问:  LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1  LLM_MODEL=qwen-plus
+#  火山豆包:  LLM_BASE_URL=https://ark.cn-beijing.volces.com/api/v3  LLM_MODEL=<推理接入点ID>
+#  智谱 GLM:  LLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4    LLM_MODEL=glm-4-flash
+#  本机Ollama: LLM_BASE_URL=http://127.0.0.1:11434/v1             LLM_MODEL=qwen2.5:7b
+
+# --- 扣子（机构空间权限取得后再填）---
 COZE_TOKEN=
 COZE_REPORT_WORKFLOW_ID=
 # Wait for LYY H04 delivery before configuring TOPIC workflow ID.
