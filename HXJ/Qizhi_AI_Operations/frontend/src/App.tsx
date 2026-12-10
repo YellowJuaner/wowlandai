@@ -10,13 +10,14 @@ import Dashboard from './pages/Dashboard';
 import ImportCenter from './pages/ImportCenter';
 import Workflow from './pages/Workflow';
 import Reports from './pages/Reports';
+import Settings from './pages/Settings';
 import { api } from './services/api';
 
 const nav = [
   ['/', '运营总览', '01'], ['/dashboard', '数据看板', '02'], ['/accounts', '账号管理', '03'], ['/calendar', '运营日历', '04'],
   ['/cases', '公益案例库', '05'], ['/topics', 'AI 分析与选题', '06'], ['/workflow', '发布与验证', '07'],
   ['/analytics', '传播效果分析', '08'], ['/import', '数据导入', '09'],
-  ['/reports', '运营报告', '10'],
+  ['/reports', '运营报告', '10'], ['/settings', '模型设置', '11'],
 ];
 
 const SOURCE_STORAGE_KEY = 'qizhi-data-source-v02';
@@ -401,6 +402,7 @@ export default function App() {
             <Route path="/workflow" element={<Workflow data={data} />} />
             <Route path="/import" element={<ImportCenter data={data} />} />
             <Route path="/reports" element={<Reports data={data} />} />
+            <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>}
         </div>

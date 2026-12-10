@@ -6,9 +6,10 @@
 
 Start → ValidateInput（信封/数据状态/facts） → BranchInputValid → LLM_ReportExplain（OpenAI 兼容 Chat Completions） → ValidateOutput（信封关联、fact 引用、无数字、越权字段、因果断言） → End。每次执行的节点轨迹保存在报告的 `workflow_trace`，页面可展开查看。
 
-## 2 分钟配置（server/.env，不进 Git）
+## 2 分钟配置（支持「模型设置」UI 或 `server/.env`，均不进 Git）
 
-复制 `server/config.example.txt` 为 `server/.env`，填写 `LLM_BASE_URL`、`LLM_MODEL`、`LLM_API_KEY`（本机 Ollama 可不填 Key）。支持 DeepSeek、通义千问、火山豆包、智谱 GLM、OpenAI 及本机 Ollama。重启 5180 服务后，`/api/health` 的 `direct_report_configured` 变为 true，报告页「生成方式」选“本机直连 AI 工作流”。
+- **方式 A（推荐，界面引导配置）**：打开侧边栏「11 模型设置」（`/settings`），一键选择 DeepSeek / 通义千问 / 火山豆包 / 智谱 GLM / 本机 Ollama 预设，按引导填入 API Key（本机 Ollama 可留空），点击「保存设置」后**即时生效、无需重启**，并可点击「测试接口连通」验证端点与鉴权（`/models` 探针，零额度消耗）。配置仅保存在本机服务端 `.local/llm-settings.json`（已排除 Git），绝不存入浏览器 `localStorage` 且永不回传明文 Key。
+- **方式 B（环境变量）**：复制 `server/config.example.txt` 为 `server/.env`，填写 `LLM_BASE_URL`、`LLM_MODEL`、`LLM_API_KEY`（本机 Ollama 可不填 Key），重启 5180 服务生效。
 
 ## 安全边界
 

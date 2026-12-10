@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { NavLink } from 'react-router-dom';
 import { Header, Panel, SourceBadge, useSource, blank } from '../ui';
 import type { PageProps } from '../ui';
 import { api } from '../services/api';
@@ -152,7 +153,7 @@ export default function Reports({ data }: PageProps) {
           }
         }}>{busy ? '正在生成…' : '生成并保存'}</button>
       </div>
-      <p className="muted">真实数据向模型传输的许可待确认；当前真实分区仅可生成离线摘要。作品按发布时间筛选，24h/7d 窗口分别统计，不计算月捐归因。报告不会修改选题或审核状态。</p>
+      <p className="muted">真实数据向模型传输的许可待确认；当前真实分区仅可生成离线摘要。作品按发布时间筛选，24h/7d 窗口分别统计，不计算月捐归因。报告不会修改选题或审核状态。如需配置直连大模型接口，请前往 <NavLink to="/settings" className="text-link">模型设置 →</NavLink></p>
     </Panel>
     {error && <p className="error" role="alert">{error}</p>}
     {!reports.length && <Panel title="历史报告"><p>暂无报告。</p></Panel>}
