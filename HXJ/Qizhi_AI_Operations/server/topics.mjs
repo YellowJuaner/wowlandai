@@ -35,7 +35,7 @@ export async function runTopic(store, request, config = {}) {
   requireValue(envelope.payload.case_refs.every(id => data.cases.some(c => c.case_id === id)), 'INVALID_INPUT', '选题请求引用了当前分区不存在的案例编号', 422);
   requireValue(envelope.payload.target_channel_ids.every(id => data.channels.some(c => c.channel_id === id)), 'INVALID_INPUT', '选题请求引用了当前分区不存在的账号编号', 422);
 
-  requireValue(config.token && config.topicId, 'UPSTREAM_UNAVAILABLE', '选题工作流调用包与正式协议待李彦颜交付；未调用模型，未生成候选', 503, { retryable: false });
+  requireValue(config.token && config.topicId, 'UPSTREAM_UNAVAILABLE', '扣子选题工作流尚未配置；可使用已配置模型直连，当前未生成候选', 503, { retryable: false });
 
   const raw = await coze('TOPIC', envelope, config, config.fetcher ?? fetch);
   const validated = validateTopicResponse(raw, envelope);

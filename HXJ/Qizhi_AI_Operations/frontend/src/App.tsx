@@ -10,6 +10,7 @@ import Dashboard from './pages/Dashboard';
 import ImportCenter from './pages/ImportCenter';
 import Workflow from './pages/Workflow';
 import Reports from './pages/Reports';
+import TopicWorkbench from './pages/TopicWorkbench';
 import Settings from './pages/Settings';
 import { api } from './services/api';
 
@@ -288,7 +289,6 @@ function Cases({ data }: { data: ContractData }) {
 
 function Topics({ data }: { data: ContractData }) {
   const { source } = useSource();
-  const [workflowMessage, setWorkflowMessage] = useState('');
   const isReal = source === 'real';
   const caseById = new Map(data.cases.map(c => [c.case_id, c]));
   const evidence = (ids: string[]) => ids.length ? <span className="evidence-list">{ids.map(id => {
@@ -298,8 +298,8 @@ function Topics({ data }: { data: ContractData }) {
       : <span key={id} className="warn-tag">{id}（案例库中不存在）</span>;
   })}</span> : '暂无数据';
   return <>
-    <Header title="AI 分析与选题" subtitle={isReal ? '张红已完成 3 条选题复核：H2 不通过；H1/H3 附使用限制。全部仍未完成真实效果验证。' : '仅展示结构化选题样例；真实分析由接口负责人交接。'} action={<SourceBadge />} />
-    <Panel title="选题工作流"><button className="secondary" onClick={async()=>{try{await api('/topics/run',{space:source});}catch(e){setWorkflowMessage(e instanceof Error?e.message:'接口暂不可用');}}}>检查工作流接入</button><p role="status">{workflowMessage || '独立于运营报告，不循环触发；已完成 H01 协议（0.1-draft）与前置权限拦截适配，等待李彦颜交付 H04 选题调用包及张红 H02 授权清单。'}</p></Panel>
+    <Header title="AI 分析与选题" subtitle={isReal ? '张红已完成 3 条选题复核：H2 不通过；H1/H3 附使用限制。全部仍未完成真实效果验证。' : '选择 DEMO 案例与目标账号，运行 AI 选题推荐并保存候选；人工采纳后仍需发布审核。'} action={<SourceBadge />} />
+    <TopicWorkbench data={data} />
     {data.topics.length ? data.topics.map(t => <Panel key={t.topic_id} title={t.topic_title} extra={<><span className="small-tag">审核：{t.review_status}</span> <span className="small-tag">{statusText(t.data_status)}</span></>}>
       <div className="detail-grid">
         <div><span>推荐依据</span><b>{blank(t.recommendation_reason)}</b></div><div><span>张红复核 / 效果验证</span><b>{blank(t.validation_note)}（效果状态：{t.validation_result || 'untested'}）</b></div>
@@ -309,7 +309,7 @@ function Topics({ data }: { data: ContractData }) {
         <div><span>验证指标</span><b>{t.validation_metrics?.join('、') || '暂无数据'}</b></div>
         <div><span>局限</span><b>{blank(t.limitations)}</b></div>
       </div>
-      <p className="muted">目标受众：契约 V0.2 未定义该字段，待接口负责人确认；AI 输出需人工审核后才可作为正式选题。</p>
+      <p className="muted">目标受众保存在候选交接记录中；正式 V0.3 Topic 不新增字段。采纳不代表批准发布。</p>
     </Panel>) : <Panel title="选题建议"><Empty text={isReal ? '真实数据首轮未含 Topic 记录。' : '暂无选题'} /></Panel>}
   </>;
 }

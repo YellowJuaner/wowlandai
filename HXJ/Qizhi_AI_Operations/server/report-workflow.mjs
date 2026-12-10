@@ -74,7 +74,7 @@ export function buildChatCompletionsUrl(rawUrl) {
   return base.endsWith('/chat/completions') ? base : `${base}/chat/completions`;
 }
 
-export async function runDirectReportWorkflow(envelope, config = {}, fetcher = fetch, validateOutput = null) {
+export async function runDirectReportWorkflow(envelope, config = {}, fetcher = fetch, validateOutput = null, strategy = null) {
   const trace = [];
   const step = async (node, detail, fn) => {
     const started = Date.now();
@@ -91,6 +91,7 @@ export async function runDirectReportWorkflow(envelope, config = {}, fetcher = f
   await step('Start', `request_id=${envelope?.request_id ?? ''}; report_id=${envelope?.payload?.report_id ?? ''}; fact_count=${Array.isArray(envelope?.payload?.facts) ? envelope.payload.facts.length : 0}`, async () => {});
 
   await step('ValidateInput', '信封版本、数据状态与 facts 校验', async () => {
+    if(strategy){strategy.validateInput(envelope);return;}
     requireValue(envelope && envelope.interface_version === INTERFACE_VERSION && envelope.contract_version === '0.3' && envelope.workflow_kind === 'REPORT' && typeof envelope.request_id === 'string' && envelope.request_id.length > 0, 'INVALID_INPUT', 'H01 信封版本、工作流类型或 request_id 无效');
     requireValue(envelope.data_status === 'demo', 'PERMISSION_DENIED', '真实数据模型传输许可未确认，直连工作流仅允许 demo 数据', 403);
     requireValue(envelope.payload && typeof envelope.payload.report_id === 'string' && envelope.payload.report_id.length > 0, 'INVALID_INPUT', '缺少 report_id');
@@ -99,14 +100,14 @@ export async function runDirectReportWorkflow(envelope, config = {}, fetcher = f
 
   await step('BranchInputValid', '输入合法，进入大模型节点', async () => {});
 
-  const parsed = await step('LLM_ReportExplain', `model=${typeof config.llmModel === 'string' ? config.llmModel.trim() : ''}`, async () => {
+  const parsed = await step(strategy?.node ?? 'LLM_ReportExplain', `model=${typeof config.llmModel === 'string' ? config.llmModel.trim() : ''}`, async () => {
     requireValue(typeof config.llmBaseUrl !== 'string' || isSafeLlmBaseUrl(config.llmBaseUrl), 'UPSTREAM_UNAVAILABLE', 'LLM_BASE_URL 不安全（外部地址须为 https 且不得为内网地址）', 503, { retryable: false });
     requireValue(isDirectLlmConfigured(config), 'UPSTREAM_UNAVAILABLE', '本机直连 AI 工作流尚未配置（请在 server/.env 配置 LLM_BASE_URL、LLM_MODEL 及所需 LLM_API_KEY）', 503, { retryable: false });
     const timeoutMs = Number.isInteger(config.timeoutMs) && config.timeoutMs > 0 ? config.timeoutMs : 45000;
     const body = {
       model: config.llmModel.trim(),
       temperature: 0.1,
-      messages: [{ role: 'system', content: REPORT_SYSTEM_PROMPT }, { role: 'user', content: JSON.stringify(envelope) }],
+      messages: [{ role: 'system', content: strategy?.prompt ?? REPORT_SYSTEM_PROMPT }, { role: 'user', content: JSON.stringify(envelope) }],
     };
     if (config.llmJsonMode !== false) body.response_format = { type: 'json_object' };
     const headers = { 'Content-Type': 'application/json' };
@@ -134,7 +135,7 @@ export async function runDirectReportWorkflow(envelope, config = {}, fetcher = f
   });
 
   const payload = await step('ValidateOutput', '信封关联与引用/数字/越权校验', async () => {
-    const p = unwrapReport(parsed, envelope);
+    const p = strategy ? strategy.unwrap(parsed,envelope) : unwrapReport(parsed, envelope);
     if (validateOutput) validateOutput(p, envelope.payload);
     return p;
   });

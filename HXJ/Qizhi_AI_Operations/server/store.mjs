@@ -14,6 +14,7 @@ const ajv = new Ajv({ allErrors:true, strict:false }); addFormats(ajv);
 const validators = Object.fromEntries(Object.entries(files).map(([key,file]) => [key, ajv.compile(JSON.parse(readFileSync(resolve(contracts, `${file}.schema.json`),'utf8')))]));
 export class AppError extends Error { constructor(code, message, status=400, details=null) { super(message); Object.assign(this,{code,status,details}); } }
 export const requireValue = (ok, code, message, status=400, details=null) => { if (!ok) throw new AppError(code,message,status,details); };
+export function validateBusinessRecord(kind,record){requireValue(validators[kind]?.(record),'INVALID_INPUT','正式业务对象校验失败',422,validators[kind]?.errors);}
 export function openStore(filename=resolve(here,'../.local/qizhi.sqlite')) {
   if(filename !== ':memory:') mkdirSync(dirname(filename), {recursive:true});
   const db = new DatabaseSync(filename);
