@@ -9,11 +9,15 @@ import { SourceContext, ExtensionContext, useSource, SourceBadge, Header, Panel,
 import Dashboard from './pages/Dashboard';
 import ImportCenter from './pages/ImportCenter';
 import Workflow from './pages/Workflow';
+import Reports from './pages/Reports';
+import Settings from './pages/Settings';
+import { api } from './services/api';
 
 const nav = [
   ['/', '运营总览', '01'], ['/dashboard', '数据看板', '02'], ['/accounts', '账号管理', '03'], ['/calendar', '运营日历', '04'],
   ['/cases', '公益案例库', '05'], ['/topics', 'AI 分析与选题', '06'], ['/workflow', '发布与验证', '07'],
   ['/analytics', '传播效果分析', '08'], ['/import', '数据导入', '09'],
+  ['/reports', '运营报告', '10'], ['/settings', '模型设置', '11'],
 ];
 
 const SOURCE_STORAGE_KEY = 'qizhi-data-source-v02';
@@ -23,7 +27,7 @@ const statusDetail = (value?: string | null) => value === 'demo' ? 'DEMO 演示'
 const LOGO_SRC = `${import.meta.env.BASE_URL}assets/qizhi-logo.png`;
 
 /** 台账核实情况：activity_status 为“待核实”或缺公开主页链接的账号需要郭宇补齐。 */
-const needsCheck = (c: Channel) => c.activity_status === '待核实';
+const needsCheck = (c: Channel) => /待核实|待核|待确认/.test(c.activity_status ?? '');
 const missingUrl = (c: Channel) => !c.profile_url;
 function verifySummary(channels: Channel[]) {
   return { total: channels.length, pending: channels.filter(needsCheck).length, noUrl: channels.filter(missingUrl).length };
@@ -238,23 +242,23 @@ function Cases({ data }: { data: ContractData }) {
   const current = data.cases.find(c => c.case_id === selected);
   useEffect(() => { if (current) detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [current]);
   const orgs = [...new Set(data.cases.map(c => c.organization).filter((x): x is string => Boolean(x)))];
-  const accts = [...new Set(data.cases.map(c => accountType(c.features)))];
-  const list = data.cases.filter(c => (!org || c.organization === org) && (!acct || accountType(c.features) === acct));
+  const accts = [...new Set(data.cases.map(c => (c.account_type || accountType(c.features))))];
+  const list = data.cases.filter(c => (!org || c.organization === org) && (!acct || (c.account_type || accountType(c.features)) === acct));
   // 评论数排序只在单一机构内启用，避免跨账号比较绝对数；未知值排在最后。
   const sorted = sort === 'comments' && org
     ? [...list].sort((a, b) => (b.comments ?? -1) - (a.comments ?? -1))
     : sort === 'date' ? [...list].sort((a, b) => (b.publish_time ?? '').localeCompare(a.publish_time ?? '')) : list;
   return <>
-    <Header title="公益案例库" subtitle={isReal ? '15 条公开抖音案例，均保留来源链接与采集日期；指标为页面可见值。' : '案例列表和详情布局；真实案例由研究负责人后续提供。'} action={<SourceBadge />} />
+    <Header title="公益案例库" subtitle={isReal ? '张红 12.05 复核的 15 条公开案例；已补齐账号属性，C009/C010 已化名且机构确认待补。' : '案例列表和详情布局；真实案例由研究负责人后续提供。'} action={<SourceBadge />} />
     <Panel title="参考案例" extra={<span className="muted">共 {sorted.length} 条</span>}>
-      <div className="filters">
+      <div className="filters case-filters">
         <label>机构<select value={org} onChange={e => setOrg(e.target.value)}><option value="">全部机构</option>{orgs.map(o => <option key={o}>{o}</option>)}</select></label>
         <label>发布账号属性<select value={acct} onChange={e => setAcct(e.target.value)}><option value="">全部属性</option>{accts.map(a => <option key={a}>{a}</option>)}</select></label>
         <label>排序<select value={sort} onChange={e => setSort(e.target.value as typeof sort)}><option value="default">默认（案例编号）</option><option value="date">发布时间（新→旧）</option><option value="comments" disabled={!org}>评论数（需先选机构）</option></select></label>
         <button className="secondary" onClick={() => { setOrg(''); setAcct(''); setSort('default'); }}>清除筛选</button>
       </div>
       {sort === 'comments' && !org && <p className="muted">评论数排序仅在选定单一机构后生效，不跨账号比较。</p>}
-      {sorted.length ? <div className="rows">{sorted.map(c => <button className={`row row-button${c.case_id === selected ? ' row-active' : ''}`} key={c.case_id} onClick={() => setSelected(c.case_id)}><span className="platform-mark">{c.case_id}</span><span className="row-main"><b>{c.title}</b><small>{c.organization} · {accountType(c.features)} · {blank(c.topic)} · 评论 {blank(c.comments)}</small></span><span className="small-tag">{statusText(c.data_status)}</span><span className="text-link">查看详情 →</span></button>)}</div> : <Empty text="没有符合条件的案例" />}
+      {sorted.length ? <div className="case-list">{sorted.map(c => <button className={`case-list-item${c.case_id === selected ? ' row-active' : ''}`} key={c.case_id} onClick={() => setSelected(c.case_id)}><span className="case-list-body"><span className="case-list-caption"><span className="case-id">{c.case_id}</span><span className="small-tag">{statusText(c.data_status)}</span></span><b className="case-list-title">{c.title}</b><span className="case-list-meta"><span>{c.organization}</span><span>{(c.account_type || accountType(c.features))}</span><span>{blank(c.topic)}</span><span>评论 {blank(c.comments)}</span></span></span><span className="case-list-link">查看详情 <span aria-hidden="true">→</span></span></button>)}</div> : <Empty text="没有符合条件的案例" />}
     </Panel>
     {selected && !current && <div className="error" role="alert">未找到案例 {selected}，可能不属于当前数据源。</div>}
     {current && <div ref={detailRef}><Panel title={`案例详情 · ${current.case_id}`} extra={<button className="link-button" onClick={() => setSelected(null)}>关闭</button>}>
@@ -284,6 +288,7 @@ function Cases({ data }: { data: ContractData }) {
 
 function Topics({ data }: { data: ContractData }) {
   const { source } = useSource();
+  const [workflowMessage, setWorkflowMessage] = useState('');
   const isReal = source === 'real';
   const caseById = new Map(data.cases.map(c => [c.case_id, c]));
   const evidence = (ids: string[]) => ids.length ? <span className="evidence-list">{ids.map(id => {
@@ -293,10 +298,11 @@ function Topics({ data }: { data: ContractData }) {
       : <span key={id} className="warn-tag">{id}（案例库中不存在）</span>;
   })}</span> : '暂无数据';
   return <>
-    <Header title="AI 分析与选题" subtitle={isReal ? '李彦颜 V0.2 离线最小验证输出（3 条）；证据与局限待张红复核，review_status 均为 pending。' : '仅展示结构化选题样例；真实分析由接口负责人交接。'} action={<SourceBadge />} />
+    <Header title="AI 分析与选题" subtitle={isReal ? '张红已完成 3 条选题复核：H2 不通过；H1/H3 附使用限制。全部仍未完成真实效果验证。' : '仅展示结构化选题样例；真实分析由接口负责人交接。'} action={<SourceBadge />} />
+    <Panel title="选题工作流"><button className="secondary" onClick={async()=>{try{await api('/topics/run',{space:source});}catch(e){setWorkflowMessage(e instanceof Error?e.message:'接口暂不可用');}}}>检查工作流接入</button><p role="status">{workflowMessage || '独立于运营报告，不循环触发；已完成 H01 协议（0.1-draft）与前置权限拦截适配，等待李彦颜交付 H04 选题调用包及张红 H02 授权清单。'}</p></Panel>
     {data.topics.length ? data.topics.map(t => <Panel key={t.topic_id} title={t.topic_title} extra={<><span className="small-tag">审核：{t.review_status}</span> <span className="small-tag">{statusText(t.data_status)}</span></>}>
       <div className="detail-grid">
-        <div><span>推荐依据</span><b>{blank(t.recommendation_reason)}</b></div>
+        <div><span>推荐依据</span><b>{blank(t.recommendation_reason)}</b></div><div><span>张红复核 / 效果验证</span><b>{blank(t.validation_note)}（效果状态：{t.validation_result || 'untested'}）</b></div>
         <div><span>推荐平台</span><b>{t.recommended_platforms?.join('、') || '暂无数据'}</b></div>
         <div><span>参考案例</span><b>{evidence(t.evidence_case_ids)}</b></div>
         <div><span>建议形式</span><b>{blank(t.suggested_format)}</b></div>
@@ -312,13 +318,13 @@ function Analytics({ data }: { data: ContractData }) {
   const { source } = useSource();
   const isReal = source === 'real';
   return <>
-    <Header title="传播效果分析" subtitle={isReal ? '真实数据首轮未含 Metric 记录；接入授权指标后展示同平台比较。' : '按原始指标展示基础分析；暂无真实归因时不计算月捐转化。'} action={<SourceBadge />} />
-    <div className="notice">{isReal ? '真实快照未导入传播指标；页面保留原始口径展示区，不计算月捐转化。' : '播放、阅读与互动指标分别展示。所有当前数值仅用于页面验证。'}</div>
+    <Header title="传播效果分析" subtitle={isReal ? '郭宇第三周公开采集：8 条作品与 8 条单时点指标；其中 4 条 B 站指标有数值，抖音指标仍缺失。' : '按原始指标展示基础分析；暂无真实归因时不计算月捐转化。'} action={<SourceBadge />} />
+    <div className="notice">{isReal ? '当前为采集时点累计值，不能当成发布后 24h/7d 数据，也不能推断增长或月捐转化；这些数据的模型输入许可仍待确认。' : '播放、阅读与互动指标分别展示。所有当前数值仅用于页面验证。'}</div>
     <Panel title="内容指标">{data.metrics.length ? <div className="table-wrap"><table><thead><tr><th>内容 ID</th><th>采集日期</th><th>播放</th><th>阅读</th><th>点赞</th><th>评论</th><th>转发</th></tr></thead><tbody>{data.metrics.map(m => <tr key={m.metric_id}><td>{m.post_id}</td><td>{date(m.collected_at)}</td><td>{blank(m.views)}</td><td>{blank(m.reads)}</td><td>{blank(m.likes)}</td><td>{blank(m.comments)}</td><td>{blank(m.shares)}</td></tr>)}</tbody></table></div> : <Empty text={isReal ? '真实数据首轮未含 Metric 记录。' : '暂无传播数据'} />}</Panel>
     <Panel title="单条内容原始指标图">
       {data.metrics.length ? <>{data.metrics.map(m => <div key={m.metric_id} className="chart-group"><div className="muted">{m.post_id} · {date(m.collected_at)}</div>{([['播放', m.views], ['阅读', m.reads], ['点赞', m.likes], ['评论', m.comments], ['转发', m.shares]] as [string, number | null | undefined][]).map(([label, value]) => <div className="chart-row" key={label}><span>{label}</span><div className="chart-track"><div className="chart-bar" style={{ width: value == null ? '0%' : `${Math.min(100, Math.max(5, value / Math.max(1, ...[m.views, m.reads, m.likes, m.comments, m.shares].filter((n): n is number => n != null)) * 100))}%` }} /></div><b>{blank(value)}</b></div>)}</div>)}<p className="muted">仅展示单条内容的原始量级，不作跨平台比较。</p></> : <Empty text={isReal ? '尚无指标记录，暂不生成图表。' : '暂无可视化数据'} />}
     </Panel>
-    <Panel title="趋势与渠道比较"><Empty text={isReal ? '真实数据首轮未含 Metric / Post 记录，不足以形成同平台趋势。' : '样例不足以形成同平台跨期趋势；接入获准数据后展示。'} /></Panel>
+    <Panel title="趋势与渠道比较"><Empty text={isReal ? '已有历史作品与单时点指标；尚无多期或 24h/7d 观测，不足以形成趋势。' : '样例不足以形成同平台跨期趋势；接入获准数据后展示。'} /></Panel>
   </>;
 }
 
@@ -341,6 +347,12 @@ export default function App() {
       .catch(e => { if (active) setError(e instanceof Error ? e.message : '数据读取失败'); });
     return () => { active = false; };
   }, [source]);
+
+  useEffect(() => {
+    let active=true;
+    if(source==='real') api<{window_metrics:ExtensionData['windowMetrics'];snapshots:ExtensionData['snapshots'];donations:ExtensionData['donations']}>(`/data?space=real`).then(d=>{if(active)setExt(cur=>({...cur,windowMetrics:d.window_metrics,snapshots:d.snapshots,donations:d.donations}));}).catch(()=>{/* 主数据读取错误由页面统一显示 */});
+    return()=>{active=false;};
+  },[source]);
 
   const save = (channels: Channel[]) => {
     saveChannels(channels);
@@ -372,9 +384,9 @@ export default function App() {
         <div className="source-switch" role="group" aria-label="数据源切换">
           <div className="source-switch-label">数据源</div>
           <button type="button" className={source === 'demo' ? 'active' : ''} aria-pressed={source === 'demo'} onClick={() => setSource('demo')}>DEMO 样例</button>
-          <button type="button" className={source === 'real' ? 'active' : ''} aria-pressed={source === 'real'} onClick={() => setSource('real')}>真实公开数据 V0.2</button>
+          <button type="button" className={source === 'real' ? 'active' : ''} aria-pressed={source === 'real'} onClick={() => setSource('real')}>真实公开数据</button>
         </div>
-        <div className="sidebar-foot">第二周原型 · 扩展层为契约建议<br />{meta.foot}</div>
+        <div className="sidebar-foot">第三周开发版 · 本机数据服务<br />{meta.foot}</div>
       </aside>
       <main className="main">
         <div className="topbar"><span>工作台 / {label}</span><span className="topbar-right">{meta.topbar}</span></div>
@@ -389,6 +401,8 @@ export default function App() {
             <Route path="/dashboard" element={<Dashboard data={data} />} />
             <Route path="/workflow" element={<Workflow data={data} />} />
             <Route path="/import" element={<ImportCenter data={data} />} />
+            <Route path="/reports" element={<Reports data={data} />} />
+            <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>}
         </div>

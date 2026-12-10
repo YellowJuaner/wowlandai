@@ -5,8 +5,8 @@
 import type { ReviewState, ValidationResult } from '../types/extension';
 
 export const CHECKLIST_ITEMS: { id: string; text: string; required: boolean }[] = [
-  { id: 'minor_privacy', text: '未成年人肖像、姓名、学校等信息已获监护人授权，或已打码 / 化名处理', required: true },
-  { id: 'facts_checked', text: '金额、物资数量、受益人数等事实已与项目负责人核对', required: true },
+  { id: 'minor_privacy', text: '涉及未成年人时，机构书面确认、监护人书面授权（豁免须有机构书面依据）及去标识化均已完成；覆盖画面、声音、姓名、学校、住址、封面、字幕、话题与链接预览，记录确认/授权文件编号；任一无法确认不得发布', required: true },
+  { id: 'facts_checked', text: '金额、物资、受益人数与条件、时间地点、机构项目名称及捐赠入口已逐项按书面口径核对并留存依据、版本、日期及核对人；区分计划/承诺与已执行/已发放、累计与单次，无依据不估算', required: true },
   { id: 'official_donation', text: '月捐 / 捐赠入口为机构官方渠道（该账号专属入口）', required: true },
   { id: 'source_cited', text: '引用的案例、数据和素材已注明来源，无未授权他人素材', required: true },
   { id: 'ai_label', text: '如使用 AI 生成内容，已按平台要求标注', required: true },
