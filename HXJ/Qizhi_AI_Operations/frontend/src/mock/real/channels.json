@@ -3,9 +3,9 @@
     "channel_id": "GY_CHANNEL_001",
     "platform": "官方网站",
     "account_name": "广州公益网",
-    "profile_url": "http://www.gongyi020.com",
+    "profile_url": "https://www.gongyi020.com/",
     "content_type": "论坛/图文",
-    "activity_status": "活跃",
+    "activity_status": "活跃（2026-12-05仍有更新）",
     "available_metrics": "公开文章阅读与评论；具体统计口径待核实",
     "pilot_suggestion": null,
     "data_status": "public"
@@ -14,10 +14,10 @@
     "channel_id": "GY_CHANNEL_002",
     "platform": "手机APP",
     "account_name": "广州公益网",
-    "profile_url": "https://sj.qq.com/appdetail/com.appbyme.app268666",
+    "profile_url": null,
     "content_type": "图文/论坛",
-    "activity_status": "活跃",
-    "available_metrics": "应用宝公开页确认应用存在且2026-01仍有版本更新（V1.3.9）；后台数据待授权",
+    "activity_status": "应用存在（应用宝可检索），旧详情页404，活跃度待核",
+    "available_metrics": "后台数据待授权；新详情页链接待机构确认",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -28,7 +28,7 @@
     "profile_url": null,
     "content_type": "小程序",
     "activity_status": "已确认存在·活跃待核",
-    "available_metrics": "官网确认小程序已上线并完成备案；无公开网页URL，需微信内搜索“广州公益网”核验",
+    "available_metrics": "官网确认已上线并备案；无公开网页URL，需微信内核验",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -39,7 +39,7 @@
     "profile_url": null,
     "content_type": "图文",
     "activity_status": "已确认存在·活跃待核",
-    "available_metrics": "官网及招聘启事确认qizhi115；公众号无公开网页主页，需微信内查看，文章页可作来源",
+    "available_metrics": "公众号无公开主页，需微信内查看；文章页可作来源",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -50,7 +50,7 @@
     "profile_url": null,
     "content_type": "图文",
     "activity_status": "已确认存在·活跃待核",
-    "available_metrics": "官网确认qizhi114；公众号无公开网页主页，需微信内查看",
+    "available_metrics": "官网确认qizhi114；需微信内查看",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -61,7 +61,7 @@
     "profile_url": null,
     "content_type": "视频",
     "activity_status": "已确认存在·活跃待核",
-    "available_metrics": "官网确认视频号；视频号无公开网页URL，需微信内查看",
+    "available_metrics": "视频号无公开网页URL，需微信内查看",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -71,9 +71,9 @@
     "account_name": "齐志社工中心（qizhigongyi）",
     "profile_url": null,
     "content_type": "视频",
-    "activity_status": "活跃",
-    "available_metrics": "公开点赞评论分享；播放量不公开；主页sec_uid无法从公开搜索获得，需机构App内分享主页；视频证据见核实说明",
-    "pilot_suggestion": "建议主试点，理由见pilot_recommendation.md",
+    "activity_status": "活跃（2026-10持续更新，4条视频链接实测200）",
+    "available_metrics": "公开点赞评论分享；播放量不公开；主页sec_uid待机构分享",
+    "pilot_suggestion": "第一试点，理由见pilot_selection.md",
     "data_status": "public"
   },
   {
@@ -82,9 +82,9 @@
     "account_name": "齐志公益",
     "profile_url": "https://space.bilibili.com/628100114",
     "content_type": "视频",
-    "activity_status": "活跃",
-    "available_metrics": "公开播放点赞弹幕评论粉丝数；建议备选试点，理由见pilot_recommendation.md",
-    "pilot_suggestion": "建议备选试点，理由见pilot_recommendation.md",
+    "activity_status": "最新可查投稿2026-06-17，7月后未见更新",
+    "available_metrics": "公开播放点赞弹幕评论粉丝；公开view接口已实测可取数",
+    "pilot_suggestion": "第二试点（条件性），理由见pilot_selection.md",
     "data_status": "public"
   },
   {
@@ -94,7 +94,7 @@
     "profile_url": null,
     "content_type": "图文/视频",
     "activity_status": "已确认存在·活跃待核",
-    "available_metrics": "公开点赞收藏评论；主页需user_id且公开搜索无结果，需机构App内分享主页",
+    "available_metrics": "公开点赞收藏评论；主页需机构App内分享",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -104,8 +104,8 @@
     "account_name": "齐志社工中心",
     "profile_url": "https://weibo.com/u/1735871172",
     "content_type": "图文/视频",
-    "activity_status": "活跃",
-    "available_metrics": "公开粉丝转发评论点赞；最近更新2026-08-18",
+    "activity_status": "最近更新2026-08-18，近3个月无更新",
+    "available_metrics": "公开粉丝转发评论点赞（访客登录限制）",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -115,19 +115,19 @@
     "account_name": "齐志社工中心",
     "profile_url": null,
     "content_type": "图文",
-    "activity_status": "已确认存在·活跃待核",
-    "available_metrics": "百家号文章落地页确认账号存在；主页需app_id且无标准公开URL，文章落地页见核实说明",
+    "activity_status": "文章落地页实测200，活跃度待核",
+    "available_metrics": "百家号文章落地页确认账号；主页需机构后台提供",
     "pilot_suggestion": null,
     "data_status": "public"
   },
   {
     "channel_id": "GY_CHANNEL_012",
     "platform": "南方+",
-    "account_name": "齐志社工中心",
-    "profile_url": null,
+    "account_name": "齐志社会工作服务中心",
+    "profile_url": "http://static.nfapp.southcn.com/nfh/shareNFNum/index.html?nfhId=5910",
     "content_type": "图文",
-    "activity_status": "已确认存在·活跃待核",
-    "available_metrics": "多篇南方+文章确认账号“齐志社会工作服务中心”；无标准账号主页URL，文章页见核实说明",
+    "activity_status": "账号主页实测200",
+    "available_metrics": "本周新补全账号主页链接；后台数据待确认",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -137,8 +137,8 @@
     "account_name": "齐志社工中心",
     "profile_url": null,
     "content_type": "图文/视频",
-    "activity_status": "已确认存在·活跃待核",
-    "available_metrics": "头条文章确认账号存在；早期主页链接已失效，新主页需user_id，需机构App内分享",
+    "activity_status": "文章页实测200，活跃度待核",
+    "available_metrics": "头条文章确认账号；现行主页需机构App分享",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -148,8 +148,8 @@
     "account_name": "齐志社工中心",
     "profile_url": "https://c.m.163.com/news/sub/T1463032172353.html",
     "content_type": "图文",
-    "activity_status": "活跃",
-    "available_metrics": "公开阅读与评论；2026-08仍有更新",
+    "activity_status": "最新更新2026-08-28，近3个月无更新",
+    "available_metrics": "公开阅读评论；349粉丝",
     "pilot_suggestion": null,
     "data_status": "public"
   },
@@ -159,8 +159,8 @@
     "account_name": "齐志社工中心",
     "profile_url": "https://m.sohu.com/media/424097",
     "content_type": "图文",
-    "activity_status": "活跃",
-    "available_metrics": "公开阅读与评论；2026-08仍有更新",
+    "activity_status": "最新更新2026-08-28，近3个月无更新",
+    "available_metrics": "公开阅读评论；22.3万阅读523内容",
     "pilot_suggestion": null,
     "data_status": "public"
   }

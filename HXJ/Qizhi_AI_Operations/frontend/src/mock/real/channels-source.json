@@ -1,8 +1,10 @@
 {
-  "source": "GY/郭宇12.4交付/channels.csv",
-  "source_sha256": "899324d5f2318951be7727896a94cbfd719db8c38fffc20414e4b851dbcbfdaa",
-  "review_date": "2026-12-04",
-  "data_status": "public",
+  "source": "GY/郭宇_第三周交付/data/channels.csv",
+  "source_sha256": "7c4984ea7cc4dbe38ba1fede63d10e7c272a3c9e1614f11c97f5d75330aa7163",
+  "review_date": "2026-12-07",
+  "received_at": "2026-12-10",
   "count": 15,
-  "note": "郭宇公开核查台账；非后台授权或自动同步；缺失主页链接保持 null。"
+  "data_status": "public",
+  "model_input_allowed": "unknown",
+  "note": "郭宇公开采集交付；未重新在线采集；Metric仅单时点累计，非24h/7d。"
 }

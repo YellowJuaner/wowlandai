@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { parseCsv } from '../frontend/src/services/importer.ts';
 
 test('GY public snapshot matches delivered ledger and preserves provenance and missing URLs', () => {
-  const raw = readFileSync(new URL('../../../GY/郭宇12.4交付/channels.csv', import.meta.url));
+  const raw = readFileSync(new URL('../../../GY/郭宇_第三周交付/data/channels.csv', import.meta.url));
   const [headers, ...values] = parseCsv(raw.toString('utf8'));
   const expected = values.filter(row => row.some(Boolean)).map(row => Object.fromEntries(headers.map((key, i) => [key, row[i] || null])));
   const read = name => JSON.parse(readFileSync(new URL(`../frontend/src/mock/real/${name}.json`, import.meta.url), 'utf8'));

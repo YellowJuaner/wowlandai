@@ -36,6 +36,20 @@ export function openStore(filename=resolve(here,'../.local/qizhi.sqlite')) {
     const spec = IMPORT_SPECS.find(s=>s.key===key);
     for(const row of data) db.prepare('INSERT OR IGNORE INTO records VALUES(?,?,?,?)').run(space,key,row[spec.idField],JSON.stringify(row));
   }
+  // Apply only exact known prior seeds; preserve local changes and audit the result.
+  const updates=JSON.parse(readFileSync(resolve(here,'../frontend/src/mock/real/gy-w3-channel-updates.json'),'utf8'));
+  db.exec('CREATE TABLE IF NOT EXISTS seed_updates (id TEXT PRIMARY KEY, before_body TEXT, after_body TEXT, status TEXT, updated_at TEXT)');
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    for(const {before,after} of updates) {
+      const id=`gy-w3:${after.channel_id}`;
+      if(db.prepare('SELECT id FROM seed_updates WHERE id=?').get(id))continue;
+      const record=db.prepare("SELECT body FROM records WHERE space='real' AND kind='channels' AND id=?").get(after.channel_id);
+      const next=JSON.stringify(after),status=record?.body===JSON.stringify(before)?'updated':record?.body===next?'current':'conflict_preserved';
+      if(status==='updated')db.prepare("UPDATE records SET body=? WHERE space='real' AND kind='channels' AND id=?").run(next,after.channel_id);
+      db.prepare('INSERT INTO seed_updates VALUES(?,?,?,?,?)').run(id,record?.body??null,next,status,new Date().toISOString());
+    }db.exec('COMMIT');
+  }catch(error){db.exec('ROLLBACK');throw error;}
   function importCsv({ space, kind, csv, source }) {
     checkSpace(space);
     const spec = IMPORT_SPECS.find(s=>s.key===kind);

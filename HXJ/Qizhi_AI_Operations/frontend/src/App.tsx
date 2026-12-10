@@ -318,13 +318,13 @@ function Analytics({ data }: { data: ContractData }) {
   const { source } = useSource();
   const isReal = source === 'real';
   return <>
-    <Header title="传播效果分析" subtitle={isReal ? '真实数据首轮未含 Metric 记录；接入授权指标后展示同平台比较。' : '按原始指标展示基础分析；暂无真实归因时不计算月捐转化。'} action={<SourceBadge />} />
-    <div className="notice">{isReal ? '真实快照未导入传播指标；页面保留原始口径展示区，不计算月捐转化。' : '播放、阅读与互动指标分别展示。所有当前数值仅用于页面验证。'}</div>
+    <Header title="传播效果分析" subtitle={isReal ? '郭宇第三周公开采集：8 条作品与 8 条单时点指标；其中 4 条 B 站指标有数值，抖音指标仍缺失。' : '按原始指标展示基础分析；暂无真实归因时不计算月捐转化。'} action={<SourceBadge />} />
+    <div className="notice">{isReal ? '当前为采集时点累计值，不能当成发布后 24h/7d 数据，也不能推断增长或月捐转化；这些数据的模型输入许可仍待确认。' : '播放、阅读与互动指标分别展示。所有当前数值仅用于页面验证。'}</div>
     <Panel title="内容指标">{data.metrics.length ? <div className="table-wrap"><table><thead><tr><th>内容 ID</th><th>采集日期</th><th>播放</th><th>阅读</th><th>点赞</th><th>评论</th><th>转发</th></tr></thead><tbody>{data.metrics.map(m => <tr key={m.metric_id}><td>{m.post_id}</td><td>{date(m.collected_at)}</td><td>{blank(m.views)}</td><td>{blank(m.reads)}</td><td>{blank(m.likes)}</td><td>{blank(m.comments)}</td><td>{blank(m.shares)}</td></tr>)}</tbody></table></div> : <Empty text={isReal ? '真实数据首轮未含 Metric 记录。' : '暂无传播数据'} />}</Panel>
     <Panel title="单条内容原始指标图">
       {data.metrics.length ? <>{data.metrics.map(m => <div key={m.metric_id} className="chart-group"><div className="muted">{m.post_id} · {date(m.collected_at)}</div>{([['播放', m.views], ['阅读', m.reads], ['点赞', m.likes], ['评论', m.comments], ['转发', m.shares]] as [string, number | null | undefined][]).map(([label, value]) => <div className="chart-row" key={label}><span>{label}</span><div className="chart-track"><div className="chart-bar" style={{ width: value == null ? '0%' : `${Math.min(100, Math.max(5, value / Math.max(1, ...[m.views, m.reads, m.likes, m.comments, m.shares].filter((n): n is number => n != null)) * 100))}%` }} /></div><b>{blank(value)}</b></div>)}</div>)}<p className="muted">仅展示单条内容的原始量级，不作跨平台比较。</p></> : <Empty text={isReal ? '尚无指标记录，暂不生成图表。' : '暂无可视化数据'} />}
     </Panel>
-    <Panel title="趋势与渠道比较"><Empty text={isReal ? '真实数据首轮未含 Metric / Post 记录，不足以形成同平台趋势。' : '样例不足以形成同平台跨期趋势；接入获准数据后展示。'} /></Panel>
+    <Panel title="趋势与渠道比较"><Empty text={isReal ? '已有历史作品与单时点指标；尚无多期或 24h/7d 观测，不足以形成趋势。' : '样例不足以形成同平台跨期趋势；接入获准数据后展示。'} /></Panel>
   </>;
 }
 

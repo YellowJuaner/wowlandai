@@ -12,8 +12,8 @@ test('V0.2 real snapshot has expected counts and public provenance', () => {
   assert.equal(real.channels.length, 15);
   assert.equal(real.cases.length, 15);
   assert.equal(real.topics.length, 3);
-  assert.equal(real.posts.length, 0);
-  assert.equal(real.metrics.length, 0);
+  assert.equal(real.posts.length, 8);
+  assert.equal(real.metrics.length, 8);
   assert.equal(real.plans.length, 0);
   for (const [name, rows] of Object.entries(real)) {
     assert.ok(rows.every(row => row.data_status === 'public'), `${name} must be public`);
