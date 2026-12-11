@@ -40,3 +40,5 @@
 
 补充（2026-12-09）：新增不依赖扣子的本机直连 AI 工作流（server/report-workflow.mjs，详见 week3_report_workflow/direct_workflow.md）。Mock 测试通过；真实模型调用未验证（未配置 Key/Ollama）；扣子通道仍外部阻塞。
 
+
+> 2026-12-11 H04/H06更新：李彦颜18原件已与GitHub哈希核对一致，新增真实公开模式的3候选只读交接区；H2_v2不覆盖原rejected。H04设计/离线样例已收到，旧记录中的调用包未交付由此更新取代；workflow_id/在线授权与DTO差异仍阻塞正式接入。前端27/27及构建通过。详见lyy_week3_1211_integration.md。
