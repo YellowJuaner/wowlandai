@@ -14,3 +14,9 @@
 # 补丁按原始字节保存，避免行尾归一化后无法应用
 *.patch -text
 *.sha256 text eol=lf
+
+# Preserve delivery bytes so source_manifest SHA256 remains reproducible after cloning.
+GY/郭宇_第三周交付/** -text
+
+# Preserve Zhang Hong week 3 handoff evidence byte hashes.
+ZH/张红_第三周交付/** -text

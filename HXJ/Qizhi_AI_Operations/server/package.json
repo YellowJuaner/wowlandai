@@ -1,0 +1,23 @@
+{
+  "name": "qizhi-local-service",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env http.mjs",
+    "test": "node --test",
+    "build": "node --check store.mjs && node --check reports.mjs && node --check topics.mjs && node --check report-workflow.mjs && node --check settings.mjs && node --check http.mjs && node --check workflow-protocol.mjs && node --check topic-workflow.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24.14.0"
+  }
+}

@@ -1,0 +1,16 @@
+﻿channel_id,platform,account_name,profile_url,content_type,activity_status,available_metrics,pilot_suggestion,data_status
+GY_CHANNEL_001,官方网站,广州公益网,https://www.gongyi020.com/,论坛/图文,活跃（2026-12-05仍有更新）,公开文章阅读与评论；具体统计口径待核实,,public
+GY_CHANNEL_002,手机APP,广州公益网,,图文/论坛,应用存在（应用宝可检索），旧详情页404，活跃度待核,后台数据待授权；新详情页链接待机构确认,,public
+GY_CHANNEL_003,微信小程序,广州公益网,,小程序,已确认存在·活跃待核,官网确认已上线并备案；无公开网页URL，需微信内核验,,public
+GY_CHANNEL_004,微信服务号,齐志社会工作服务中心（qizhi115）,,图文,已确认存在·活跃待核,公众号无公开主页，需微信内查看；文章页可作来源,,public
+GY_CHANNEL_005,微信订阅号,齐志社工中心（qizhi114）,,图文,已确认存在·活跃待核,官网确认qizhi114；需微信内查看,,public
+GY_CHANNEL_006,微信视频号,齐志公益,,视频,已确认存在·活跃待核,视频号无公开网页URL，需微信内查看,,public
+GY_CHANNEL_007,抖音,齐志社工中心（qizhigongyi）,,视频,活跃（2026-10持续更新，4条视频链接实测200）,公开点赞评论分享；播放量不公开；主页sec_uid待机构分享,第一试点，理由见pilot_selection.md,public
+GY_CHANNEL_008,哔哩哔哩,齐志公益,https://space.bilibili.com/628100114,视频,最新可查投稿2026-06-17，7月后未见更新,公开播放点赞弹幕评论粉丝；公开view接口已实测可取数,第二试点（条件性），理由见pilot_selection.md,public
+GY_CHANNEL_009,小红书,齐志公益,,图文/视频,已确认存在·活跃待核,公开点赞收藏评论；主页需机构App内分享,,public
+GY_CHANNEL_010,微博,齐志社工中心,https://weibo.com/u/1735871172,图文/视频,最近更新2026-08-18，近3个月无更新,公开粉丝转发评论点赞（访客登录限制）,,public
+GY_CHANNEL_011,百度号,齐志社工中心,,图文,文章落地页实测200，活跃度待核,百家号文章落地页确认账号；主页需机构后台提供,,public
+GY_CHANNEL_012,南方+,齐志社会工作服务中心,http://static.nfapp.southcn.com/nfh/shareNFNum/index.html?nfhId=5910,图文,账号主页实测200,本周新补全账号主页链接；后台数据待确认,,public
+GY_CHANNEL_013,今日头条,齐志社工中心,,图文/视频,文章页实测200，活跃度待核,头条文章确认账号；现行主页需机构App分享,,public
+GY_CHANNEL_014,网易号,齐志社工中心,https://c.m.163.com/news/sub/T1463032172353.html,图文,最新更新2026-08-28，近3个月无更新,公开阅读评论；349粉丝,,public
+GY_CHANNEL_015,搜狐号,齐志社工中心,https://m.sohu.com/media/424097,图文,最新更新2026-08-28，近3个月无更新,公开阅读评论；22.3万阅读523内容,,public
