@@ -1,0 +1,75 @@
+{
+  "interface_version": "0.1-draft",
+  "contract_version": "0.3",
+  "request_id": "TOPIC-20261211-001",
+  "workflow_kind": "TOPIC",
+  "data_status": "demo",
+  "status": "ok",
+  "error": null,
+  "execution": {
+    "mode": "offline_fixture",
+    "evidence": "本响应为离线结构校验样例，由基线人工复核内容整理，不代表真实在线 AI 调用结果",
+    "online_call": "blocked_pending_authorization"
+  },
+  "payload": {
+    "candidates": [
+      {
+        "candidate_ref": "TOPIC_H1_001",
+        "candidate_version_ref": "ZH-W2-01复核基线（沿用，未改写）",
+        "topic_id": "TOPIC_H1_001",
+        "topic_title": "紧急事件中的公益资助：用金额＋物资＋受益对象＋执行进度让公众看懂",
+        "target_audience": "对灾害救助与公益资助信息感兴趣的公众（DTO，不进正式模板）",
+        "target_channel_ids": ["GY_CHANNEL_007"],
+        "evidence_case_ids": ["C002", "C004", "C005"],
+        "recommendation_reason": "三条白名单案例分别覆盖部分公益信息要素，C005 相对最完整；仅作待验证方向。",
+        "suggested_format": "公益资助信息纪实",
+        "validation_metric_refs": ["comments", "shares", "saves", "c1_fact"],
+        "risks": ["三条均无 views，不能比较触达", "C002 为反例，组合不是充分条件"],
+        "limitations": "24h 观察窗口未开始，validation_result 保持 untested",
+        "review_status": "pending",
+        "validation_result": "untested",
+        "review_required": true
+      },
+      {
+        "candidate_ref": "TOPIC_H2_002_v2",
+        "candidate_version_ref": "V2 合规新版本（2026-12-11 新建，可追溯）",
+        "topic_id": "TOPIC_H2_002_v2",
+        "topic_title": "项目成果类内容：关键数字＋一个具体变化，可能提升信息完整度与事实性提问占比（待验证）",
+        "target_audience": "关注项目成果与透明度的捐赠公众（DTO，不进正式模板）",
+        "target_channel_ids": ["GY_CHANNEL_007"],
+        "evidence_case_ids": ["C007", "C011", "C014", "C015"],
+        "previous_version_ref": "TOPIC_H2_002（rejected，保留不覆盖）",
+        "recommendation_reason": "四条案例来自 2 个账号，信息完整度各有侧重；该结构在项目账号中存在且可复用，为待验证假设。",
+        "suggested_format": "项目成果纪实",
+        "validation_metric_refs": ["comments", "shares", "c1_fact"],
+        "risks": ["2 个账号非独立样本", "saves 首周未采集不得写成已验证"],
+        "limitations": "已排除 C009/C010（未获书面确认）；validation_result 保持 untested",
+        "review_status": "pending",
+        "validation_result": "untested",
+        "review_required": true
+      },
+      {
+        "candidate_ref": "TOPIC_H3_003",
+        "candidate_version_ref": "ZH-W2-01复核基线（待验证方向）",
+        "topic_id": "TOPIC_H3_003",
+        "topic_title": "公益日联动：机构账号发主信息＋合作账号分发同一议题（待验证方向）",
+        "target_audience": "公益日议题关注者（DTO，不进正式模板）",
+        "target_channel_ids": ["GY_CHANNEL_007"],
+        "evidence_case_ids": ["C001", "C008"],
+        "recommendation_reason": "两条案例同日同议题，可观察两个账号的发布形态；不做扩大讨论的结论性表述。",
+        "suggested_format": "公益日议题联动观察",
+        "validation_metric_refs": ["c1_fact", "c2_trust", "c3_support", "c4_action", "c5_other"],
+        "risks": ["账号属性不同，不能归因", "粉丝量校正/跨账号点击/新增关注本周不可获取"],
+        "limitations": "单账号条件不成立，顺延；不生成正式 brief",
+        "review_status": "pending",
+        "validation_result": "untested",
+        "review_required": true
+      }
+    ],
+    "authorization_summary": {
+      "input_filter_applied": true,
+      "blocked_from_input": ["C009", "C010", "C003", "C006"],
+      "source": "H02 case_use_scope.csv (2026-12-10T23:35+08:00)"
+    }
+  }
+}
