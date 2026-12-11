@@ -12,6 +12,8 @@ import Workflow from './pages/Workflow';
 import Reports from './pages/Reports';
 import TopicWorkbench from './pages/TopicWorkbench';
 import Settings from './pages/Settings';
+import ZhHandoff from './pages/ZhHandoff';
+import {hideCaseContent} from './services/zhWeek3';
 import { api } from './services/api';
 
 const nav = [
@@ -250,7 +252,8 @@ function Cases({ data }: { data: ContractData }) {
     ? [...list].sort((a, b) => (b.comments ?? -1) - (a.comments ?? -1))
     : sort === 'date' ? [...list].sort((a, b) => (b.publish_time ?? '').localeCompare(a.publish_time ?? '')) : list;
   return <>
-    <Header title="公益案例库" subtitle={isReal ? '张红 12.05 复核的 15 条公开案例；已补齐账号属性，C009/C010 已化名且机构确认待补。' : '案例列表和详情布局；真实案例由研究负责人后续提供。'} action={<SourceBadge />} />
+    <Header title="公益案例库" subtitle={isReal ? '张红第三周已补齐 15 条案例的使用权限；受限内容仅显示编号与限制。' : '案例列表和详情布局；真实案例由研究负责人后续提供。'} action={<SourceBadge />} />
+    <ZhHandoff section="permissions" />
     <Panel title="参考案例" extra={<span className="muted">共 {sorted.length} 条</span>}>
       <div className="filters case-filters">
         <label>机构<select value={org} onChange={e => setOrg(e.target.value)}><option value="">全部机构</option>{orgs.map(o => <option key={o}>{o}</option>)}</select></label>
@@ -259,10 +262,11 @@ function Cases({ data }: { data: ContractData }) {
         <button className="secondary" onClick={() => { setOrg(''); setAcct(''); setSort('default'); }}>清除筛选</button>
       </div>
       {sort === 'comments' && !org && <p className="muted">评论数排序仅在选定单一机构后生效，不跨账号比较。</p>}
-      {sorted.length ? <div className="case-list">{sorted.map(c => <button className={`case-list-item${c.case_id === selected ? ' row-active' : ''}`} key={c.case_id} onClick={() => setSelected(c.case_id)}><span className="case-list-body"><span className="case-list-caption"><span className="case-id">{c.case_id}</span><span className="small-tag">{statusText(c.data_status)}</span></span><b className="case-list-title">{c.title}</b><span className="case-list-meta"><span>{c.organization}</span><span>{(c.account_type || accountType(c.features))}</span><span>{blank(c.topic)}</span><span>评论 {blank(c.comments)}</span></span></span><span className="case-list-link">查看详情 <span aria-hidden="true">→</span></span></button>)}</div> : <Empty text="没有符合条件的案例" />}
+      {sorted.length ? <div className="case-list">{sorted.map(c => <button className={`case-list-item${c.case_id === selected ? ' row-active' : ''}`} key={c.case_id} onClick={() => setSelected(c.case_id)}><span className="case-list-body"><span className="case-list-caption"><span className="case-id">{c.case_id}</span><span className="small-tag">{statusText(c.data_status)}</span></span><b className="case-list-title">{isReal && hideCaseContent(c.case_id) ? '受限案例 · 仅保留编号' : c.title}</b><span className="case-list-meta">{isReal && hideCaseContent(c.case_id) ? <span>使用范围受限 · 查看权限清单</span> : <><span>{c.organization}</span><span>{(c.account_type || accountType(c.features))}</span><span>{blank(c.topic)}</span><span>评论 {blank(c.comments)}</span></>}</span></span><span className="case-list-link">查看详情 <span aria-hidden="true">→</span></span></button>)}</div> : <Empty text="没有符合条件的案例" />}
     </Panel>
     {selected && !current && <div className="error" role="alert">未找到案例 {selected}，可能不属于当前数据源。</div>}
-    {current && <div ref={detailRef}><Panel title={`案例详情 · ${current.case_id}`} extra={<button className="link-button" onClick={() => setSelected(null)}>关闭</button>}>
+    {current && isReal && hideCaseContent(current.case_id) && <div className="notice">{current.case_id} 使用条件尚未满足，暂不展示案例正文、传播特征与原文链接。请查看上方权限清单。</div>}
+    {current && !(isReal && hideCaseContent(current.case_id)) && <div ref={detailRef}><Panel title={`案例详情 · ${current.case_id}`} extra={<button className="link-button" onClick={() => setSelected(null)}>关闭</button>}>
       <p>{blank(current.summary)}</p>
       <div className="detail-grid">
         <div><span>机构</span><b>{blank(current.organization)}</b></div>
@@ -294,11 +298,12 @@ function Topics({ data }: { data: ContractData }) {
   const evidence = (ids: string[]) => ids.length ? <span className="evidence-list">{ids.map(id => {
     const item = caseById.get(id);
     return item
-      ? <NavLink key={id} className="text-link evidence-link" to={`/cases?case=${encodeURIComponent(id)}`} title={item.title}>{id}《{item.title.length > 18 ? `${item.title.slice(0, 18)}…` : item.title}》</NavLink>
+      ? <NavLink key={id} className="text-link evidence-link" to={`/cases?case=${encodeURIComponent(id)}`} title={isReal && hideCaseContent(id) ? '受限案例' : item.title}>{isReal && hideCaseContent(id) ? `${id}（受限案例）` : `${id}《${item.title.length > 18 ? item.title.slice(0,18)+'…' : item.title}》`}</NavLink>
       : <span key={id} className="warn-tag">{id}（案例库中不存在）</span>;
   })}</span> : '暂无数据';
   return <>
     <Header title="AI 分析与选题" subtitle={isReal ? '张红已完成 3 条选题复核：H2 不通过；H1/H3 附使用限制。全部仍未完成真实效果验证。' : '选择 DEMO 案例与目标账号，运行 AI 选题推荐并保存候选；人工采纳后仍需发布审核。'} action={<SourceBadge />} />
+    <ZhHandoff section="reviews" />
     <TopicWorkbench data={data} />
     {data.topics.length ? data.topics.map(t => <Panel key={t.topic_id} title={t.topic_title} extra={<><span className="small-tag">审核：{t.review_status}</span> <span className="small-tag">{statusText(t.data_status)}</span></>}>
       <div className="detail-grid">

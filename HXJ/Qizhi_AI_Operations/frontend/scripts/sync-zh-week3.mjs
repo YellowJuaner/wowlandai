@@ -1,0 +1,24 @@
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {parseCsv} from '../src/services/importer.ts';
+const source=new URL('../../../../ZH/张红_第三周交付/',import.meta.url);
+const csv=name=>{const [h,...rows]=parseCsv(readFileSync(new URL(name,source),'utf8').replace(/^\uFEFF/,''));return rows.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??''])));};
+const permissions=csv('case_use_scope.csv'),reviews=csv('topic_review.csv'),handoffs=csv('brief_handoff.csv');
+assert.equal(permissions.length,15);assert.equal(new Set(permissions.map(p=>p.case_id)).size,15);
+assert.deepEqual(permissions.map(p=>p.case_id),Array.from({length:15},(_,i)=>'C'+String(i+1).padStart(3,'0')));
+assert.ok(permissions.every(p=>['yes','no','conditional'].includes(p.internal_use)&&['yes','no','conditional'].includes(p.model_input_allowed)&&['pending','no','yes'].includes(p.public_reference_allowed)&&p.evidence_ref&&p.restrictions&&p.checked_at));
+assert.deepEqual(permissions.filter(p=>p.model_input_allowed==='yes').map(p=>p.case_id),['C001','C002','C004','C005','C008']);
+for(const id of ['C003','C006','C009','C010'])assert.equal(permissions.find(p=>p.case_id===id).model_input_allowed,'no');
+assert.equal(reviews.length,3);assert.equal(new Set(reviews.map(r=>r.topic_id)).size,3);
+for(const r of reviews){assert.ok(r.formal_update_ref&&r.reviewed_at&&r.required_changes);assert.ok(JSON.parse(r.reference_case_ids_ref).every(id=>permissions.some(p=>p.case_id===id)));}
+assert.equal(handoffs.length,3);assert.deepEqual(handoffs.map(h=>h.handoff_status),['pending_draft','blocked','deferred']);
+assert.equal(handoffs[0].brief_ref,'BRIEF_PLAN_ZH_W2_001');assert.equal(handoffs[0].channel_id,'GY_CHANNEL_007');
+assert.deepEqual(JSON.parse(handoffs[0].approved_material_refs),['C002','C004','C005']);
+const documents=Object.fromEntries(readdirSync(source).filter(n=>n.endsWith('.md')).sort().map(n=>[n,readFileSync(new URL(n,source),'utf8')]));
+assert.match(documents['creation_brief.md'],/brief-0.2/);assert.match(documents['creation_brief.md'],/official_donation_entry.*null/);
+const files=readdirSync(source).filter(n=>/\.(csv|md)$/.test(n)).sort().map(name=>{const b=readFileSync(new URL(name,source));return {name,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')};});
+assert.equal(files.length,9);
+const out={source:'ZH/张红_第三周交付',delivery_at:'2026-12-10T23:35:00+08:00',integrated_on:'2026-12-11',contract_version:'0.3',permissions,reviews,handoffs,documents,files};
+writeFileSync(new URL('../src/mock/real/zh-week3.json',import.meta.url),JSON.stringify(out,null,2)+'\n');
+console.log('ZH week3: 9 source hashes, 15 permissions, 3 reviews, 3 handoffs; no formal status changes.');

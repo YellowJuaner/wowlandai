@@ -12,6 +12,7 @@ import { buildBrief, validateDraft } from '../services/contentBridge';
 import type { ContentBrief, ContentDraft } from '../services/contentBridge';
 import { DEMO_EXT_POSTS } from '../services/extension';
 import OperationsNotes from './OperationsNotes';
+import ZhHandoff from './ZhHandoff';
 const today = () => new Date().toISOString().slice(0, 10);
 
 
@@ -68,6 +69,7 @@ export default function Workflow({ data }: PageProps) {
 
   return <>
     <Header title="发布与验证" subtitle="把选题、创作、审核、发布、复盘串成一轮：计划审核前完成检查清单，复盘后把结论写回选题。" action={<><ProposalBadge /><SourceBadge /></>} />
+    <ZhHandoff section="brief" />
     <OperationsNotes data={data} />
     <div className="flow-strip" aria-label="闭环流程">{['选题', '计划', '简报交创作组', '草稿回传', '发布前检查', '人工发布', '导入数据', '复盘', '回写选题'].map((s, i) => <span key={s}><b>{i + 1}</b>{s}</span>)}</div>
 

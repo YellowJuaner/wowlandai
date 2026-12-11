@@ -9,6 +9,7 @@
  */
 import type { Case, Plan, Topic } from '../types/contract';
 import { CHECKLIST_ITEMS } from './workflow.ts';
+import { assertHandoffBrief } from './zhWeek3.ts';
 
 export const BRIEF_SCHEMA_VERSION = 'brief-0.1';
 
@@ -60,6 +61,7 @@ export interface ContentDraft {
 export function buildBrief(plan: Plan, topic: Topic, cases: Case[], platform: string | null, donationEntry: string | null, now = new Date()): ContentBrief {
   if (topic.review_status === 'rejected') throw new Error('选题复核未通过，请改写并重新提交审核。');
   if (topic.data_status !== 'demo' && topic.evidence_case_ids.some(id => ['C009', 'C010'].includes(id))) throw new Error('C009/C010 的机构书面确认尚未取得，暂不能导出创作 brief。');
+  if (topic.data_status !== 'demo' || plan.data_status !== 'demo') assertHandoffBrief(topic.topic_id, topic.evidence_case_ids);
   const byId = new Map(cases.map(c => [c.case_id, c]));
   return {
     schema_version: BRIEF_SCHEMA_VERSION,
