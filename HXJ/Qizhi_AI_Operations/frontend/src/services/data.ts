@@ -1,16 +1,5 @@
-import demoChannelsJson from '../mock/channels.json';
-import demoPostsJson from '../mock/posts.json';
-import demoCasesJson from '../mock/cases.json';
-import demoMetricsJson from '../mock/metrics.json';
-import demoTopicsJson from '../mock/topics.json';
-import demoPlansJson from '../mock/plans.json';
-import realChannelsJson from '../mock/real/channels.json';
-import realCasesJson from '../mock/real/cases.json';
-import realTopicsJson from '../mock/real/topics.json';
-import realPostsJson from '../mock/real/posts.json';
-import realMetricsJson from '../mock/real/metrics.json';
-import realPlansJson from '../mock/real/plans.json';
 import type { Channel, ContractData } from '../types/contract';
+import { api } from './api';
 
 /**
  * 首周原型有两个互不混用的数据集：
@@ -36,31 +25,17 @@ export const DATA_SOURCE_META: Record<DataSource, {
     loading: '正在读取 DEMO 样例…',
   },
   real: {
-    badge: 'V0.2 公开数据',
-    foot: '数据契约 V0.2 · 公开数据',
+    badge: '公开数据 · 郭宇第三周',
+    foot: '正式契约 V0.3 · 公开数据',
     topbar: '公开数据只读 · 未连接平台 API',
-    note: '真实公开数据快照：15 个账号、15 条案例、3 条离线 AI 选题；不含 Post / Metric / Plan 记录，未连接平台 API。',
+    note: '郭宇第三周：15 个账号、8 条公开作品、8 条单时点指标；张红第三周补齐 15 条案例权限、3 条选题复核及 H1 创作简报。无实际排期或 24h/7d 数据，机构后台授权待确认；H02 案例权限单独管理，真实模型调用尚未开放。',
     loading: '正在读取真实公开数据…',
   },
 };
 
-const DEMO_DATA: ContractData = {
-  channels: demoChannelsJson as Channel[],
-  posts: demoPostsJson as ContractData['posts'],
-  cases: demoCasesJson as ContractData['cases'],
-  metrics: demoMetricsJson as ContractData['metrics'],
-  topics: demoTopicsJson as ContractData['topics'],
-  plans: demoPlansJson as ContractData['plans'],
-};
 
-const REAL_DATA: ContractData = {
-  channels: realChannelsJson as Channel[],
-  posts: realPostsJson as ContractData['posts'],
-  cases: realCasesJson as ContractData['cases'],
-  metrics: realMetricsJson as ContractData['metrics'],
-  topics: realTopicsJson as ContractData['topics'],
-  plans: realPlansJson as ContractData['plans'],
-};
+
+
 
 const CHANNEL_STORAGE_KEY = 'qizhi-demo-channels-v01';
 
@@ -95,10 +70,11 @@ function readSavedChannels(): Channel[] | null {
  * 读取指定数据源。真实数据不叠加浏览器本地编辑，避免 public 记录被 DEMO 覆盖层污染。
  */
 export async function loadData(source: DataSource = 'demo'): Promise<ContractData> {
-  if (source === 'real') return REAL_DATA;
+  const stored = await api<ContractData>(`/data?space=${source}`);
+  if (source === 'real') return stored;
   return {
-    ...DEMO_DATA,
-    channels: readSavedChannels() ?? DEMO_DATA.channels,
+    ...stored,
+    channels: readSavedChannels() ?? stored.channels,
   };
 }
 

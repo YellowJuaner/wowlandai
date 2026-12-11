@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Case V0.3",
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "案例唯一编号"
+    },
+    "organization": {
+      "type": "string",
+      "minLength": 1,
+      "description": "公益机构名称"
+    },
+    "platform": {
+      "type": "string",
+      "minLength": 1,
+      "description": "平台"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "原始标题"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "原始链接，真实案例必须填写"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "原始链接，真实案例必须填写"
+    },
+    "publish_time": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "发布日期"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "发布日期"
+    },
+    "collected_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "采集日期/时间，真实案例必须填写"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "采集日期/时间，真实案例必须填写"
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 1,
+      "description": "内容主题"
+    },
+    "content_type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "内容形式"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "简要概括"
+    },
+    "views": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "公开播放量；不同平台不直接合并"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "公开播放量；不同平台不直接合并"
+    },
+    "reads": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "公开阅读量"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "公开阅读量"
+    },
+    "likes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "点赞量"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "点赞量"
+    },
+    "comments": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "评论量"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "评论量"
+    },
+    "shares": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "分享量"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "分享量"
+    },
+    "features": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "传播特点"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "传播特点"
+    },
+    "reference_value": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "对齐志的参考价值"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "对齐志的参考价值"
+    },
+    "data_status": {
+      "type": "string",
+      "enum": [
+        "public",
+        "authorized",
+        "demo"
+      ],
+      "description": "来源类别：public 公开 / authorized 获准 / demo 演示"
+    },
+    "account_type": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "发布账号属性：官方/官方项目/第三方个人/第三方媒体/第三方企业/其他认证"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "发布账号属性：官方/官方项目/第三方个人/第三方媒体/第三方企业/其他认证"
+    }
+  },
+  "required": [
+    "case_id",
+    "organization",
+    "platform",
+    "title",
+    "topic",
+    "content_type",
+    "summary",
+    "data_status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "data_status": {
+            "enum": [
+              "public",
+              "authorized"
+            ]
+          }
+        },
+        "required": [
+          "data_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "source_url",
+          "collected_at"
+        ],
+        "properties": {
+          "source_url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "collected_at": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

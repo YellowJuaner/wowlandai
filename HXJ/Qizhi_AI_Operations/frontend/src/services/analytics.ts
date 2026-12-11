@@ -49,6 +49,8 @@ export function compareToBaseline(
   minPosts = BASELINE_MIN_POSTS,
 ): BaselineResult {
   const value = target[field] as Num;
+  // V0.3 冻结决策：24h 仅展示快照，不用于同账号 7d 基线。
+  if(target.window !== '7d') return {level:'insufficient',value:isNum(value)?value:null,baseline:null,sample:0,ratio:null};
   const channel = postChannel.get(target.post_id);
   const peers = all.filter(m => m.window === target.window && m.post_id !== target.post_id && channel !== undefined && postChannel.get(m.post_id) === channel);
   const peerValues = peers.map(m => m[field] as Num).filter(isNum);

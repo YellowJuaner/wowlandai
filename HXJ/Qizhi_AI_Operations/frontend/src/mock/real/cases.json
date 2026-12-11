@@ -17,7 +17,8 @@
     "shares": 177,
     "features": "发布账号：兰研许晓兰（第三方）；点赞页面显示1.7万，未换算为精确整数，CSV留空；收藏961不纳入shares。",
     "reference_value": "可研究女童保护议题如何通过公益日话题和@机构账号进行传播；评论量较高但发布者体量较大，不能归因于内容质量。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "第三方个人"
   },
   {
     "case_id": "C002",
@@ -37,7 +38,8 @@
     "shares": 10,
     "features": "发布账号：奶油橘子喵（第三方）；页面无独立标题，title取正文首句；收藏13不纳入shares。",
     "reference_value": "可用于观察明星捐赠信息在第三方账号中的转述方式，以及金额、物资数量和执行进度对信息可信度的作用。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "第三方个人"
   },
   {
     "case_id": "C003",
@@ -57,7 +59,8 @@
     "shares": null,
     "features": "发布账号：艺启梦想公益在行动（认证账号，备选样本）；评论区显示0；分享无可见数字，留空；收藏1不纳入shares。",
     "reference_value": "作为低互动普通样本，可用于分析榜单叙事、项目背书与团队感谢语的信息结构；机构不在用户给定三家机构清单内。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "其他认证"
   },
   {
     "case_id": "C004",
@@ -77,7 +80,8 @@
     "shares": 115,
     "features": "发布账号：荔枝新闻（认证媒体，第三方）；收藏87不纳入shares。",
     "reference_value": "可用于观察紧急事件中的明星联动、受益人数和资金用途如何形成较完整的新闻叙事。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "第三方媒体"
   },
   {
     "case_id": "C005",
@@ -97,7 +101,8 @@
     "shares": null,
     "features": "发布账号：崩坏星穹铁道（认证企业账号，第三方）；点赞显示24.5万、分享显示3.1万，均为缩写，未换算，CSV留空；收藏2.1万不纳入shares。",
     "reference_value": "高评论样本，可用于研究企业游戏账号如何将捐赠金额、活动场次和覆盖人数转化为项目叙事；不能把高互动简单归因于公益主题。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "第三方企业"
   },
   {
     "case_id": "C006",
@@ -117,7 +122,8 @@
     "shares": 302,
     "features": "发布账号：蘭⁶²²（第三方）；页面无独立标题，title取正文首句；收藏320不纳入shares。",
     "reference_value": "高评论样本，可用于分析大型文娱事件与公益捐赠结合时的讨论触发点；文中直播数据未独立核实，仅作为帖子自述保留。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "第三方个人"
   },
   {
     "case_id": "C007",
@@ -137,7 +143,8 @@
     "shares": 8,
     "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏7不纳入shares。",
     "reference_value": "适合研究年度成果汇报中的地域、项目类型和受益人数表达，可作为项目账号的普通互动基线。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "官方项目"
   },
   {
     "case_id": "C008",
@@ -157,13 +164,14 @@
     "shares": 7,
     "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏12不纳入shares。",
     "reference_value": "可与C001对照，观察同一公益日话题下不同账号基础和内容完整度对应的互动差异。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "官方项目"
   },
   {
     "case_id": "C009",
     "organization": "儿童发展专项基金",
     "platform": "抖音",
-    "title": "从初中到大学，一路看着俊彤成长起来……",
+    "title": "从初中到大学，一路看着小彤成长起来……",
     "source_url": "https://www.douyin.com/video/7132001970868456711",
     "publish_time": "2022-08-15T15:30",
     "collected_at": "2026-11-30T00:00:00",
@@ -175,15 +183,16 @@
     "likes": 176,
     "comments": 10,
     "shares": 10,
-    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏18不纳入shares；不收录受益人更多身份细节。",
+    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏18不纳入shares；不收录受益人更多身份细节。【隐私待确认】原公开标题含受助学生姓名，已按“小x（名字的最后一个字）”格式化名；原文见 source_url；该化名仍可能被交叉识别，未经机构书面确认不得恢复姓名或用于对外稿件。",
     "reference_value": "适合研究纵向成长故事与志愿者记忆如何表达长期陪伴；互动不高，但提供了项目叙事的深度样本。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "官方项目"
   },
   {
     "case_id": "C010",
     "organization": "儿童发展专项基金",
     "platform": "抖音",
-    "title": "还记得第一次见薇薇的时候，她想当一名研究心理学犯罪的人民警察",
+    "title": "还记得第一次见小薇的时候，她想当一名研究心理学犯罪的人民警察",
     "source_url": "https://www.douyin.com/video/7131283681162906917",
     "publish_time": "2022-08-13T17:03",
     "collected_at": "2026-11-30T00:00:00",
@@ -195,9 +204,10 @@
     "likes": 164,
     "comments": 10,
     "shares": 14,
-    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏14不纳入shares；不收录受益人更多身份细节。",
+    "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏14不纳入shares；不收录受益人更多身份细节。【隐私待确认】原公开标题含受助学生姓名，已按“小x（名字的最后一个字）”格式化名；原文见 source_url；该化名仍可能被交叉识别，未经机构书面确认不得恢复姓名或用于对外稿件。",
     "reference_value": "可作为“理想变化＋长期陪伴”的普通样本，用于比较故事型内容与成果汇报型内容的表达差异。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "官方项目"
   },
   {
     "case_id": "C011",
@@ -217,7 +227,8 @@
     "shares": 28,
     "features": "发布账号：儿童发展专项基金（认证项目账号）；收藏10不纳入shares。",
     "reference_value": "可作为项目账号从直接救助转向政策倡导的样本，观察家庭养育压力议题如何借助两会语境传播。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "官方项目"
   },
   {
     "case_id": "C012",
@@ -237,7 +248,8 @@
     "shares": 2,
     "features": "发布账号：中华儿慈会（机构官方认证账号）；收藏无数字，留空；页面标注内容由AI生成。",
     "reference_value": "可用于研究官方账号如何把线下活动拆分为健步走、体验、线上打卡等参与场景；AI生成章节信息需与正文区分。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "官方"
   },
   {
     "case_id": "C013",
@@ -257,7 +269,8 @@
     "shares": null,
     "features": "发布账号：中华儿慈会（机构官方认证账号）；评论显示0；分享无可见数字，留空；收藏无数字；页面标注内容由AI生成。",
     "reference_value": "可作为志愿服务与未成年人保护结合的普通样本，观察官方账号如何用短剧和章节要点降低法律信息理解门槛。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "官方"
   },
   {
     "case_id": "C014",
@@ -277,7 +290,8 @@
     "shares": null,
     "features": "发布账号：中华儿慈会（机构官方认证账号）；评论显示0；分享无可见数字，留空；收藏1不纳入shares。",
     "reference_value": "可作为阅读教育公益活动记录的普通样本，与C015配套观察项目从启动会到诵读活动的传播链条。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "官方"
   },
   {
     "case_id": "C015",
@@ -297,6 +311,7 @@
     "shares": null,
     "features": "发布账号：中华儿慈会（机构官方认证账号）；评论显示0；分享无可见数字，留空；收藏2不纳入shares。",
     "reference_value": "适合研究阅读公益项目的启动叙事、跨界参与和城乡儿童阅读桥梁定位；与C014构成同一项目的连续传播样本。",
-    "data_status": "public"
+    "data_status": "public",
+    "account_type": "官方"
   }
 ]

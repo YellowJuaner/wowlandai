@@ -1,0 +1,10 @@
+{
+  "source": "GY/郭宇_第三周交付/data/posts.csv",
+  "source_sha256": "3bdafac0c4956e1a22215428367dd9f6cabc3820dede35ef17539d0132f0657f",
+  "review_date": "2026-12-07",
+  "received_at": "2026-12-10",
+  "count": 8,
+  "data_status": "public",
+  "model_input_allowed": "unknown",
+  "note": "郭宇公开采集交付；未重新在线采集；Metric仅单时点累计，非24h/7d。"
+}

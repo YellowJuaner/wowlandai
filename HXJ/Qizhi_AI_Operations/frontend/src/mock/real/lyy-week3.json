@@ -1,0 +1,266 @@
+{
+  "source": "LYY/第三周交付",
+  "received_on": "2026-12-11",
+  "mode": "offline_fixture",
+  "online_call": "blocked_pending_authorization",
+  "contract_version": "0.3",
+  "interface_version": "0.1-draft",
+  "candidates": [
+    {
+      "topic_id": "TOPIC_H1_001",
+      "topic_version_or_ref": "ZH-W2-01复核基线（沿用，未改写）",
+      "previous_version_ref": null,
+      "topic_title": "紧急事件中的公益资助：用金额＋物资＋受益对象＋执行进度让公众看懂",
+      "evidence_case_ids": [
+        "C002",
+        "C004",
+        "C005"
+      ],
+      "reference_case_ids": [
+        "C002",
+        "C004",
+        "C005"
+      ],
+      "recommendation_reason": "三条公开案例记录分别覆盖部分公益信息要素（C005 有金额/受益人数/活动场次，C002 有金额/物资/发放进度，C004 有受益人数/用途/事件背景），C005 相对最完整；均为 model_input_allowed=yes 的白名单案例。仅作为待验证选题方向。",
+      "suggested_format": "公益资助信息纪实",
+      "recommended_platforms": [
+        "douyin"
+      ],
+      "validation_metric_refs": [
+        "comments",
+        "shares",
+        "saves",
+        "c1_fact",
+        "c2_trust"
+      ],
+      "validation_metrics": [
+        "24h comments/shares/saves",
+        "评论编码中事实咨询/求证占比"
+      ],
+      "risk": "三条均无 views，不能比较触达；样本内评论绝对数高不等于触达率高；不得把评论数解释为月捐转化",
+      "risks": [
+        "样本内评论绝对数高（C005 评论 7303）不等于触达率，三条均无播放量",
+        "C002 为反例：含明星与明确金额/物资，评论仅 11，说明该组合不是充分条件",
+        "必须把计划/承诺与已执行/已发放分开写"
+      ],
+      "limitations": "证据为 2026-11-30 页面可见值；24h 观察窗口未开始，validation_result 保持 untested；人工复核通过不等于效果验证成功",
+      "review_status": "pending",
+      "validation_result": "untested",
+      "review_required": true,
+      "required_changes": [
+        "事实句改为三条分别覆盖部分要素、C005 相对最完整，不得声称三条都写全四项",
+        "高讨论限定为本次样本内评论数相对较高",
+        "删除内容结构导致高互动的因果暗示并保留 C002 反例",
+        "明确 views 缺失，不能比较触达"
+      ],
+      "data_status_source": "public",
+      "model_input_allowed_check": "全部 evidence_case_ids 均为 yes",
+      "conditional_case_ids": []
+    },
+    {
+      "topic_id": "TOPIC_H2_002_v2",
+      "topic_version_or_ref": "V2 合规新版本（2026-12-11 新建，可追溯）",
+      "previous_version_ref": "TOPIC_H2_002（rejected，保留不覆盖）",
+      "topic_title": "项目成果类内容：关键数字＋一个具体变化，可能提升信息完整度与事实性提问占比（待验证）",
+      "evidence_case_ids": [
+        "C007",
+        "C011",
+        "C014",
+        "C015"
+      ],
+      "reference_case_ids": [
+        "C007",
+        "C011",
+        "C014",
+        "C015"
+      ],
+      "recommendation_reason": "四条案例来自 2 个账号（C007/C011 同一账号，C014/C015 同一账号），记录分别为成果数字、政策倡导、阅读项目，信息完整度各有侧重；该结构在项目账号中存在且可复用。本候选为待验证假设，不以互动高低判断内容优劣。",
+      "suggested_format": "项目成果纪实",
+      "recommended_platforms": [
+        "douyin"
+      ],
+      "validation_metric_refs": [
+        "comments",
+        "shares",
+        "c1_fact"
+      ],
+      "validation_metrics": [
+        "24h comments/shares",
+        "评论中事实性提问计数（仅计数，不推断因果）"
+      ],
+      "risk": "样本仅 2 个账号 6 条内容（本版用 4 条），非独立样本，不能作普遍规律；互动普遍偏低，不能证明提升传播效果",
+      "risks": [
+        "2 个账号非独立样本，不能作普遍规律",
+        "saves 首周未采集，不得写成已验证",
+        "不得把待验证假设写成可信度/可读性提升的确定效果"
+      ],
+      "limitations": "已排除 C009/C010（未获书面确认与化名同意）；机构 P1—P5 书面答复未到；validation_result 保持 untested",
+      "review_status": "pending",
+      "validation_result": "untested",
+      "review_required": true,
+      "required_changes": [
+        "点赞数字由原错误的 4—1911 改为证据集实际的 5—176（4 来自 C013、1911 来自 C008，均不在证据集）",
+        "主张改为信息完整度较高、可能提升事实性提问占比，删除可信度/可读性提升",
+        "明确样本为 2 个账号、6 条内容、非独立样本",
+        "用 C007/C011/C014/C015（去标识化公开事实字段）替代 C009/C010",
+        "saves 首周未采集不得写成已验证，收藏用 saves 记录"
+      ],
+      "excluded_cases": [
+        "C009",
+        "C010"
+      ],
+      "data_status_source": "public",
+      "model_input_allowed_check": "全部 evidence_case_ids 仅作去标识化公开事实字段使用；C009/C010 已排除",
+      "conditional_case_ids": [
+        "C007",
+        "C011",
+        "C014",
+        "C015"
+      ]
+    },
+    {
+      "topic_id": "TOPIC_H3_003",
+      "topic_version_or_ref": "ZH-W2-01复核基线（沿用，待验证方向）",
+      "previous_version_ref": null,
+      "topic_title": "公益日联动：机构账号发主信息＋合作账号分发同一议题（待验证方向）",
+      "evidence_case_ids": [
+        "C001",
+        "C008"
+      ],
+      "reference_case_ids": [
+        "C001",
+        "C008"
+      ],
+      "recommendation_reason": "两条案例同为 2023-09-05 发布、同围绕儿童成长，可观察同一议题在两个账号的发布形态；仅作为待验证方向，不做扩大讨论的结论性表述。",
+      "suggested_format": "公益日议题联动观察",
+      "recommended_platforms": [
+        "douyin"
+      ],
+      "validation_metric_refs": [
+        "c1_fact",
+        "c2_trust",
+        "c3_support",
+        "c4_action",
+        "c5_other"
+      ],
+      "validation_metrics": [
+        "两条内容评论分类计数对比（仅计数，不留原文/昵称）"
+      ],
+      "risk": "两条账号属性不同（第三方 vs 官方项目），不能归因于分发组合；粉丝量校正、跨账号点击、新增关注本周不可获取",
+      "risks": [
+        "本周主试点 GY_CHANNEL_007 为单账号，第二账号条件不成立，顺延",
+        "不比较绝对互动高低，不做粉丝量校正，不归因",
+        "validation_result 保持 untested"
+      ],
+      "limitations": "证据为 2026-11-30 页面可见值；评论 5 类名称口径待内容组确认；不生成正式 brief",
+      "review_status": "pending",
+      "validation_result": "untested",
+      "review_required": true,
+      "required_changes": [
+        "删除扩大讨论的结论性表述，改为可能增加同议题讨论入口、待验证",
+        "不可获取指标标注本周不可获取",
+        "本周仅保留两条内容的评论分类计数对比"
+      ],
+      "data_status_source": "public",
+      "model_input_allowed_check": "全部 evidence_case_ids 均为 yes",
+      "conditional_case_ids": []
+    }
+  ],
+  "documents": {
+    "H04_交接说明_给黄小娟.md": "# H04 交接说明｜选题工作流调用包（李彦颜 → 黄小娟）\n\n- 交接编号：H04｜任务：LYY-W3-02｜日期：2026-12-11（原节点 12-10，逾期 1 天）\n- 版本：workflow_version `0.1-draft`｜interface_version `0.1-draft`｜contract_version `0.3`\n- 接收方：黄小娟（Web 集成与运营报告工作流负责人）\n\n## 1. 交付内容\n\n调用包位于 `LYY/第三周交付/topic_workflow/`（7 个文件）：\n\n| 文件 | 用途 |\n|---|---|\n| README.md | 启动/调用方式、环境、版本、边界 |\n| workflow_design.md | 节点流程、提示词、过滤、校验、错误分支 |\n| workflow_ref.md | 工作流 ID/版本配置说明（ID 待授权，不虚构） |\n| topic_request.json | 脱敏请求样例（含白名单、排除 C009/C010） |\n| topic_response.json | 映射到正式契约的输出样例（3 条候选） |\n| topic_review_candidates.json | H06 候选（同批交张红，含 H2 合规新版本） |\n| test_report.md | 6 类验证记录、调用证据、失败处理、阻塞 |\n\n## 2. 调用协议（H01 统一信封）\n\n- `interface_version: 0.1-draft`、`contract_version: 0.3`、`request_id`、`workflow_kind: TOPIC`、`data_status`、`payload`。\n- 调用方：**Web 服务端**（你的适配层），前端不直连、不暴露密钥。\n- `report_summary` 为可选输入，未提供时工作流独立运行（不与你的 REPORT 工作流循环调用）。\n- 请求/响应字段详见 `workflow_interface.md`；错误码见 `workflow_design.md` §4。\n\n## 3. 你需要做的（联调）\n\n1. 在 Web 适配层按 H01 信封接 TOPIC 工作流；用 `topic_request.json` 做请求模板。\n2. 处理错误码：`PERMISSION_DENIED`（不可重试）、`INVALID_INPUT`、`MISSING_EVIDENCE`、`INVALID_OUTPUT`（限 1 次重试）、`MODEL_UNAVAILABLE`。\n3. 展示时：`target_audience` 是 DTO，不写进正式 Topic CSV；`review_status=pending` 不得在页面显示为已批准。\n4. C009/C010 若出现在任何请求里，输入端拦截；`official_donation_entry=null` 时页面不渲染捐赠链接（张红 H07 要求）。\n\n## 4. 当前状态与阻塞（如实）\n\n- ✅ 离线验证 6/6 通过（结构、授权过滤、无效引用、格式错误、状态不越权、无报告可运行）。\n- ⚠️ **真实在线调用未执行**——Coze 环境授权/workflow_id 未确认，状态 `blocked_pending_authorization`。不把手写 JSON 当真实模型输出。\n- ⚠️ C009/C010 P1—P5 书面答复（郭宇/机构）未到，影响 H2 公开引用；第二账号未定，影响 H3。\n\n## 5. 接口反馈请你回传（H05）\n\n联调后请给我 `contract_feedback.md` 或消息，写明：actual vs expected、字段问题、错误码建议、是否需要新版本——我会据此定协议正式版（当前 0.1-draft）。\n",
+    "H06_交接说明_给张红.md": "# H06 交接说明｜候选选题供人工复核（李彦颜 → 张红）\n\n- 交接编号：H06｜任务：LYY-W3-02｜日期：2026-12-11（节点当日）\n- 文件：`LYY/第三周交付/topic_workflow/topic_review_candidates.json`\n- 接收方：张红（案例授权核实与人工复核负责人）\n\n## 1. 你要复核什么\n\n3 条候选，均按 H01 `field_mapping.md` 和 05 H06 字段整理，全部 `review_status=pending`、`validation_result=untested`：\n\n| topic_id | 版本 | 证据案例 | 复核结论建议 |\n|---|---|---|---|\n| TOPIC_H1_001 | 沿用第二周基线 | C002/C004/C005 | 通过（附必改项）——4 项必改见文件 `required_changes` |\n| TOPIC_H2_002_v2 | **新建合规版本** | C007/C011/C014/C015 | 改写后重提，待复核 |\n| TOPIC_H3_003 | 沿用，待验证方向 | C001/C008 | 通过（仅待验证），本周不生成 brief |\n\n## 2. H2 新版本说明（重点）\n\n- `topic_id=TOPIC_H2_002_v2`，`previous_version_ref=TOPIC_H2_002（rejected，保留不覆盖）`。\n- 已按你 `blocked_topics.md` §4 落实 5 项必改：\n  1. 点赞数字改为证据集实际的 **5—176**（原 4—1911 为引用错误）\n  2. 主张改为\"信息完整度较高，可能提升事实性提问占比\"，删\"可信度/可读性提升\"\n  3. 明确样本为 2 个账号 6 条内容、非独立样本\n  4. 用 C007/C011/C014/C015 替代 C009/C010（去标识化公开事实字段）\n  5. `saves` 首周未采集，不写成已验证\n\n## 3. 授权过滤（已按你 H02 执行）\n\n- 白名单 yes：C001/C002/C004/C005/C008 → 全部候选引用均在此范围。\n- 黑名单 no：C003/C006/C009/C010 → 候选包零引用（已脚本核对）。\n- C009/C010 在输入端拦截，不进模型、不进公开 brief。\n\n## 4. 请你回传（H07 / 复核记录）\n\n- 逐条给通过/待修改/不通过意见，写入 `topic_review.csv`（正式 `review_status` 按 V0.3 由你提交）。\n- 如需修改，请列具名必改项；我不会自行批准或覆盖原 rejected。\n\n## 5. 仍未解除的外部阻塞\n\nC009/C010 P1—P5 书面答复（郭宇/机构）、第二合作账号（影响 H3）——不由我解除，继续在阻塞记录中登记。\n",
+    "topic_workflow/workflow_ref.md": "# topic_workflow｜工作流引用配置（workflow_ref）\n\n- 版本：`0.1-draft`｜2026-12-11\n- 说明：按任务书\"可合法共享的工作流导出或 ID/版本配置说明\"。真实导出文件与工作流 ID 需机构/Coze 环境授权后补，未授权前**不虚构 ID、不提交密钥**。\n\n## 1. 环境\n\n- 目标环境：机构认可的 Coze/扣子环境，或经批准的替代方案。\n- 调用入口：Web 服务端统一调用（黄小娟适配层），前端不直连、不暴露密钥。\n- 不依赖：全网爬取、大模型微调、运营报告工作流。\n\n## 2. 版本与接口对应\n\n| 项 | 值 |\n|---|---|\n| workflow_version | `0.1-draft` |\n| interface_version | `0.1-draft`（见 H01 workflow_interface.md） |\n| contract_version | `0.3`（V0.3 冻结版） |\n| workflow_kind | `TOPIC` |\n| workflow_id | 待授权后填写（当前不虚构） |\n| 共享边界 | ID/版本可在授权范围内共享；密钥、token、内部 URL 不进 Git、不写前端 |\n\n## 3. 配置要点（供重建）\n\n1. 输入节点：`case_refs` + `permitted_cases[]`（含 `model_input_allowed`）+ `project_context_refs` + `target_channel_ids` + 可选 `report_summary`。\n2. 过滤节点：按 H02 `case_use_scope.csv` 四类权限判断；`model_input_allowed=false` 或状态未知 → `PERMISSION_DENIED`，输入端终止。\n3. 分析节点：提示词见 `workflow_design.md` §3。\n4. 校验节点：按 `topic.schema.json` + H01 `field_mapping.md`，检查无禁止案例引用、`review_status=pending`、`validation_result=untested`。\n5. 输出节点：信封见 `workflow_interface.md`；错误码见 `workflow_design.md` §4。\n\n## 4. 授权状态\n\n- 当前：**离线验证完成，真实在线调用待授权**（见 test_report.md）。\n- 待补：机构/Coze 环境审批 → 填 workflow_id → 导出工作流文件（如可合法共享）→ 单独记录真实调用证据。\n- 不得把手写 JSON 或离线 fixture 当作真实模型输出。\n"
+  },
+  "files": [
+    {
+      "name": "H01/contract_index.md",
+      "bytes": 7766,
+      "sha256": "2d46470ae33ddad82b99b0c09607a203abe4b179a87e351a5c62e4f466a25b02"
+    },
+    {
+      "name": "H01/contract_validation.md",
+      "bytes": 4280,
+      "sha256": "0e1daa85019c8d6910f4a4f574f0b98fb546865fb3c6798737b81ada9239deed"
+    },
+    {
+      "name": "H01/examples/report_request_demo.json",
+      "bytes": 717,
+      "sha256": "c5f35fa4b8fdadb6ab7b142ea9ceef3dc1c17c3aa03b2739527ed50a64dfd74b"
+    },
+    {
+      "name": "H01/examples/report_response_demo.json",
+      "bytes": 846,
+      "sha256": "81836e0b18117783bfd71b4e28a582673617d8ee167e63cfb829c03f1ce9e1d5"
+    },
+    {
+      "name": "H01/examples/topic_error_permission_demo.json",
+      "bytes": 439,
+      "sha256": "67b5e30c0237e02d83563165c188dd195308611f1b6924253885f52f2c555702"
+    },
+    {
+      "name": "H01/examples/topic_request_demo.json",
+      "bytes": 478,
+      "sha256": "22be26a8ebdaf877196d9dfdc83e39a01164e161cbf2d6d2a388e22cebfaf1cf"
+    },
+    {
+      "name": "H01/examples/topic_response_demo.json",
+      "bytes": 853,
+      "sha256": "332af03c57165322d2b5bf012f4201c11388da702f67a7b6db780ee4c4d9767e"
+    },
+    {
+      "name": "H01/field_mapping.md",
+      "bytes": 6960,
+      "sha256": "8013be90e3b1f3e46fec2f825932b1cbe647a13ed9e0f8da42194937cf13e8cb"
+    },
+    {
+      "name": "H01/workflow_interface.md",
+      "bytes": 5932,
+      "sha256": "305c29bb06e897169734d8989d448296c8f0d41e0d8fbd52052e7a41360ce4ea"
+    },
+    {
+      "name": "H04_交接说明_给黄小娟.md",
+      "bytes": 2805,
+      "sha256": "314261683010745fdf40030296f510cbd194a895effe91e6e26c98b6ad9f5a5a"
+    },
+    {
+      "name": "H06_交接说明_给张红.md",
+      "bytes": 2190,
+      "sha256": "fca6be50c6cbbb201c7a82ff3d269e264de8e69a504f58baade9e7b2796089b1"
+    },
+    {
+      "name": "topic_workflow/README.md",
+      "bytes": 3263,
+      "sha256": "bc846312a299d24375f268305675824231166df2330111115243afe3d8ca3550"
+    },
+    {
+      "name": "topic_workflow/test_report.md",
+      "bytes": 3175,
+      "sha256": "28ef5b8e5b6087699fa1994b0ef7c56453a162222fa0157203c8819de684c500"
+    },
+    {
+      "name": "topic_workflow/topic_request.json",
+      "bytes": 2592,
+      "sha256": "92a9bbbd990eb603bb8b400f8b42c31d4a828a9e3c7fb21379dc77eb44ca4f6e"
+    },
+    {
+      "name": "topic_workflow/topic_response.json",
+      "bytes": 4111,
+      "sha256": "e764ebeb12a7904bb4a4236c54b4f9bbcced891679f1f61a67b022d47f988c35"
+    },
+    {
+      "name": "topic_workflow/topic_review_candidates.json",
+      "bytes": 8045,
+      "sha256": "77267104b5dce56cd303633047086dba50039a7549e72d98c294655a75eee6eb"
+    },
+    {
+      "name": "topic_workflow/workflow_design.md",
+      "bytes": 4409,
+      "sha256": "f050923ba933178e5cbe42da3d72b18fb601f4a7e8670b53496f6d4bf166c04a"
+    },
+    {
+      "name": "topic_workflow/workflow_ref.md",
+      "bytes": 1973,
+      "sha256": "9cd9527bc0cd175367f931201275b8bf445ef90b60c7bfc6484ef565d7c1a6da"
+    }
+  ]
+}
