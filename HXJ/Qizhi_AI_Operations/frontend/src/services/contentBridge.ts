@@ -9,6 +9,8 @@
  */
 import type { Case, Plan, Topic } from '../types/contract';
 import { CHECKLIST_ITEMS } from './workflow.ts';
+import { assertHandoffBrief } from './zhWeek3.ts';
+import type {PlanReview} from '../types/extension';
 
 export const BRIEF_SCHEMA_VERSION = 'brief-0.1';
 
@@ -58,6 +60,9 @@ export interface ContentDraft {
 }
 
 export function buildBrief(plan: Plan, topic: Topic, cases: Case[], platform: string | null, donationEntry: string | null, now = new Date()): ContentBrief {
+  if (topic.review_status === 'rejected') throw new Error('选题复核未通过，请改写并重新提交审核。');
+  if (topic.data_status !== 'demo' && topic.evidence_case_ids.some(id => ['C009', 'C010'].includes(id))) throw new Error('C009/C010 的机构书面确认尚未取得，暂不能导出创作 brief。');
+  if (topic.data_status !== 'demo' || plan.data_status !== 'demo') assertHandoffBrief(topic.topic_id, topic.evidence_case_ids);
   const byId = new Map(cases.map(c => [c.case_id, c]));
   return {
     schema_version: BRIEF_SCHEMA_VERSION,
@@ -85,6 +90,12 @@ export function buildBrief(plan: Plan, topic: Topic, cases: Case[], platform: st
 
 const KINDS: DraftKind[] = ['video', 'image_text', 'article', 'live_script'];
 
+/** A replacement draft invalidates the previous checklist and approval. */
+export function reviewAfterDraft(review: PlanReview, updatedAt: string): PlanReview {
+  if (!['draft','pending_review','approved'].includes(review.review_state)) throw new Error('该计划已排期、发布或取消，请先按审核流程调整计划状态。');
+  return {...review,review_state:'pending_review',checklist:[],reviewer_role:null,updated_at:updatedAt};
+}
+
 /** 校验创作组交回的草稿 JSON；返回错误列表，空数组表示通过。 */
 export function validateDraft(value: unknown, briefs: Pick<ContentBrief, 'brief_id' | 'plan_id'>[]): string[] {
   const errors: string[] = [];
@@ -105,7 +116,7 @@ export function validateDraft(value: unknown, briefs: Pick<ContentBrief, 'brief_
   if (!['public', 'authorized', 'demo'].includes(d.data_status as string)) errors.push('data_status 应为 public / authorized / demo');
   if (typeof d.asset_url === 'string' && d.asset_url && !/^https?:\/\//.test(d.asset_url)) errors.push('asset_url 应为 http(s) 链接');
   const brief = briefs.find(b => b.brief_id === d.brief_id);
-  if (typeof d.brief_id === 'string' && !brief) errors.push(`brief_id ${d.brief_id} 不对应任何已导出的简报`);
+  if (typeof d.brief_id === 'string' && !brief) errors.push(`brief_id ${d.brief_id} 不对应任何已创建的简报`);
   if (brief && d.plan_id !== brief.plan_id) errors.push('plan_id 与简报不一致');
   return errors;
 }

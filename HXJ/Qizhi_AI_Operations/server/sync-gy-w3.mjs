@@ -1,0 +1,31 @@
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import Ajv from 'ajv/dist/2020.js';
+import {parseCsv,validateImport,IMPORT_SPECS} from '../frontend/src/services/importer.ts';
+const source=new URL('../../../GY/郭宇_第三周交付/',import.meta.url);
+const target=new URL('../frontend/src/mock/real/',import.meta.url);
+const json=name=>JSON.parse(readFileSync(new URL(name,target),'utf8'));
+const save=(name,value)=>writeFileSync(new URL(name,target),JSON.stringify(value,null,2)+'\n');
+const manifest=parseCsv(readFileSync(new URL('source_manifest.csv',source),'utf8'));
+const mh=manifest.shift();
+for(const row of manifest.filter(r=>r[2]?.startsWith('data/')))assert.equal(createHash('sha256').update(readFileSync(new URL(row[mh.indexOf('filename')],source))).digest('hex'),row[mh.indexOf('sha256')],row[2]);
+const rows={};const schemas={channels:'channel',posts:'post',metrics:'metric',plans:'plan'};
+for(const kind of Object.keys(schemas)){
+ const raw=readFileSync(new URL(`data/${kind}.csv`,source),'utf8');
+ const [header,...values]=parseCsv(raw);const spec=IMPORT_SPECS.find(s=>s.key===kind);
+ const refs={channels:new Set((rows.channels??[]).map(c=>c.channel_id)),posts:new Set((rows.posts??[]).map(p=>p.post_id)),topics:new Set(json('topics.json').map(t=>t.topic_id))};
+ const result=validateImport(raw,spec,refs);
+ assert.ok(!result.issues.some(i=>i.level==='error'),JSON.stringify(result.issues));
+ rows[kind]=result.records;
+ const schema=JSON.parse(readFileSync(new URL(`../../../LYY/李彦颜_12.03交付/contracts/schemas/${schemas[kind]}.schema.json`,import.meta.url),'utf8'));
+ const valid=new Ajv({strict:false}).compile(schema);
+ for(const row of rows[kind])assert.ok(valid(row),JSON.stringify(valid.errors));
+ assert.ok(rows[kind].every(r=>r.data_status==='public'));
+}
+assert.equal(rows.channels.length,15);assert.equal(rows.posts.length,8);assert.equal(rows.metrics.length,8);assert.equal(rows.plans.length,0);
+const changesFile=new URL('gy-w3-channel-updates.json',target);
+if(!existsSync(changesFile))save('gy-w3-channel-updates.json',rows.channels.map(after=>({before:json('channels.json').find(c=>c.channel_id===after.channel_id),after})));
+for(const kind of Object.keys(rows))save(`${kind}.json`,rows[kind]);
+for(const kind of ['channels','posts','metrics'])save(`${kind}-source.json`,{source:`GY/郭宇_第三周交付/data/${kind}.csv`,source_sha256:createHash('sha256').update(readFileSync(new URL(`data/${kind}.csv`,source))).digest('hex'),review_date:'2026-12-07',received_at:'2026-12-10',count:rows[kind].length,data_status:'public',model_input_allowed:'unknown',note:'郭宇公开采集交付；未重新在线采集；Metric仅单时点累计，非24h/7d。'});
+console.log('V0.3 validated: 15 channels, 8 posts, 8 metrics, 0 plans; four source hashes match.');
