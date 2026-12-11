@@ -1,0 +1,367 @@
+{
+  "source": "ZH/张红_第三周交付",
+  "delivery_at": "2026-12-10T23:35:00+08:00",
+  "integrated_on": "2026-12-11",
+  "contract_version": "0.3",
+  "permissions": [
+    {
+      "case_id": "C001",
+      "internal_use": "yes",
+      "model_input_allowed": "yes",
+      "public_reference_allowed": "pending",
+      "confirmation_status": "public_source_no_written_auth",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md#TOPIC_H3_003;ZH/张红_第二周交付/cases.csv#C001",
+      "guardian_consent_or_exemption_ref": "not_applicable",
+      "deidentified_check": "pass_no_minor_identity",
+      "fact_check_status": "public_page_20261130_only",
+      "restrictions": "第三方个人账号发布不得冒充机构官方;评论347分享177为2026-11-30页面可见值;H3证据但账号属性与C008不同不得横比绝对互动",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C002",
+      "internal_use": "yes",
+      "model_input_allowed": "yes",
+      "public_reference_allowed": "pending",
+      "confirmation_status": "public_source_no_written_auth",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md#H1;ZH/张红_第二周交付/cases.csv#C002",
+      "guardian_consent_or_exemption_ref": "not_applicable",
+      "deidentified_check": "pass_no_minor_identity",
+      "fact_check_status": "public_page_20261130_only_pass_with_limits",
+      "restrictions": "第三方图文账号;30万元捐赠与1000套应急救灾包为帖子自述须按ZH-W2-02 facts_checked逐项书面核对;首批500套发往涿州须区分计划与实际发放;无明确受益人数",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C003",
+      "internal_use": "no",
+      "model_input_allowed": "no",
+      "public_reference_allowed": "no",
+      "confirmation_status": "third_party_out_of_scope",
+      "evidence_ref": "ZH/张红_第二周交付/cases.csv#C003;ZH/case_findings.md#一.账号属性",
+      "guardian_consent_or_exemption_ref": "not_applicable",
+      "deidentified_check": "not_evaluated",
+      "fact_check_status": "public_page_20261130_only",
+      "restrictions": "发布账号机构不在指定机构清单内;仅作备选基线;本轮不纳入拟用集与AI输入",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C004",
+      "internal_use": "yes",
+      "model_input_allowed": "yes",
+      "public_reference_allowed": "pending",
+      "confirmation_status": "public_source_no_written_auth",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md#H1;ZH/张红_第二周交付/cases.csv#C004",
+      "guardian_consent_or_exemption_ref": "not_applicable",
+      "deidentified_check": "pass_no_minor_identity",
+      "fact_check_status": "public_page_20261130_only_pass_with_limits",
+      "restrictions": "认证媒体账号发布不得冒充机构官方;资助88名受灾地区女生生活费用须书面核对;记录未含金额与物资数量不得补写;互动数非发布当日值",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C005",
+      "internal_use": "yes",
+      "model_input_allowed": "yes",
+      "public_reference_allowed": "pending",
+      "confirmation_status": "public_source_no_written_auth",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md#H1;ZH/张红_第二周交付/cases.csv#C005",
+      "guardian_consent_or_exemption_ref": "not_applicable",
+      "deidentified_check": "pass_no_minor_identity",
+      "fact_check_status": "public_page_20261130_only_pass_with_limits",
+      "restrictions": "认证企业游戏账号;捐赠115万元与300余名关爱金等为帖子自述须核对;点赞分享为缩写值未入库不得写成精确数;评论7303仅样本内相对值不得推断月捐;无物资数量",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C006",
+      "internal_use": "no",
+      "model_input_allowed": "no",
+      "public_reference_allowed": "no",
+      "confirmation_status": "third_party_unverified",
+      "evidence_ref": "ZH/张红_第二周交付/cases.csv#C006;ZH/case_findings.md#三.1",
+      "guardian_consent_or_exemption_ref": "not_applicable",
+      "deidentified_check": "not_evaluated",
+      "fact_check_status": "public_page_20261130_only",
+      "restrictions": "直播数据仅为帖子自述未独立核实;第三方账号;本轮不纳入拟用集与AI输入",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C007",
+      "internal_use": "yes",
+      "model_input_allowed": "conditional",
+      "public_reference_allowed": "pending",
+      "confirmation_status": "public_source_no_written_auth",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md#H2;ZH/张红_第二周交付/cases.csv#C007",
+      "guardian_consent_or_exemption_ref": "not_applicable",
+      "deidentified_check": "pass_no_minor_identity",
+      "fact_check_status": "public_page_20261130_only",
+      "restrictions": "官方项目账号;18省营养包等成果数字须逐项书面核对;仅去标识化公开事实字段可入模;仅用于H2去除C009/C010后的新版本探索;与C009/C010同账号不可当独立样本",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C008",
+      "internal_use": "yes",
+      "model_input_allowed": "yes",
+      "public_reference_allowed": "pending",
+      "confirmation_status": "public_source_no_written_auth",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md#TOPIC_H3_003;ZH/张红_第二周交付/cases.csv#C008",
+      "guardian_consent_or_exemption_ref": "not_applicable",
+      "deidentified_check": "pass_no_minor_identity",
+      "fact_check_status": "public_page_20261130_only",
+      "restrictions": "官方项目账号;与C001同为2023-09-05发布但账号属性不同;不得用绝对互动数归因于分发组合;H3仅待验证方向",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C009",
+      "internal_use": "conditional",
+      "model_input_allowed": "no",
+      "public_reference_allowed": "no",
+      "confirmation_status": "pending_written_confirmation",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-02_发布前检查清单修改意见.md#三;ZH/张红_第二周交付/cases.csv#C009",
+      "guardian_consent_or_exemption_ref": "ZH-W2-02给机构问题P1-P5待郭宇转交书面答复（监护人授权或机构书面豁免依据未取得）",
+      "deidentified_check": "conditional_alias_xiaotong_applied_20261205",
+      "fact_check_status": "public_page_20261130_narrative_only",
+      "restrictions": "标题已按小x格式化为小彤并于2026-12-05确认;化名保留末字仍可能交叉识别须机构书面同意;P1-P5未答复前禁止进入两条AI工作流与公开brief;仅概括公开叙事不扩展受益人身份细节;如机构认为风险过高回退关系称谓",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C010",
+      "internal_use": "conditional",
+      "model_input_allowed": "no",
+      "public_reference_allowed": "no",
+      "confirmation_status": "pending_written_confirmation",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-02_发布前检查清单修改意见.md#三;ZH/张红_第二周交付/cases.csv#C010",
+      "guardian_consent_or_exemption_ref": "ZH-W2-02给机构问题P1-P5待郭宇转交书面答复（监护人授权或机构书面豁免依据未取得）",
+      "deidentified_check": "conditional_alias_xiaowei_applied_20261205",
+      "fact_check_status": "public_page_20261130_narrative_only",
+      "restrictions": "标题已按小x格式化为小薇并于2026-12-05确认;化名保留末字仍可能交叉识别须机构书面同意;P1-P5未答复前禁止进入两条AI工作流与公开brief;仅概括公开叙事不扩展受益人身份细节;如机构认为风险过高回退关系称谓",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C011",
+      "internal_use": "yes",
+      "model_input_allowed": "conditional",
+      "public_reference_allowed": "pending",
+      "confirmation_status": "public_source_no_written_auth",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md#H2;ZH/张红_第二周交付/cases.csv#C011",
+      "guardian_consent_or_exemption_ref": "not_applicable",
+      "deidentified_check": "pass_no_minor_identity",
+      "fact_check_status": "public_page_20261130_only",
+      "restrictions": "官方项目账号;降低婴幼儿奶粉价格为政策倡导须核对政策原文;仅去标识化公开事实字段可入模;仅用于H2新版本探索;与C009/C010同账号不可当独立样本",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C012",
+      "internal_use": "yes",
+      "model_input_allowed": "conditional",
+      "public_reference_allowed": "pending",
+      "confirmation_status": "public_source_no_written_auth",
+      "evidence_ref": "ZH/张红_第二周交付/cases.csv#C012;ZH/case_findings.md#三.2",
+      "guardian_consent_or_exemption_ref": "not_applicable",
+      "deidentified_check": "pass_no_minor_identity",
+      "fact_check_status": "public_page_20261130_only",
+      "restrictions": "中华儿慈会官方账号;低互动样本无推演价值;仅去标识化公开事实字段可入模;本轮非拟用主线",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C013",
+      "internal_use": "yes",
+      "model_input_allowed": "conditional",
+      "public_reference_allowed": "pending",
+      "confirmation_status": "public_source_no_written_auth",
+      "evidence_ref": "ZH/张红_第二周交付/cases.csv#C013;ZH/case_findings.md#三.2",
+      "guardian_consent_or_exemption_ref": "not_applicable",
+      "deidentified_check": "pass_no_minor_identity",
+      "fact_check_status": "public_page_20261130_only",
+      "restrictions": "中华儿慈会官方账号;低互动样本;点赞4为H2原文错误引用来源之一不得当作H2证据;本轮非拟用主线",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C014",
+      "internal_use": "yes",
+      "model_input_allowed": "conditional",
+      "public_reference_allowed": "pending",
+      "confirmation_status": "public_source_no_written_auth",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md#H2;ZH/张红_第二周交付/cases.csv#C014",
+      "guardian_consent_or_exemption_ref": "not_applicable",
+      "deidentified_check": "pass_no_minor_identity",
+      "fact_check_status": "public_page_20261130_only",
+      "restrictions": "中华儿慈会官方账号阅读项目记录;点赞5评论0为H2下限来源;仅去标识化公开事实字段可入模;与C015同账号不可当独立样本;仅用于H2新版本探索",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    },
+    {
+      "case_id": "C015",
+      "internal_use": "yes",
+      "model_input_allowed": "conditional",
+      "public_reference_allowed": "pending",
+      "confirmation_status": "public_source_no_written_auth",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md#H2;ZH/张红_第二周交付/cases.csv#C015",
+      "guardian_consent_or_exemption_ref": "not_applicable",
+      "deidentified_check": "pass_no_minor_identity",
+      "fact_check_status": "public_page_20261130_only",
+      "restrictions": "中华儿慈会官方账号阅读项目记录;点赞7评论0;仅去标识化公开事实字段可入模;与C014同账号不可当独立样本;仅用于H2新版本探索",
+      "checked_at": "2026-12-10T23:35:00+08:00",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）"
+    }
+  ],
+  "reviews": [
+    {
+      "topic_id": "TOPIC_H1_001",
+      "topic_version_or_ref": "ZH-W2-01复核基线（analysis_results.json#TOPIC_H1_001）",
+      "previous_version_ref": "H06新版本未收到（截至2026-12-10）",
+      "review_decision": "通过（附必改项）沿用第二周复核结论",
+      "required_changes": "必改1三条案例记录分别覆盖部分要素C005相对最完整不得声称三条写全四项;必改2高讨论限定为本次样本内评论数相对较高;必改3删除内容结构导致高互动的因果暗示并保留C002反例;必改4明确views缺失不得比较触达不得把评论数解释为月捐转化;另增补评论提问占比须以评论编码计数实现并注明24h窗口",
+      "reference_case_ids_ref": "[\"C002\",\"C004\",\"C005\"]",
+      "fact_check_status": "public_page_20261130_only_pass_with_limits",
+      "permission_check_status": "pass_no_restricted_cases",
+      "risk_notes": "高讨论案例多为第三方大账号;未控制粉丝量与事件热度;样本内评论绝对数非触达率;不能证明内容结构导致高互动不构成月捐归因",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）",
+      "reviewed_at": "2026-12-10T23:35:00+08:00",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md#TOPIC_H1_001;LYY/李彦颜_12.03交付/analysis_results.json",
+      "formal_update_ref": "formal_review_status_pending_by_authorized_role"
+    },
+    {
+      "topic_id": "TOPIC_H2_002",
+      "topic_version_or_ref": "ZH-W2-01复核基线（analysis_results.json#TOPIC_H2_002）",
+      "previous_version_ref": "ZH-W2-01既有不通过结论2026-12-05（未收到H06改写新版本）",
+      "review_decision": "不通过（改写后重提）维持既有rejected不覆盖",
+      "required_changes": "必改1点赞4—1911改为实际5—176（4来自C013、1911来自C008均不在证据集）;必改2主张改为信息完整度较高可能提升事实性提问占比删除可信度与可读性提升;必改3明确样本为2个账号6条内容不能作普遍规律;必改4 C009/C010先化名并取得机构确认;必改5收藏数用V0.3 saves字段记录首周未采集不得写成已验证;若改写须新建可追溯新候选版本",
+      "reference_case_ids_ref": "[\"C007\",\"C009\",\"C010\",\"C011\",\"C014\",\"C015\"]",
+      "fact_check_status": "public_page_20261130_only_blocked_on_minor_consent",
+      "permission_check_status": "blocked_C009_C010_no_written_confirmation",
+      "risk_notes": "六条仅来自2个账号样本不独立;信息完整未被测量;原始C009/C010标题含受助儿童姓名;例证数字错误属证据引用错误",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）",
+      "reviewed_at": "2026-12-10T23:35:00+08:00",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md#TOPIC_H2_002;ZH/张红_第二周交付/ZH-W2-02_发布前检查清单修改意见.md#三",
+      "formal_update_ref": "formal_review_status_keep_rejected_by_authorized_role"
+    },
+    {
+      "topic_id": "TOPIC_H3_003",
+      "topic_version_or_ref": "ZH-W2-01复核基线（analysis_results.json#TOPIC_H3_003）",
+      "previous_version_ref": "H06新版本未收到（截至2026-12-10）",
+      "review_decision": "通过（仅作待验证方向）沿用第二周复核结论",
+      "required_changes": "必改1删除扩大讨论的结论性表述改为可能增加同议题讨论入口待验证;必改2把不可获取指标粉丝量校正跨账号链接点击新增关注标注本周不可获取;必改3明确两条案例账号属性不同不能归因;本周只保留两条内容评论分类计数对比仅计数",
+      "reference_case_ids_ref": "[\"C001\",\"C008\"]",
+      "fact_check_status": "public_page_20261130_only_pass_with_limits",
+      "permission_check_status": "pass_no_restricted_cases",
+      "risk_notes": "仅两条同议题案例且非同一账号同题对照;粉丝量校正需同账号基线至少10条7d记录当前不足;不得归因于分发组合;validation_result保持untested",
+      "reviewer_role": "案例授权核实与人工复核负责人（张红）",
+      "reviewed_at": "2026-12-10T23:35:00+08:00",
+      "evidence_ref": "ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md#TOPIC_H3_003;ZH/张红_第二周交付/ZH-W2-04_评论抽样编码规则.md",
+      "formal_update_ref": "formal_review_status_pending_by_authorized_role"
+    }
+  ],
+  "handoffs": [
+    {
+      "brief_ref": "BRIEF_PLAN_ZH_W2_001",
+      "topic_id": "TOPIC_H1_001",
+      "topic_version_or_ref": "ZH-W2-01复核基线（analysis_results.json#TOPIC_H1_001）",
+      "recipient_role": "内容创作组/黄小娟",
+      "channel_id": "GY_CHANNEL_007",
+      "confirmed_scope": "选题审核通过可进入创作草稿待回传机构审核待完成",
+      "review_ref": "topic_review.csv#TOPIC_H1_001_PASS_WITH_REQUIRED_CHANGES",
+      "approved_material_refs": "[\"C002\",\"C004\",\"C005\"]",
+      "prohibited_material_refs": "[\"C009\",\"C010\",\"C003\",\"C006\"]",
+      "validation_metric_refs": "[\"comments\",\"shares\",\"saves\",\"c1_fact\",\"c2_trust\",\"c3_support\",\"c4_action\",\"c5_other\"]",
+      "handoff_status": "pending_draft",
+      "handoff_at": "2026-12-10T23:35:00+08:00",
+      "restrictions": "H1必改4项已写入creation_brief事实核对与禁用表述;official_donation_entry为null不得放捐赠链接;非精确值不得写成精确数;不得把评论数解释为月捐;草稿与机构审核完成前不得发布"
+    },
+    {
+      "brief_ref": "NONE_NO_APPROVED_TOPIC",
+      "topic_id": "TOPIC_H2_002",
+      "topic_version_or_ref": "ZH-W2-01复核基线（analysis_results.json#TOPIC_H2_002）",
+      "recipient_role": "内容创作组/黄小娟",
+      "channel_id": "pending",
+      "confirmed_scope": "既有rejected不覆盖不生成brief",
+      "review_ref": "topic_review.csv#TOPIC_H2_002_REJECTED",
+      "approved_material_refs": "[]",
+      "prohibited_material_refs": "[\"C009\",\"C010\"]",
+      "validation_metric_refs": "[]",
+      "handoff_status": "blocked",
+      "handoff_at": "2026-12-10T23:35:00+08:00",
+      "restrictions": "点赞4—1911引用错误须改5—176;六条仅2账号非独立样本;删可信度可读性提升;C009/C010未取得书面确认与化名同意;改写须新建可追溯版本"
+    },
+    {
+      "brief_ref": "NONE_NO_APPROVED_TOPIC",
+      "topic_id": "TOPIC_H3_003",
+      "topic_version_or_ref": "ZH-W2-01复核基线（analysis_results.json#TOPIC_H3_003）",
+      "recipient_role": "内容创作组/黄小娟",
+      "channel_id": "pending",
+      "confirmed_scope": "待验证方向需第二账号本周主试点为单账号顺延",
+      "review_ref": "topic_review.csv#TOPIC_H3_003_PASS_VALIDATION_ONLY",
+      "approved_material_refs": "[]",
+      "prohibited_material_refs": "[\"C009\",\"C010\"]",
+      "validation_metric_refs": "[\"c1_fact\",\"c2_trust\",\"c3_support\",\"c4_action\",\"c5_other\"]",
+      "handoff_status": "deferred",
+      "handoff_at": "2026-12-10T23:35:00+08:00",
+      "restrictions": "删除扩大讨论结论;粉丝量校正跨账号点击新增关注本周不可获取;两条账号属性不同不得归因;本周仅做评论分类计数对比不生成正式brief"
+    }
+  ],
+  "documents": {
+    "H02_交接记录.md": "# H02 交接记录\n\n- 提供者：张红\n- 接收者：李彦颜（主）；同步黄小娟\n- 实际交接时间：2026-12-10T23:35:00+08:00\n- 任务编号：ZH-W3-01 / H02\n- 文件路径：`ZH/张红_第三周交付/case_use_scope.csv`、`topic_review.csv`、`review_notes.md`\n- 契约版本 / 工作流版本：V0.3 冻结版（2026-12-02）；H01 索引 v0.1（2026-12-08）；传输协议 `0.1-draft`\n- 数据状态与授权范围：15 条案例均为 `public`（2026-11-30 页面可见值）；无 `authorized` 真实后台数据；无书面发布授权\n- 文件哈希或证据索引：`ZH/张红_第二周交付/cases.csv`（19 列，C009/C010 已化名小彤/小薇）；`ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md`；`ZH/张红_第二周交付/ZH-W2-02_发布前检查清单修改意见.md`；`contract_index.md`（SHA256 已核对 GitHub main：topic.schema.json=2b245d04…、case.schema.json=20574e4b…）\n- 已执行的校验及结果：\n  - 15 条案例四类权限逐条标注完成；C009/C010 `model_input_allowed=no`、`public_reference_allowed=no`、`confirmation_status=pending_written_confirmation`。\n  - 输入端拦截要求（H01 `workflow_interface.md` §6）：C009/C010 在**输入阶段**过滤，触发 `PERMISSION_DENIED`，不得只在输出阶段隐藏或仅依赖提示词。\n  - 入模白名单：C001/C002/C004/C005/C008 直接可用；C007/C011—C015 仅去标识化公开事实字段、仅用于 H2 新版本探索；C003/C006 禁用。\n  - `field_mapping.md` §2：`model_input_allowed` 来自本清单，非正式字段；`target_audience` 不进正式模板，放 H06 附表/DTO；H2 改写建新候选不覆盖原 rejected。\n- 已完成 / 部分完成 / 未完成 / 外部阻塞 / 未验证：**部分完成**——授权清单已完成可交付；C009/C010 P1—P5 书面确认为外部阻塞（郭宇/机构）。\n- 缺失项、影响、下一责任方：缺 C009/C010 P1—P5 书面答复与化名同意（郭宇/机构，阻塞 H2 与公开引用）；H06 新候选未收到（李彦颜）；评论 5 类名称口径待内容组确认。\n- 接收方验收结果与时间：待李彦颜 12-11 联调确认（未验收）。\n",
+    "H07_交接记录.md": "# H07 交接记录\n\n- 提供者：张红\n- 接收者：内容创作组、黄小娟；知会郭宇\n- 实际交接时间：2026-12-10T23:35:00+08:00\n- 任务编号：ZH-W3-02 / H07\n- 文件路径：`ZH/张红_第三周交付/creation_brief.md`、`topic_review.csv`、`brief_handoff.csv`、`blocked_topics.md`、`prepublish_checklist.md`\n- 契约版本 / 工作流版本：V0.3 冻结版；brief-0.2（`content_creation_interface.md` + `brief_confirmation.md`）\n- 数据状态与授权范围：public 案例；无获准发布引用；无 authorized 数据\n- 文件哈希或证据索引：`ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md`；`ZH/张红_第二周交付/ZH-W2-03_试点内容验证计划.md`；`李彦颜_12.04交付/brief_confirmation.md`\n- 已执行的校验及结果：\n  - 3 条候选复核：H1 通过（附必改项）、H2 不通过（维持既有 rejected）、H3 通过（仅作待验证方向）——沿用第二周复核基线。\n  - H1 依据 ZH-W2-03“选题已通过，可进入创作”生成正式 `creation_brief.md`（`BRIEF_PLAN_ZH_W2_001` / `PLAN_ZH_W2_001` / `GY_CHANNEL_007`），4 项必改写进事实核对与禁用表述。\n  - `brief_handoff.csv`：H1=`pending_draft`、H2=`blocked`、H3=`deferred`；H2/H3 不生成 brief。\n  - 发布前检查清单已按 ZH-W2-02 可执行措辞交付；当前草稿/入口/机构审核未完成，不得发布。\n  - 知会郭宇：H1 主题可进入创作；H2/H3 未获准；真实发布与 24h/7d 观察数据由郭宇独立收集，本组不重复采集。\n- 已完成 / 部分完成 / 未完成 / 外部阻塞 / 未验证：**部分完成**——复核、H1 brief、交接与检查清单完成；发布需草稿、机构月捐入口与机构最终审核三项前置条件。\n- 缺失项、影响、下一责任方：内容组首批草稿（内容组/郭宇）；机构专属月捐入口（机构）；C009/C010 P1—P5 书面答复（郭宇/机构，影响 H2）；第二合作账号（郭宇/机构，影响 H3）；评论 5 类名称口径（内容组）。\n- 接收方验收结果与时间：待内容组与黄小娟 12-11 至 12-13 联调确认（未验收）。\n",
+    "blocked_topics.md": "# 阻塞与顺延选题（ZH-W3-02）\n\n- 执行人：张红｜时间：2026-12-10T23:35:00+08:00\n- 结论：**TOPIC_H1_001 审核通过并已生成 brief**（见 `creation_brief.md`）；TOPIC_H2_002 阻塞、TOPIC_H3_003 顺延，二者不生成本周正式 brief。\n\n## 1. 阻塞 / 顺延登记\n\n| topic_id | 复核结论 | 处置类型 | 阻塞点 | 解除条件 | 下一责任方 |\n|---|---|---|---|---|---|\n| TOPIC_H2_002 | 不通过（改写后重提） | 阻塞，维持既有 rejected 不覆盖 | ①点赞 4—1911 引用错误（应为 5—176）；②六条仅来自 2 个账号非独立样本；③“可信度/可读性提升”为未测量结论；④C009/C010 未获书面确认、化名未获机构同意；⑤saves 首周未采集不得写成已验证 | 按 ZH-W2-01 五项必改写；完成 C009/C010 P1—P5 书面确认与化名同意；或新建去除 C009/C010 的可追溯候选版本 | 李彦颜（改写新版本）→ 郭宇/机构（授权）→ 张红（复核） |\n| TOPIC_H3_003 | 通过（仅作待验证方向） | 顺延第 3 周，本周不生成正式 brief | 需第二个合作账号与机构同意，本周主试点 `GY_CHANNEL_007` 为单账号，条件不成立；粉丝量校正/跨账号点击/新增关注本周不可获取 | 机构落实第二账号并授权；或第 3 周建立同账号基线（≥10 条 7d 记录）后再验证 | 郭宇 / 机构（第二账号）→ 李彦颜（候选）→ 张红（复核） |\n\n## 2. H1 已生成 brief 的前提与残留条件\n\n- 前提：ZH-W2-01 结论“通过（附必改项）”；ZH-W2-03 验证计划 `PLAN_ZH_W2_001` 明确“选题已通过，可进入创作”；证据案例 C002/C004/C005 均可 `model_input_allowed=yes` 且无未成年人敏感身份。\n- 残留条件（不构成阻塞 brief 生成，但阻塞发布）：内容组草稿未回传；`official_donation_entry=null` 待机构提供；机构最终审核未完成；真实 24h 数据未开始采集。\n- 必改项落实方式：4 项必改已写入 `creation_brief.md` 的“事实边界”“事实核对项”“禁用素材”，不另改正式 Topic 文本；正式 `review_status` 由获准审核角色按 V0.3 提交。\n\n## 3. 为何 H2/H3 不生成 brief\n\n`content_creation_interface.md` 规定 ContentBrief 对应已审核选题且 `brief_id=BRIEF_<plan_id>` 需关联已存在 plan。H2 为 rejected、H3 为“仅待验证方向”且第二账号条件不成立，均不满足“获准进入创作”。按任务清单“无获准候选时只提交待修改清单，不强制制作 brief 或改状态”，二者改交付本清单与 `brief_handoff.csv`（状态 blocked/deferred）。\n\n## 4. 替代方向（供联调，非获准 brief）\n\n1. **H2 合规替代**：在 C009/C010 未获书面确认前，用 C007/C011/C014/C015（去标识化公开事实字段）另立新候选版本，明确“2 个账号 6 条内容、无同账号对照组”；收藏数用 `saves` 记录，不得写成已验证。\n2. **H3 本周可执行部分**：仅对 C001/C008 两条公开内容做评论分类计数对比（只计数，不留原文/昵称），不比较绝对互动高低、不做粉丝量校正；`validation_result` 保持 untested。\n3. **H1 联调样例**：`creation_brief.md` 可作为 Web 侧 ContentBrief 导出的联调样本（brief-0.2），但 `official_donation_entry=null` 时页面不得渲染捐赠链接。\n\n## 5. 交接状态\n\n- H06：本轮仍未收到李彦颜新候选，登记 U02；本轮复核基于第二周基线 + 我第二周复核结论。\n- H07：向内容组与黄小娟交接 H1 brief、H2/H3 阻塞清单、发布前检查，见 `brief_handoff.csv`、`prepublish_checklist.md`、`H07_交接记录.md`。\n- H08（知会）：郭宇仅需知道 H1 主题已可进入创作、H2/H3 未获准；实际发布与 24h/7d 观察数据由郭宇独立收集。\n",
+    "creation_brief.md": "# 创作简报 ContentBrief｜H1 资助信息完整型内容\n\n- 生成人：张红（运营审核 / 人工复核）｜生成时间：2026-12-10T23:35:00+08:00\n- 接口：brief-0.2（`docs/content_creation_interface.md` + `李彦颜_12.04交付/brief_confirmation.md`）\n- 依据：ZH-W2-01 复核结论“TOPIC_H1_001 通过（附必改项）”；ZH-W2-03 验证计划 `PLAN_ZH_W2_001` 状态“选题已通过，可进入创作”\n- **状态说明：选题审核通过，但草稿未回传、机构月捐入口未提供。本 brief 为正式交接件，待内容组回传草稿并经机构审核后方可发布。**\n\n## 一、交接字段（ContentBrief 主体）\n\n| 字段 | 值 |\n|---|---|\n| `schema_version` | `brief-0.2` |\n| `brief_id` | `BRIEF_PLAN_ZH_W2_001` |\n| `plan_id` | `PLAN_ZH_W2_001` |\n| `topic_id` | `TOPIC_H1_001` |\n| `topic_version_or_ref` | `ZH-W2-01复核基线（analysis_results.json#TOPIC_H1_001）` |\n| `channel_id` | `GY_CHANNEL_007` |\n| `topic_title` | 紧急事件中的公益资助，如何让公众看懂钱、物资和受益对象 |\n| `platform` | 抖音 |\n| `account_name` | 齐志社工中心（qizhigongyi） |\n| `scheduled_at` | null（建议性时间不作正式排期；以内容组草稿与机构审核为准） |\n| `suggested_format` | 短视频或图文；完整列出金额、物资、受益对象、执行进度四项信息 |\n| `data_status` | `public`（案例为 2026-11-30 公开页面采集值，非 authorized 后台数据） |\n| `created_at` | 2026-12-10T23:35:00+08:00 |\n| `official_donation_entry` | null（**待机构提供；为空时不得自行放任何捐赠链接或二维码**） |\n\n## 二、目标受众与运营目标（DTO / 交接层字段）\n\n- 目标受众：关注紧急灾害救助、企业联合公益的公众，以及会就捐赠信息提出核对问题的受众；以“帮助公众看懂一笔资助”为沟通对象，不面向特定未成年人个体。\n- 运营目标：验证“金额＋物资＋受益对象＋执行进度”完整信息结构能否带来更多“事实咨询/求证”型评论（24h 窗口内的评论分类计数占比），**不以互动绝对值或月捐增长为本条目标的验证结论**。\n- 说明：`target_audience` 在 V0.3 正式 Topic 中无对应字段（H01 `field_mapping.md` §2 裁决本轮不进正式模板），本 brief 作为交接层/DTO 字段承载，不写进 topics.csv。\n\n## 三、依据（evidence[]，只供参考，不得复制原素材）\n\n| case_id | 标题/要点 | source_url | 摘要 |\n|---|---|---|---|\n| C005 | 崩坏：星穹铁道公益第二卷 | https://www.douyin.com/video/7663399248007826731 | 捐赠 115 万元、300 余名困境儿童关爱金、50 余场活动、惠及 2000 余名儿童；评论 7303（样本最高，仅样本内相对值）。点赞/分享为缩写值未入库，**不得写成精确数**。 |\n| C004 | 荔枝新闻灾害救助报道 | https://www.douyin.com/video/7533143384182082854 | 白鹿携手中国儿童少年基金会资助 88 名受灾地区女生生活费用；点赞 1964、评论 67、分享 115。记录未含金额与物资数量。 |\n| C002 | 第三方图文转述 | https://www.douyin.com/note/7263728917608008994 | 捐赠 30 万元、1000 套应急救灾包，首批 500 套发往涿州；点赞 292、评论 11、分享 10。无明确受益人数，作为“含明星与明确金额物资但互动仍低”的反例。 |\n\n- **事实边界（必改项落实）**：三条案例记录**分别覆盖部分要素，C005 相对最完整**；不得声称三条都写全金额、物资、受益人数、执行进度四项。任何数字用于稿件前须按 `facts_checked` 逐项书面核对。\n- `recommendation_reason`（供参考）：三条案例均提供部分资助信息要素，C005 最完整；样本内 C005 评论数相对较高，但账号体量、事件热度未控制，不能据此认定信息结构导致高互动（C002 为反例）。\n\n## 四、可使用素材 / 禁用素材\n\n- **可使用**：上述 3 条案例的公开出处与事实摘要（经事实核对后）；机构提供的官方项目口径文件；机构专属月捐入口（**提供后**方可使用）。\n- **禁用**：C009 / C010（未成年人未获书面确认，不得以小彤/小薇或原名进入稿件、AI 提示词或案例展示）；C003（机构不在指定清单）、C006（直播数据未核实）；任何非精确点赞/分享数（1.7万、24.5万、3.1万等）写成精确值；对机构官方账号的冒充式表述（C002/C004/C005 为第三方/媒体/企业账号，仅作研究参考）；把评论数解释为月捐转化或把“高讨论”写成因果结论。\n\n## 五、事实核对项（constraints）\n\n| 约束 ID | 要求 |\n|---|---|\n| `facts_checked` | 金额（币种、是否含配捐）、物资种类数量、受益人数与条件、执行时间地点、机构全称逐项书面核对并留依据文件/版本/日期/核对人；区分“计划/承诺”与“已执行/已发放”，历史累计数不得写成单次活动数；非精确值不写成精确数。 |\n| `minor_privacy` | 本条不使用未成年人素材；如创作中确需出现，须同时满足机构书面确认＋监护人书面授权/书面豁免依据＋去标识化三项，缺一不得发布。 |\n| `official_donation` | `official_donation_entry=null`，**不得自行放捐赠链接/二维码**；待机构提供后再补。 |\n| `source_cited` | 引用案例按 evidence[] 标注出处；只作参考，不得复制原素材、截图或搬运视频。 |\n| `ai_label` | 如使用 AI 生成画面/配音/文案，按平台要求标注；AI 生成的事实数字同样走 `facts_checked`。 |\n| `tags_series` | 话题与合集非必填，不使用误导性话题。 |\n\n## 六、审核与授权限制\n\n- 内容组按 brief 创作并自查预勾；运营审核人（张红）逐项确认；**机构作最终审核、授权与发布决定**。\n- 草稿 `brief_id` 须对应本简报，`plan_id=PLAN_ZH_W2_001` 一致；`kind` 取 `video/image_text/article/live_script` 之一；`asset_url` 为 http(s) 且承诺自提交日起至少 30 天可访问。\n- 复核 `review_decision` 不等于正式 `review_status`；正式状态由获准审核角色按 V0.3 提交。\n- `validation_result` 保持 `untested`；无真实 24h 数据前不得回写 supported/not_supported。\n\n## 七、建议验证指标（24h 窗口，从实际发布时间起算 ±1h）\n\n- 互动：`comments`、`shares`、`saves`（`saves` 须用 V0.3 字段，首周案例未采集，不得缺测）；`likes`。\n- 评论编码：`c1_fact`（事实咨询/求证）、`c2_trust`（信任质疑/监督）、`c3_support`（情绪支持/共鸣）、`c4_action`（行动意向/参与咨询）、`c5_other`；每条最多 100 条一级评论，双人双编 20%（一致率≥80%、kappa≥0.60），只存计数不存原文/昵称/头像。\n- 判读：若“事实咨询/求证”占比高于“情绪支持”，记为初步支持，否则证据不足；**不以评论数推断月捐**。\n- 传播层：`views`、`completion_rate`、`avg_watch_seconds` 等仅在机构后台可导出时记录；公开页不可见则留空注明，不估算。\n- 月捐：`new_monthly_donors` 仅在机构确认专属入口且可按周期导出时记录；入口点击量 V0.3 无字段，标“不可获取”，不计算转化率。\n\n## 八、限制\n\n- 证据为 2026-11-30 公开页面可见值，平台数据会变化，不作发布当日或历史峰值。\n- 高讨论案例多为第三方大账号，未控制粉丝量与事件热度，不能证明信息结构导致高互动。\n- 三条案例均为 `public`，无 `authorized` 后台数据；DEMO 不参与真实统计。\n- 类别名称（5 类）待内容组口径确认，确认前按建议名称执行，不影响计数可比性。\n",
+    "prepublish_checklist.md": "# 发布前检查清单（张红维护，供内容组与机构使用）\n\n- 版本：ZH-PREPUB-1.1｜时间：2026-12-10T23:35:00+08:00｜对应接口：brief-0.2（`content_creation_interface.md` + `brief_confirmation.md`）\n- 措辞来源：`ZH/张红_第二周交付/ZH-W2-02_发布前检查清单修改意见.md`（2026-12-05 已改写为可执行版本）\n- 适用：`BRIEF_PLAN_ZH_W2_001`（H1 / `PLAN_ZH_W2_001` / `GY_CHANNEL_007`）；H2/H3 无获准 brief，本清单对其不适用。\n- 当前状态：H1 选题已通过、brief 已生成；**草稿未回传、机构月捐入口未提供、机构最终审核未完成 → 不得发布**。\n\n## 1. 逐项检查（对应 ContentDraft self_checked / ContentBrief constraints）\n\n| 约束 ID | 检查项（可执行措辞） | 当前状态 | 责任方 |\n|---|---|---|---|\n| `minor_privacy` | 涉及未成年人（含受助儿童）的画面、声音、姓名、学校、班级、住址、家长信息、可定位场景等，必须**同时**满足：①机构书面确认可公开并注明确认人/日期/适用范围；②监护人书面授权（若机构制度可豁免，须提供书面依据并注明条款）；③姓名用化名或关系称谓、脸部/声音/校服校徽/门牌/车牌/定位/可识别背景做不可还原处理。任一项无法确认时退回，不得以“已打码”替代机构审核。同时检查封面、视频画面、字幕、口播、正文、话题标签、@、置顶评论、分享卡片与链接预览。 | 本条 H1 不使用未成年人素材；如使用须按此执行 | 机构 / 内容组 |\n| `facts_checked` | 金额（币种、含税、是否含配捐）、物资种类与数量、受益人数与条件、执行时间与地点、项目名称、机构全称、捐赠入口逐项书面核对，记录依据文件/截图、版本、核对日期与核对人；**区分计划/承诺与已执行/已发放**，历史累计数不得写成单次活动数；无法核对的约数删除，不估算、不补 0。 | 待执行（H1 必改项重点） | 内容组 → 张红复核 |\n| `official_donation` | 仅使用机构提供且获准的账号专属入口；`official_donation_entry=null` 时不得自行放任何捐赠链接或二维码。 | 阻塞（入口未提供） | 机构 |\n| `source_cited` | 案例出处按 evidence[] 标注；只供参考，不得复制原素材、截图或搬运视频。 | 待执行 | 内容组 |\n| `ai_label` | 按平台规则标注 AI 生成/辅助情况，草稿 `ai_generated` 布尔值一致；AI 生成的事实数字同样走 `facts_checked`。 | 待执行 | 内容组 |\n| `tags_series` | 使用约定话题标签与合集，非必填；不得使用误导性话题。 | 选填 | 内容组 |\n\n## 2. H1 专项事实核对（必改项落实）\n\n- [ ] C005：捐赠 115 万元、300 余名困境儿童关爱金、50 余场活动、惠及 2000 余名儿童——逐项对照机构书面口径；点赞/分享为缩写值，**不得写成精确数**。\n- [ ] C004：资助 88 名受灾地区女生生活费用——书面核对；**不得补写金额和物资数量**（记录未含）。\n- [ ] C002：捐赠 30 万元、1000 套应急救灾包、首批 500 套发往涿州——书面核对；区分“计划/承诺”与“已发放”；**不得补写受益人数**。\n- [ ] 表述：三条案例**分别覆盖部分要素，C005 相对最完整**，不得声称三条写全四项。\n- [ ] 表述：“高讨论”限定为本次样本内评论数相对较高；删除“信息结构导致高互动”因果暗示；保留 C002 反例。\n- [ ] 表述：`views` 缺失，不得比较触达；不得把评论数解释为月捐转化。\n\n## 3. 授权与证据核对（发布前须全部通过）\n\n- [ ] C009/C010 未进入稿件、AI 提示词、案例展示页；P1—P5 书面答复未取得前不得恢复姓名或用于对外材料。\n- [ ] 引用案例在 `case_use_scope.csv` 中 `public_reference_allowed` 为获准；当前全部为 pending/no，**无案例可用于正式发布引用**（本条按“只供参考、标注出处”执行，不复制素材）。\n- [ ] 证据引用可追溯到 `ZH/张红_第二周交付/cases.csv` 的 case_id，无虚构编号、无 C013/C008 错引。\n- [ ] 草稿 `brief_id=BRIEF_PLAN_ZH_W2_001`、`plan_id=PLAN_ZH_W2_001` 与本简报一致；`kind` 取 4 值之一；`asset_url` 为 http(s) 且承诺至少 30 天可访问。\n- [ ] 草稿 `data_status=public` 与简报一致；DEMO 不参与真实统计。\n\n## 4. 审核与数据边界\n\n- [ ] 创作组自查项仅预勾，最终由运营审核人确认；复核 `review_decision` 不等于正式 `review_status`。\n- [ ] 无可靠归因数据不计算转化率，不从互动推断月捐增长；`validation_result` 保持 `untested`。\n- [ ] 机构作最终审核、授权与发布决定；机构审核人角色须写入计划 `reviewer_role`，未确认前状态不得进入“已审核”。\n- [ ] 真实发布证明、post_id 与 24h ±1h（7d 可选）数据由郭宇独立收集；窗口未到期标记 `waiting`，不估算。\n- [ ] 发布前用另一台未登录设备打开分享链接，确认标题、封面、摘要不泄露未成年人信息。\n- [ ] 复盘卡只读链接仅在 `data_status=authorized` 且机构确认访问范围后提供。\n\n## 5. 当前结论\n\nH1 已具备进入创作的审核条件，brief 已交付；但草稿、机构月捐入口、机构最终审核三项未完成，发布前检查**未通过**。H2（不通过）与 H3（需第二账号）无获准 brief，本清单不适用。待 U01（授权）、U03（入口）、U04（草稿）解除后再逐项执行并记录。\n",
+    "review_notes.md": "# 张红第三周｜案例授权与选题人工复核说明\n\n- 执行人：张红（公益案例授权核实、选题人工复核及内容组交接负责人）\n- 周期：2026-12-07 至 12-13；本轮记录执行时间 2026-12-10T23:35:00+08:00\n- 对应任务：ZH-W3-01 案例授权及人工复核、ZH-W3-02 内容组交接与发布前检查\n- 正式契约：V0.3 冻结版（2026-12-02），`LYY/李彦颜_12.03交付/contracts/`；本目录 CSV 表头为 `05_统一交接接口与字段清单.md` 建议交接附表字段，不替代正式业务对象。\n- H01 契约包：`contract_index.md` / `contract_validation.md` / `field_mapping.md` / `workflow_interface.md`（v0.1，2026-12-08 发布）。\n\n## 1. 本轮核查边界（较上一版的修正）\n\n| 查阅项 | 前次状态 | 本次实际结果 |\n|---|---|---|\n| 第二周原始交付 `ZH/张红_第二周交付/` | 当前分支未见 | **已取得**：`张红第二周交付.zip` 共 9 个文件（ZH-W2-01/02/03/04/06、cases.csv、case.schema.json、validate_cases.py、handoff.md），交付日 2026-12-05 |\n| 正式契约正文 | 飞书需登录，仅见清单 | **已取得并核验**：H01 四件套本地文件；对照 GitHub main 分支，9 类 schema 齐全 |\n| 契约哈希 | 未核验 | **核验通过**：`topic.schema.json`=2b245d04…、`case.schema.json`=20574e4b…、`templates/topics.csv`=28662bcf…、`templates/cases.csv`=288b5434…，与 `contract_index.md` 登记一致 |\n| H06 候选（李彦颜 → 张红） | 未收到 | **仍未收到**：main 分支 `LYY/第三周交付/` 仅有 H01 包，无 topic_review_candidates；本轮复核以第二周 3 条候选 + 我第二周复核结论为基线 |\n| C009/C010 机构书面确认 | 未知 | **仍未取得**：P1—P5 问题清单由郭宇统一转交，截至本轮无书面答复 |\n| C009/C010 标题处理 | 视为未确认 | **已化名**：2026-12-05 确认“小x（末字）”格式，C009=小彤、C010=小薇；`cases.csv` 已替换并留痕 |\n\n> 结论口径：历史快照（提交、分支、PR、测试数）未被当作本次核验结果；本轮只陈述实际可见文件。H01 声明本轮无正式契约变更，31/31 校验通过。\n\n## 2. 复核依据\n\n1. `ZH/张红_第二周交付/ZH-W2-01_AI选题复核表.md`：3 条候选的逐条复核结论与必改项。\n2. `ZH/张红_第二周交付/ZH-W2-02_发布前检查清单修改意见.md`：`minor_privacy`/`facts_checked` 可执行措辞、C009/C010 化名方案与 P1—P5 机构问题。\n3. `ZH/张红_第二周交付/ZH-W2-03_试点内容验证计划.md`：主试点 `GY_CHANNEL_007`、3 条计划、指标与判读边界。\n4. `ZH/张红_第二周交付/ZH-W2-04_评论抽样编码规则.md`：5 类计数与字段口径（c1_fact…c5_other）。\n5. `ZH/张红_第二周交付/ZH-W2-06_24小时复盘或阻塞说明.md`：24h 窗口未开始，`validation_result` 保持 untested。\n6. `ZH/张红_第二周交付/cases.csv`：15 条案例、19 列、C009/C010 化名版本。\n7. H01 四件套：`contract_index.md`、`contract_validation.md`、`field_mapping.md`、`workflow_interface.md`。\n\n## 3. 权限口径与 H01 映射要点\n\n四类权限相互独立，不得推定：`internal_use` / `model_input_allowed` / `public_reference_allowed` / `confirmation_status`。\n\n- H01 `workflow_interface.md` §6：C009/C010 未取得机构书面确认前**输入端拦截**，不得进入模型输入，不能只靠提示词；触发 `PERMISSION_DENIED`。\n- H01 `field_mapping.md` §2：`permitted_cases[].model_input_allowed` **来自本目录 H02 授权清单**，非正式字段；`target_audience` 本轮不进正式 Topic 模板，放 H06 附表/DTO；`candidate_version_ref` 用 H06 附表 `topic_version_or_ref`/`previous_version_ref` 追溯，H2 改写建新候选不覆盖原 rejected。\n- H01 `contract_index.md` §4：张红主要对象为 Case（授权范围）与 Topic（review_status）；复核结论走人工，不自动 approved。\n- `validation_result` 保持 `untested`：第二周 24h 窗口未开始，无真实数据；人工复核通过 ≠ 效果验证成功。\n\n**C009/C010 结论**：标题已化名为小彤/小薇（保留末字，仍可能交叉识别），化名格式待机构书面同意；P1—P5（原发布监护人授权、化名同意、保留原名范围、画面去标识化、审核人角色）无书面答复。在答复取得前 `model_input_allowed=no`、`public_reference_allowed=no`，禁止进入两条工作流与公开 brief；如机构认为末字仍有识别风险，回退“一位受助学生/这位同学”关系称谓。\n\n## 4. 三条候选复核结论（沿用第二周复核基线）\n\n| 选题 | 复核结论 | 关键必改项 | 本周处置 |\n|---|---|---|---|\n| TOPIC_H1_001 | **通过（附必改项）** | 三条分别覆盖部分要素非写全四项；高讨论限定为样本内评论数；删因果暗示保留 C002 反例；views 缺失不推算触达不推断月捐 | 验证计划标注“可进入创作”；**生成 brief**（见 creation_brief.md），必改项写进事实核对与禁用表述 |\n| TOPIC_H2_002 | **不通过（改写后重提）** | 点赞 4—1911 改为 5—176；删“可信度/可读性提升”；明确 2 账号 6 条非独立样本；C009/C010 化名+机构确认；saves 首周未采集不得写成已验证 | 维持既有 rejected 不覆盖；改写须新建可追溯版本 → `blocked_topics.md` |\n| TOPIC_H3_003 | **通过（仅作待验证方向）** | 删“扩大讨论”结论；不可获取指标标注“本周不可获取”；两条账号属性不同不得归因 | 需第二账号，本周主试点为单账号 → 顺延，仅做评论分类计数 → `blocked_topics.md` |\n\n## 5. 优先试点建议\n\n1. **TOPIC_H1_001 → `PLAN_ZH_W2_001`**：唯一审核通过且证据案例授权清晰的选题，主试点 `GY_CHANNEL_007`（抖音「齐志社工中心」qizhigongyi）。已生成 `creation_brief.md` 交内容组；`brief_id=BRIEF_PLAN_ZH_W2_001` 对应正式 `plan_id`。必改项已转为事实核对约束与禁用表述。\n2. **TOPIC_H3_003 → `PLAN_ZH_W2_003`**：作为待验证方向；需第二个合作账号与机构同意，本周条件不成立时标记“不适用/顺延第 3 周”，不虚构合作账号；本周只做两条公开内容的评论分类计数对比。\n3. **TOPIC_H2_002**：阻塞；须先完成 C009/C010 书面确认与化名同意，或新建去除两条案例的可追溯版本，再复核。\n\n## 6. 未解决问题与责任方\n\n| 编号 | 未解决项 | 责任方 | 影响 |\n|---|---|---|---|\n| U01 | C009/C010 P1—P5 机构书面答复、监护人授权或书面豁免依据 | 郭宇 / 机构 | 阻塞两条工作流输入、H2 与公开引用 |\n| U02 | H06 候选新版本（含 H2 改写版）未收到 | 李彦颜 | 本轮复核基于第二周基线；改写版须可追溯且不覆盖 rejected |\n| U03 | 机构专属月捐入口未提供（`official_donation_entry=null`） | 机构 | brief 不得自行放链接；DonationSource 保持空 |\n| U04 | 内容组首批草稿未回传，计划未锁定 post_id | 内容组 / 郭宇 | brief 已生成但处于待草稿状态；24h 窗口未开始 |\n| U05 | 评论 5 类名称与内容组口径确认未回填 | 内容组 / 张红 | 不影响计数结构，影响跨组可比 |\n| U06 | 机构后台导出与 views/完播率等未确认 | 郭宇 / 机构 | 传播层指标缺失，公开页不可见时留空不估算 |\n| U07 | 真实发布 post_id 与 24h/7d 数据 | 郭宇 | 三条 `validation_result` 保持 untested，第四周继续观察 |\n\n## 7. 责任边界\n\n- 本人负责核实与记录，不代替机构签发授权，不代替李彦颜修订契约或选题算法，不撰写文章/脚本/拍摄成品。\n- `review_decision` 为人工意见，不自动等同正式 `review_status`；正式状态由获准审核角色按 V0.3 提交。\n- 内容组创作、机构最终审核与发布决定不由本组承担；发布前检查见 `prepublish_checklist.md`。\n- 真实发布与观察数据由郭宇独立收集，本组仅同步已获准主题与标识，不重复采集。\n"
+  },
+  "files": [
+    {
+      "name": "H02_交接记录.md",
+      "bytes": 2184,
+      "sha256": "969f420469bc499f5399203dc5a5e73ed52eae207c3e4f3f5d94854291bc7f15"
+    },
+    {
+      "name": "H07_交接记录.md",
+      "bytes": 2158,
+      "sha256": "2b8fe060e63f4a98be4161efcfe789b802dc9419987154a3932eccf3dfb05bba"
+    },
+    {
+      "name": "blocked_topics.md",
+      "bytes": 3851,
+      "sha256": "72d03b670fad03b07b3a1440b13f1f036d522338a04aa07c39d4e6a5f6f22098"
+    },
+    {
+      "name": "brief_handoff.csv",
+      "bytes": 1915,
+      "sha256": "4fae8c014c13d8592e74d20604e18f1c3143706561de3c0750dc5a442f73490c"
+    },
+    {
+      "name": "case_use_scope.csv",
+      "bytes": 7546,
+      "sha256": "4b133b5c31afc45ab3857efb31ce3ee5068b11cf878ed7baa87e3736722042b3"
+    },
+    {
+      "name": "creation_brief.md",
+      "bytes": 7809,
+      "sha256": "73c07873f48d582b0c4def0ccb8777051d5aee43aecacca894c58b9dd9bf5fc9"
+    },
+    {
+      "name": "prepublish_checklist.md",
+      "bytes": 5634,
+      "sha256": "73065076e8b5bd89b1a567f4de528a2d5b2e3a23e9ce85df44095cc3c5b5fcb8"
+    },
+    {
+      "name": "review_notes.md",
+      "bytes": 8102,
+      "sha256": "52860e8dc76566d049332d346852cf92e4f248d60cbf8662f7a31746358a3dc1"
+    },
+    {
+      "name": "topic_review.csv",
+      "bytes": 3541,
+      "sha256": "f9912868416c6f9b44259ef3f69d7b92b52ef717d48b5a5f8bbb326459815909"
+    }
+  ]
+}

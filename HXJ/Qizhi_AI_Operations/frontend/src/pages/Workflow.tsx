@@ -11,8 +11,10 @@ import { CHECKLIST_ITEMS, REVIEW_STATE_LABEL, VALIDATION_LABEL, canTransition, m
 import { buildBrief, validateDraft } from '../services/contentBridge';
 import type { ContentBrief, ContentDraft } from '../services/contentBridge';
 import { DEMO_EXT_POSTS } from '../services/extension';
-
+import OperationsNotes from './OperationsNotes';
+import ZhHandoff from './ZhHandoff';
 const today = () => new Date().toISOString().slice(0, 10);
+
 
 function downloadJson(name: string, value: unknown) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' }));
@@ -41,9 +43,11 @@ export default function Workflow({ data }: PageProps) {
     const plan = data.plans.find(p => p.plan_id === planId);
     const topic = data.topics.find(t => t.topic_id === plan?.topic_id);
     if (!plan || !topic) return;
+    try {
     const brief = buildBrief(plan, topic, data.cases, data.channels.find(c => c.channel_id === plan.channel_id)?.platform ?? null, ext.donations.find(d => d.channel_id === plan.channel_id)?.entry_point ?? null);
     setBriefs(list => [...list.filter(b => b.brief_id !== brief.brief_id), brief]);
     downloadJson(`${brief.brief_id}.json`, brief);
+    } catch (error) { setMsg({ plan: planId, text: error instanceof Error ? error.message : '无法导出简报' }); }
   };
   const onDraft = async (file: File | undefined) => {
     setDraftErrors([]);
@@ -65,6 +69,8 @@ export default function Workflow({ data }: PageProps) {
 
   return <>
     <Header title="发布与验证" subtitle="把选题、创作、审核、发布、复盘串成一轮：计划审核前完成检查清单，复盘后把结论写回选题。" action={<><ProposalBadge /><SourceBadge /></>} />
+    <ZhHandoff section="brief" />
+    <OperationsNotes data={data} />
     <div className="flow-strip" aria-label="闭环流程">{['选题', '计划', '简报交创作组', '草稿回传', '发布前检查', '人工发布', '导入数据', '复盘', '回写选题'].map((s, i) => <span key={s}><b>{i + 1}</b>{s}</span>)}</div>
 
     <Panel title="发布前检查（A6）" extra={<span className="muted">清单条目为建议稿，待机构确认</span>}>
