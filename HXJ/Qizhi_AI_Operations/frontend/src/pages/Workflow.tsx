@@ -2,17 +2,18 @@
  * 发布与验证：A6 发布前检查清单 · A9 选题验证结论回写 · 内容创作组接口（简报导出 / 草稿导入）。
  * 闭环：选题 → 计划 → 简报交创作组 → 草稿回传 → 发布前检查 → 人工发布 → 导入数据 → 复盘 → 回写选题验证。
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useExtension, useSource, Header, Panel, SourceBadge, ProposalBadge, PendingContract, Empty, blank, date } from '../ui';
 import type { PageProps } from '../ui';
 import type { ReviewState, ValidationResult, PlanReview } from '../types/extension';
 import { CHECKLIST_ITEMS, REVIEW_STATE_LABEL, VALIDATION_LABEL, canTransition, missingRequired } from '../services/workflow';
-import { buildBrief, validateDraft } from '../services/contentBridge';
+import { buildBrief, validateDraft, reviewAfterDraft } from '../services/contentBridge';
 import type { ContentBrief, ContentDraft } from '../services/contentBridge';
 import { DEMO_EXT_POSTS } from '../services/extension';
 import OperationsNotes from './OperationsNotes';
 import ZhHandoff from './ZhHandoff';
+import ContentHandoff from './ContentHandoff';
 const today = () => new Date().toISOString().slice(0, 10);
 
 
@@ -21,13 +22,26 @@ function downloadJson(name: string, value: unknown) {
   const a = document.createElement('a'); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
 }
 
-export default function Workflow({ data }: PageProps) {
+export default function Workflow(props: PageProps) {
+  const {source}=useSource();
+  return <WorkflowContent key={source} {...props}/>;
+}
+function WorkflowContent({ data }: PageProps) {
   const { source } = useSource();
   const { ext, updatePlanReview, updateTopicValidation } = useExtension();
   const isReal = source === 'real';
   const [msg, setMsg] = useState<{ plan: string; text: string } | null>(null);
-  const [briefs, setBriefs] = useState<ContentBrief[]>([]);
-  const [drafts, setDrafts] = useState<ContentDraft[]>([]);
+  const storageKey = `qizhi-content-handoff-v1-${source}`;
+  const [stored] = useState(() => {
+    try {const value=JSON.parse(localStorage.getItem(storageKey)??'null');return value&&Array.isArray(value.briefs)&&Array.isArray(value.drafts)?value:{briefs:[],drafts:[]};}
+    catch {return {briefs:[],drafts:[]};}
+  });
+  const [briefs, setBriefs] = useState<ContentBrief[]>(stored.briefs);
+  const [drafts, setDrafts] = useState<ContentDraft[]>(stored.drafts);
+  const [activeBriefId,setActiveBriefId] = useState('');
+  const [storageError,setStorageError] = useState('');
+  useEffect(()=>{try{localStorage.setItem(storageKey,JSON.stringify({briefs,drafts}));setStorageError('');}catch{setStorageError('浏览器保存失败，请使用备用 JSON 下载留存本次交接。');}},[storageKey,briefs,drafts]);
+  const activeBrief=briefs.find(b=>b.brief_id===activeBriefId);
   const [draftErrors, setDraftErrors] = useState<string[]>([]);
   const allPosts = isReal ? data.posts : [...data.posts, ...DEMO_EXT_POSTS];
 
@@ -39,30 +53,37 @@ export default function Workflow({ data }: PageProps) {
     setMsg(null);
     updatePlanReview({ ...r, review_state: to, reviewer_role: to === 'approved' ? '审核人（角色待机构确认）' : r.reviewer_role, updated_at: today() });
   };
-  const exportBrief = (planId: string) => {
+  const prepareBrief = (planId: string) => {
     const plan = data.plans.find(p => p.plan_id === planId);
     const topic = data.topics.find(t => t.topic_id === plan?.topic_id);
     if (!plan || !topic) return;
     try {
     const brief = buildBrief(plan, topic, data.cases, data.channels.find(c => c.channel_id === plan.channel_id)?.platform ?? null, ext.donations.find(d => d.channel_id === plan.channel_id)?.entry_point ?? null);
     setBriefs(list => [...list.filter(b => b.brief_id !== brief.brief_id), brief]);
-    downloadJson(`${brief.brief_id}.json`, brief);
+    setActiveBriefId(brief.brief_id);
+    requestAnimationFrame(()=>document.getElementById('content-handoff')?.scrollIntoView({behavior:'smooth',block:'start'}));
+    setDraftErrors([]);
     } catch (error) { setMsg({ plan: planId, text: error instanceof Error ? error.message : '无法导出简报' }); }
   };
-  const onDraft = async (file: File | undefined) => {
+  const submitDraft = (value: unknown): boolean => {
     setDraftErrors([]);
-    if (!file) return;
-    try {
-      const value: unknown = JSON.parse(await file.text());
-      const errs = validateDraft(value, briefs);
-      if (errs.length) { setDraftErrors(errs); return; }
-      const d = value as ContentDraft;
-      setDrafts(list => [...list.filter(x => x.draft_id !== d.draft_id), d]);
-      const r = reviewOf(d.plan_id);
-      if (r.review_state === 'draft') updatePlanReview({ ...r, review_state: 'pending_review', checklist: [...new Set([...r.checklist, ...d.self_checked])].filter(id => CHECKLIST_ITEMS.some(i => i.id === id)), updated_at: today() });
-    } catch { setDraftErrors(['不是有效的 JSON 文件']); }
+    const errs=validateDraft(value,briefs);
+    if(errs.length){setDraftErrors(errs);return false;}
+    const d=value as ContentDraft;
+    const brief=briefs.find(b=>b.brief_id===d.brief_id);
+    if(isReal||!data.plans.some(p=>p.plan_id===d.plan_id)||d.data_status!=='demo'||brief?.data_status!=='demo'){
+      setDraftErrors(['当前只支持已有 DEMO 计划的草稿交接，不能跨数据分区提交。']);return false;
+    }
+    const r=reviewOf(d.plan_id);
+    let nextReview: PlanReview;
+    try{nextReview=reviewAfterDraft(r,today());}catch(e){setDraftErrors([e instanceof Error?e.message:'无法提交草稿']);return false;}
+    setDrafts(list=>[...list.filter(x=>x.plan_id!==d.plan_id),d]);
+    updatePlanReview(nextReview);    return true;
   };
-  const setValidation = (topicId: string, patch: Partial<{ validation_result: ValidationResult; validation_post_ids: string[]; note: string }>) => {
+  const onDraft = async (file: File | undefined) => {
+    if(!file)return;
+    try{submitDraft(JSON.parse(await file.text()));}catch{setDraftErrors(['不是有效的 JSON 文件']);}
+  };  const setValidation = (topicId: string, patch: Partial<{ validation_result: ValidationResult; validation_post_ids: string[]; note: string }>) => {
     const cur = ext.topicValidations.find(v => v.topic_id === topicId) ?? { topic_id: topicId, validation_result: 'untested' as ValidationResult, validation_post_ids: [], note: '', updated_at: today(), data_status: 'demo' as const };
     updateTopicValidation({ ...cur, ...patch, updated_at: today() });
   };
@@ -92,7 +113,7 @@ export default function Workflow({ data }: PageProps) {
             {r.review_state === 'approved' && <><button className="secondary" onClick={() => move(r, 'scheduled')}>标记已排期</button><button className="secondary" onClick={() => move(r, 'published')}>已在平台发布</button></>}
             {r.review_state === 'scheduled' && <button className="secondary" onClick={() => move(r, 'published')}>已在平台发布</button>}
             {r.review_state !== 'published' && r.review_state !== 'cancelled' && <button className="link-button" onClick={() => move(r, 'cancelled')}>取消计划</button>}
-            {topic && <button className="secondary" onClick={() => exportBrief(p.plan_id)}>导出创作简报</button>}
+            {topic && <button className="secondary" onClick={() => prepareBrief(p.plan_id)}>查看简报 / 提交草稿</button>}
             {miss.length > 0 && r.review_state === 'pending_review' && <span className="muted">还差 {miss.length} 项必填</span>}
           </div>
           {msg?.plan === p.plan_id && <p className="form-error" role="alert">{msg.text}</p>}
@@ -100,16 +121,21 @@ export default function Workflow({ data }: PageProps) {
       }) : <Empty text="暂无计划。" />}
     </Panel>
 
-    <Panel title="内容创作组接口" extra={<NavLink className="text-link" to="/topics">查看选题 →</NavLink>}>
-      <p className="muted">本工作台不生成宣传成品。与内容创作组通过两个 JSON 交接，格式见 <code>docs/content_creation_interface.md</code>：① “导出创作简报”把选题、证据出处、局限和必须遵守的约束交给创作组；② 创作组按 <code>ContentDraft</code> 格式回传草稿元数据（不含素材本体），上传后计划自动进入“待审核”。</p>
+    <section id="content-handoff">
+    <Panel title="创作交接" extra={<NavLink className="text-link" to="/topics">查看选题 →</NavLink>}>
+      <p className="muted">直接查看简报、填写草稿并提交审核。素材放在飞书或网盘，这里保存说明和链接；创作组自查不代替发布审核。</p>
       {isReal ? <PendingContract what="计划" /> : <>
-        <label className="file-drop">上传创作组草稿 JSON<input type="file" accept=".json,application/json" onChange={e => onDraft(e.target.files?.[0])} /></label>
-        {!briefs.length && <p className="muted">先在上方导出一份简报，草稿的 brief_id 必须对应已导出的简报。</p>}
-        {draftErrors.length > 0 && <ul className="form-error" role="alert">{draftErrors.map(e => <li key={e}>{e}</li>)}</ul>}
-        {drafts.length > 0 && <p className="muted">本次会话已接收 {drafts.length} 份草稿（仅保存在当前页面）。</p>}
+        <label className="block-label">选择创作简报<select value={activeBriefId} onChange={e=>{setActiveBriefId(e.target.value);setDraftErrors([]);}}><option value="">请选择上方计划的创作简报</option>{briefs.map(b=><option key={b.brief_id} value={b.brief_id}>{b.topic_title} · {b.plan_id}</option>)}</select></label>
+        {!briefs.length&&<p className="muted">点击上方计划的“查看简报 / 提交草稿”即可开始，无需下载文件。</p>}
+        {activeBrief&&<ContentHandoff key={activeBrief.brief_id} brief={activeBrief} draft={drafts.find(d=>d.plan_id===activeBrief.plan_id)} onSubmit={submitDraft}/>}
+        {draftErrors.length>0&&<ul className="form-error" role="alert">{draftErrors.map(e=><li key={e}>{e}</li>)}</ul>}
+        {storageError&&<p className="form-error" role="alert">{storageError}</p>}
+        <p className="muted">已提交 {drafts.length} 份草稿。交接记录保存在当前浏览器，刷新后保留；尚不支持跨电脑共享。</p>
+        {drafts.map(d=><details key={d.draft_id}><summary>{d.title} · 草稿记录</summary><p>{d.caption??'未填写说明'}</p>{d.asset_url&&<a className="text-link" href={d.asset_url} target="_blank" rel="noreferrer">打开草稿</a>}<p>创作组自查：{d.self_checked.join('、')||'未勾选'} · 提交人：{d.submitted_by_role}</p><button className="secondary" onClick={()=>downloadJson(`${d.draft_id}.json`,d)}>下载草稿备份 JSON</button></details>)}
+        <details><summary>文件交接（备用）</summary><p className="muted">需要与其他工具交换时再使用 JSON。</p>{activeBrief&&<button className="secondary" onClick={()=>downloadJson(`${activeBrief.brief_id}.json`,activeBrief)}>下载当前简报 JSON</button>}<label className="file-drop">导入草稿 JSON<input type="file" accept=".json,application/json" onChange={e=>onDraft(e.target.files?.[0])}/></label></details>
       </>}
     </Panel>
-
+    </section>
     <Panel title="选题验证（A9）" extra={<span className="muted">复盘后把结论写回选题假设</span>}>
       {isReal ? <PendingContract what="选题验证记录" /> : data.topics.length ? data.topics.map(t => {
         const v = ext.topicValidations.find(x => x.topic_id === t.topic_id);
