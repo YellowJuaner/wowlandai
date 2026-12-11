@@ -1,0 +1,126 @@
+{
+  "interface_version": "0.1-draft",
+  "contract_version": "0.3",
+  "workflow_kind": "TOPIC",
+  "data_status": "demo",
+  "handoff": {
+    "handoff_id": "H06",
+    "from": "李彦颜",
+    "to": "张红",
+    "handoff_date": "2026-12-11",
+    "purpose": "供人工复核的选题候选（含 H2 合规新版本）；不替代机构授权，不自动 approved",
+    "basis": "第二周 ZH-W2-01 复核基线 + 第三周 H02 case_use_scope.csv（2026-12-10T23:35+08:00）"
+  },
+  "authorization_filter": {
+    "source": "H02 case_use_scope.csv",
+    "model_input_allowed_yes": ["C001", "C002", "C004", "C005", "C008"],
+    "model_input_allowed_no": ["C003", "C006", "C009", "C010"],
+    "conditional_public_facts_only": ["C007", "C011", "C012", "C013", "C014", "C015"],
+    "rule": "C009/C010 未取得机构书面确认前，输入端拦截（PERMISSION_DENIED），不进模型、不进公开 brief；本包所有候选已排除 C009/C010"
+  },
+  "candidates": [
+    {
+      "topic_id": "TOPIC_H1_001",
+      "topic_version_or_ref": "ZH-W2-01复核基线（沿用，未改写）",
+      "previous_version_ref": null,
+      "topic_title": "紧急事件中的公益资助：用金额＋物资＋受益对象＋执行进度让公众看懂",
+      "evidence_case_ids": ["C002", "C004", "C005"],
+      "reference_case_ids": ["C002", "C004", "C005"],
+      "recommendation_reason": "三条公开案例记录分别覆盖部分公益信息要素（C005 有金额/受益人数/活动场次，C002 有金额/物资/发放进度，C004 有受益人数/用途/事件背景），C005 相对最完整；均为 model_input_allowed=yes 的白名单案例。仅作为待验证选题方向。",
+      "suggested_format": "公益资助信息纪实",
+      "recommended_platforms": ["douyin"],
+      "validation_metric_refs": ["comments", "shares", "saves", "c1_fact", "c2_trust"],
+      "validation_metrics": ["24h comments/shares/saves", "评论编码中事实咨询/求证占比"],
+      "risk": "三条均无 views，不能比较触达；样本内评论绝对数高不等于触达率高；不得把评论数解释为月捐转化",
+      "risks": [
+        "样本内评论绝对数高（C005 评论 7303）不等于触达率，三条均无播放量",
+        "C002 为反例：含明星与明确金额/物资，评论仅 11，说明该组合不是充分条件",
+        "必须把计划/承诺与已执行/已发放分开写"
+      ],
+      "limitations": "证据为 2026-11-30 页面可见值；24h 观察窗口未开始，validation_result 保持 untested；人工复核通过不等于效果验证成功",
+      "review_status": "pending",
+      "validation_result": "untested",
+      "review_required": true,
+      "required_changes": [
+        "事实句改为三条分别覆盖部分要素、C005 相对最完整，不得声称三条都写全四项",
+        "高讨论限定为本次样本内评论数相对较高",
+        "删除内容结构导致高互动的因果暗示并保留 C002 反例",
+        "明确 views 缺失，不能比较触达"
+      ],
+      "data_status_source": "public",
+      "model_input_allowed_check": "全部 evidence_case_ids 均为 yes"
+    },
+    {
+      "topic_id": "TOPIC_H2_002_v2",
+      "topic_version_or_ref": "V2 合规新版本（2026-12-11 新建，可追溯）",
+      "previous_version_ref": "TOPIC_H2_002（rejected，保留不覆盖）",
+      "topic_title": "项目成果类内容：关键数字＋一个具体变化，可能提升信息完整度与事实性提问占比（待验证）",
+      "evidence_case_ids": ["C007", "C011", "C014", "C015"],
+      "reference_case_ids": ["C007", "C011", "C014", "C015"],
+      "recommendation_reason": "四条案例来自 2 个账号（C007/C011 同一账号，C014/C015 同一账号），记录分别为成果数字、政策倡导、阅读项目，信息完整度各有侧重；该结构在项目账号中存在且可复用。本候选为待验证假设，不以互动高低判断内容优劣。",
+      "suggested_format": "项目成果纪实",
+      "recommended_platforms": ["douyin"],
+      "validation_metric_refs": ["comments", "shares", "c1_fact"],
+      "validation_metrics": ["24h comments/shares", "评论中事实性提问计数（仅计数，不推断因果）"],
+      "risk": "样本仅 2 个账号 6 条内容（本版用 4 条），非独立样本，不能作普遍规律；互动普遍偏低，不能证明提升传播效果",
+      "risks": [
+        "2 个账号非独立样本，不能作普遍规律",
+        "saves 首周未采集，不得写成已验证",
+        "不得把待验证假设写成可信度/可读性提升的确定效果"
+      ],
+      "limitations": "已排除 C009/C010（未获书面确认与化名同意）；机构 P1—P5 书面答复未到；validation_result 保持 untested",
+      "review_status": "pending",
+      "validation_result": "untested",
+      "review_required": true,
+      "required_changes": [
+        "点赞数字由原错误的 4—1911 改为证据集实际的 5—176（4 来自 C013、1911 来自 C008，均不在证据集）",
+        "主张改为信息完整度较高、可能提升事实性提问占比，删除可信度/可读性提升",
+        "明确样本为 2 个账号、6 条内容、非独立样本",
+        "用 C007/C011/C014/C015（去标识化公开事实字段）替代 C009/C010",
+        "saves 首周未采集不得写成已验证，收藏用 saves 记录"
+      ],
+      "excluded_cases": ["C009", "C010"],
+      "data_status_source": "public",
+      "model_input_allowed_check": "全部 evidence_case_ids 仅作去标识化公开事实字段使用；C009/C010 已排除"
+    },
+    {
+      "topic_id": "TOPIC_H3_003",
+      "topic_version_or_ref": "ZH-W2-01复核基线（沿用，待验证方向）",
+      "previous_version_ref": null,
+      "topic_title": "公益日联动：机构账号发主信息＋合作账号分发同一议题（待验证方向）",
+      "evidence_case_ids": ["C001", "C008"],
+      "reference_case_ids": ["C001", "C008"],
+      "recommendation_reason": "两条案例同为 2023-09-05 发布、同围绕儿童成长，可观察同一议题在两个账号的发布形态；仅作为待验证方向，不做扩大讨论的结论性表述。",
+      "suggested_format": "公益日议题联动观察",
+      "recommended_platforms": ["douyin"],
+      "validation_metric_refs": ["c1_fact", "c2_trust", "c3_support", "c4_action", "c5_other"],
+      "validation_metrics": ["两条内容评论分类计数对比（仅计数，不留原文/昵称）"],
+      "risk": "两条账号属性不同（第三方 vs 官方项目），不能归因于分发组合；粉丝量校正、跨账号点击、新增关注本周不可获取",
+      "risks": [
+        "本周主试点 GY_CHANNEL_007 为单账号，第二账号条件不成立，顺延",
+        "不比较绝对互动高低，不做粉丝量校正，不归因",
+        "validation_result 保持 untested"
+      ],
+      "limitations": "证据为 2026-11-30 页面可见值；评论 5 类名称口径待内容组确认；不生成正式 brief",
+      "review_status": "pending",
+      "validation_result": "untested",
+      "review_required": true,
+      "required_changes": [
+        "删除扩大讨论的结论性表述，改为可能增加同议题讨论入口、待验证",
+        "不可获取指标标注本周不可获取",
+        "本周仅保留两条内容的评论分类计数对比"
+      ],
+      "data_status_source": "public",
+      "model_input_allowed_check": "全部 evidence_case_ids 均为 yes"
+    }
+  ],
+  "handoff_notes": {
+    "review_decision_by_zhanghong_expected": "逐条给通过/待修改/不通过意见；正式 review_status 仅获准审核角色按 V0.3 提交",
+    "do_not": [
+      "不得自动 approved",
+      "不得覆盖 TOPIC_H2_002 原 rejected 记录",
+      "不得把 DEMO/公开案例当作真实调用结果或效果验证"
+    ],
+    "blocked_external": "C009/C010 P1—P5 机构书面答复（郭宇/机构）；第二合作账号（影响 H3）"
+  }
+}
