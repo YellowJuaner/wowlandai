@@ -106,3 +106,34 @@ test('/api/health reports direct workflow readiness without leaking secrets', as
     assert.ok(!text.includes('TEST_ONLY_KEY') && !text.includes('COZE_SECRET'));
   } finally { await new Promise(r => server.close(r)); s.close(); }
 });
+
+
+test('invalid model output gets one bounded correction without weakening evidence checks', async()=>{
+ const s=openStore(':memory:');try{
+  let n=0;const mock=llmMock(c=>++n===1?{...c,payload:{...c.payload,summary:'增长99'}}:c);
+  const report=await createReport(s,req('CORRECT_ONCE'),{...CLOUD,fetcher:mock.fetcher});
+  assert.equal(mock.calls.length,2);assert.equal(report.provider_meta.attempts,2);
+  const retry=JSON.parse(mock.calls[1].options.body);assert.equal(retry.messages.length,4);assert.match(retry.messages[3].content,/summary含禁用数字或数词字符：9/);
+  assert.equal(report.workflow_trace.length,6);assert.equal(report.output.summary,'当前仅能描述已导入记录的覆盖情况。');
+  const bad=llmMock(c=>({...c,payload:{...c.payload,findings:[{finding_id:'X',statement:'缺少数据',fact_ids:['FAKE']}]}}));
+  await assert.rejects(()=>createReport(s,req('BAD_AFTER_REPAIR'),{...CLOUD,fetcher:bad.fetcher}),e=>e.code==='INVALID_OUTPUT');
+  assert.equal(bad.calls.length,2);assert.equal(s.db.prepare('SELECT count(*) n FROM reports').get().n,1);
+  let authCalls=0;await assert.rejects(()=>createReport(s,req('AUTH_NO_RETRY'),{...CLOUD,fetcher:async()=>{authCalls++;return {ok:false,status:401};}}),e=>e.details.upstream_status===401&&/鉴权/.test(e.message));assert.equal(authCalls,1);
+ }finally{s.close();}
+});
+
+test('correction shares total timeout instead of granting a fresh model budget',async()=>{
+ const {setTimeout:wait}=await import('node:timers/promises');const s=openStore(':memory:');let calls=0;
+ try{const invalid=llmMock(c=>({...c,payload:{...c.payload,summary:'99'}}));
+  await assert.rejects(()=>createReport(s,req('REPAIR_BUDGET'),{...CLOUD,timeoutMs:120,fetcher:async(...args)=>{calls++;await wait(80,null,{signal:args[1].signal});return invalid.fetcher(...args);}}),e=>e.code==='UPSTREAM_TIMEOUT');assert.equal(calls,2);assert.equal(s.db.prepare('SELECT count(*) n FROM reports').get().n,0);
+ }finally{s.close();}
+});
+
+
+test('nonquantitative idioms and missing-value disclaimers pass, measured or invented numerals still fail',async()=>{
+ const {validateReport}=await import('./reports.mjs');const {unverifiedNumerals}=await import('./report-text.mjs');
+ for(const text of ['同一批作品需进一步复核。','仅能确认这一项事实，其他覆盖有限。','缺失值不可视为零。','未按零处理，统一口径后评估。'])assert.deepEqual(unverifiedNumerals(text),[]);
+ for(const text of ['同一批作品有一百次播放','统一为零条','增长99','百分之九十','增加两万','播放量为零','不可视为零，实际有九条'])assert.ok(unverifiedNumerals(text).length>0,text);
+ const input={facts:[{fact_id:'F1'}]};const output={report_id:'R',summary:'同一批作品需进一步复核。',findings:[{finding_id:'O',statement:'缺失值不可视为零。',fact_ids:['F1']}],actions:[],limitations:['数据覆盖有限，未按零处理。']};
+ assert.doesNotThrow(()=>validateReport(output,input));assert.throws(()=>validateReport({...output,summary:'播放量为零'},input),e=>e.code==='INVALID_OUTPUT');
+});

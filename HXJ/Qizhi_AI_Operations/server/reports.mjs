@@ -3,7 +3,7 @@ import { requireValue, AppError } from './store.mjs';
 import { reportRequest, unwrapReport } from './workflow-protocol.mjs';
 import { runDirectReportWorkflow } from './report-workflow.mjs';
 
-const NUMERIC_TEXT = /\d|[%％]|[零〇一二三四五六七八九十百千万亿两]/;
+import {hasUnverifiedNumericText} from './report-text.mjs';
 const UNVERIFIED_CLAIM = /导致|证明了|显著提升|月捐增长|月捐转化提升|转化率提升|带来月捐|拉动月捐|已验证有效|批准发布/;
 const FINDING_KEYS = new Set(['finding_id', 'statement', 'fact_ids']);
 const ACTION_KEYS = new Set(['action_id', 'statement', 'fact_ids', 'kind', 'validation_metric_refs']);
@@ -44,7 +44,7 @@ export function statistics(data, { start, end, channel_ids = [] }) {
     data_quality: [
       '作品按发布时间筛选；窗口指标分别统计，未知保持 null。',
       '无可靠月捐归因，不计算转化率；不使用累计指标替代窗口值。',
-      '零条已导入作品不代表账号实际没有发布。',
+      '已导入作品记录覆盖有限，不能据此判断账号实际发布情况。',
     ],
   };
 }
@@ -61,16 +61,16 @@ export function validateReport(output, input) {
     requireValue(typeof item.finding_id === 'string' && item.finding_id.trim().length > 0 && !itemIds.has(item.finding_id), 'INVALID_OUTPUT', 'H01 发现或行动编号缺失/重复', 422);
     itemIds.add(item.finding_id);
     // Numeric values are rendered by the UI from facts; model prose must contain no digits or percentages.
-    requireValue(typeof item.statement === 'string' && item.statement.trim().length > 0 && !NUMERIC_TEXT.test(item.statement) && Array.isArray(item.fact_ids) && item.fact_ids.length > 0 && item.fact_ids.every(id => ids.has(id)), 'INVALID_OUTPUT', '报告存在无效证据或未经核对的文字数字', 422);
+    requireValue(typeof item.statement === 'string' && item.statement.trim().length > 0 && !hasUnverifiedNumericText(item.statement) && Array.isArray(item.fact_ids) && item.fact_ids.length > 0 && item.fact_ids.every(id => ids.has(id)), 'INVALID_OUTPUT', '报告存在无效证据或未经核对的文字数字', 422);
   }
   for (const item of output.actions) {
     requireValue(item && typeof item === 'object' && !Array.isArray(item) && Object.keys(item).every(k => ACTION_KEYS.has(k)), 'INVALID_OUTPUT', '行动建议包含越界字段', 422);
     requireValue(typeof item.action_id === 'string' && item.action_id.trim().length > 0 && !itemIds.has(item.action_id), 'INVALID_OUTPUT', 'H01 发现或行动编号缺失/重复', 422);
     itemIds.add(item.action_id);
-    requireValue(typeof item.statement === 'string' && item.statement.trim().length > 0 && !NUMERIC_TEXT.test(item.statement) && Array.isArray(item.fact_ids) && item.fact_ids.length > 0 && item.fact_ids.every(id => ids.has(id)), 'INVALID_OUTPUT', '报告存在无效证据或未经核对的文字数字', 422);
+    requireValue(typeof item.statement === 'string' && item.statement.trim().length > 0 && !hasUnverifiedNumericText(item.statement) && Array.isArray(item.fact_ids) && item.fact_ids.length > 0 && item.fact_ids.every(id => ids.has(id)), 'INVALID_OUTPUT', '报告存在无效证据或未经核对的文字数字', 422);
     requireValue(item.kind === 'hypothesis' && Array.isArray(item.validation_metric_refs) && item.validation_metric_refs.every(x => typeof x === 'string' && x.trim().length > 0), 'INVALID_OUTPUT', '行动建议必须标为 hypothesis 且验证指标格式合法', 422);
   }
-  requireValue(!NUMERIC_TEXT.test(output.summary) && output.limitations.every(x => typeof x === 'string' && x.trim().length > 0 && !NUMERIC_TEXT.test(x)), 'INVALID_OUTPUT', '模型摘要或局限不得生成数字', 422);
+  requireValue(!hasUnverifiedNumericText(output.summary) && output.limitations.every(x => typeof x === 'string' && x.trim().length > 0 && !hasUnverifiedNumericText(x)), 'INVALID_OUTPUT', '模型摘要或局限不得生成数字', 422);
   requireValue(!UNVERIFIED_CLAIM.test(JSON.stringify(output)), 'INVALID_OUTPUT', '报告包含未经验证的因果、增长或越权断言', 422);
   return output;
 }

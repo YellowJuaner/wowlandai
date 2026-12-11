@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env http.mjs",
     "test": "node --test",
-    "build": "node --check store.mjs && node --check reports.mjs && node --check topics.mjs && node --check report-workflow.mjs && node --check settings.mjs && node --check http.mjs && node --check workflow-protocol.mjs && node --check topic-workflow.mjs"
+    "build": "node --check store.mjs && node --check reports.mjs && node --check topics.mjs && node --check report-workflow.mjs && node --check settings.mjs && node --check http.mjs && node --check workflow-protocol.mjs && node --check topic-workflow.mjs && node --check report-text.mjs"
   },
   "keywords": [],
   "author": "",

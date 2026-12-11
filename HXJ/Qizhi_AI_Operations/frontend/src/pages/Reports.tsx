@@ -84,7 +84,7 @@ function toH05Summary(report: Report, source: 'demo' | 'real') {
 }
 
 export default function Reports({ data }: PageProps) {
-  const { source } = useSource();
+  const { source, setSource } = useSource();
   const [start, setStart] = useState('2026-12-01');
   const [end, setEnd] = useState(new Date().toLocaleDateString('en-CA'));
   const [channelId, setChannelId] = useState('');
@@ -120,7 +120,18 @@ export default function Reports({ data }: PageProps) {
 
   return <>
     <Header title="运营报告" subtitle="先核对程序计算的统计事实，再阅读解释与待验证假设；离线模板和在线调用分别标记。" action={<SourceBadge />} />
-    <Panel title="生成报告" extra={<><span className="small-tag">{health?.direct_report_configured ? `直连工作流：已就绪（${health.direct_report_model}）` : '直连工作流：未配置'}</span> <span className="small-tag">{health?.report_configured ? '扣子 REPORT 已配置（仅 DEMO 可在线）' : '扣子 REPORT 未配置（仅离线摘要）'}</span></>}>
+    {source==='real'&&<div className="notice">真实数据当前只能生成离线摘要，这与 API 是否连通无关。<button className="secondary" onClick={()=>{setSource('demo');setMode('direct');}}>切换 DEMO，测试我的 API</button></div>}
+    <Panel title="生成报告" extra={<><span className="small-tag">{health?.direct_report_configured ? `个人 API：已配置（${health.direct_report_model}）` : '个人 API：未配置'}</span> <span className="small-tag">{health?.report_configured ? '扣子 REPORT 已配置（仅 DEMO 可在线）' : '扣子 REPORT 未配置（仅离线摘要）'}</span></>}>
+      {source === 'demo' && <p><button className="secondary" disabled={busy || !data.posts.some(p => p.publish_time)} onClick={() => {
+        const first = data.posts.find(p => p.publish_time);
+        if (!first) return;
+        const dates = data.posts.filter(p => p.channel_id === first.channel_id).flatMap(p => p.publish_time ? [p.publish_time.slice(0, 10)] : []).sort();
+        setChannelId(first.channel_id);
+        setStart(dates[0]);
+        setEnd(new Date().toLocaleDateString('en-CA'));
+        setMode('direct');
+        setError('');
+      }}>填入个人 API 测试范围</button> <span className="muted">使用已有示例作品准备账号与日期，点击“生成并保存”后才调用 API。</span></p>}
       <div className="filters">
         <label>开始日期<input type="date" value={start} onChange={e => setStart(e.target.value)} /></label>
         <label>结束日期<input type="date" value={end} onChange={e => setEnd(e.target.value)} /></label>
@@ -130,7 +141,7 @@ export default function Reports({ data }: PageProps) {
         </select></label>
         <label>生成方式<select value={mode} onChange={e => setMode(e.target.value)}>
           <option value="offline">离线数据摘要（不调用 AI）</option>
-          <option value="direct" disabled={source === 'real'}>本机直连 AI 工作流（OpenAI 兼容 / Ollama，仅 DEMO）</option>
+          <option value="direct" disabled={source === 'real'}>我的 API · AI 分析（仅 DEMO）</option>
           <option value="coze" disabled={source === 'real'}>扣子运营报告（需已配置权限，仅 DEMO）</option>
         </select></label>
         <button disabled={busy || !start || !end || start > end} onClick={async () => {
@@ -159,7 +170,7 @@ export default function Reports({ data }: PageProps) {
     {!reports.length && <Panel title="历史报告"><p>暂无报告。</p></Panel>}
     {reports.map(r => <Panel
       key={r.id}
-      title={r.mode === 'offline' ? '离线数据摘要 · 未调用 AI' : r.mode === 'direct' ? `本机直连 AI 工作流（${r.provider_meta?.model ?? '模型未记录'}）· 待人工确认` : '扣子运营报告 · 待人工确认'}
+      title={r.mode === 'offline' ? '离线数据摘要 · 未调用 AI' : r.mode === 'direct' ? `个人 API · AI 分析（${r.provider_meta?.model ?? '模型未记录'}）· 待人工确认` : '扣子运营报告 · 待人工确认'}
       extra={<>
         <button className="secondary" onClick={() => downloadJson(`report-summary-${r.id}.json`, toH05Summary(r, source))}>导出 H05 摘要</button>{' '}
         <button className="secondary" onClick={() => downloadJson(`report-${r.id}.json`, r)}>导出完整 JSON</button>

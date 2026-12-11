@@ -332,20 +332,21 @@ export default function Settings() {
       )}
     </Panel>
 
-    <Panel title="3. 常见问题引导与扣子/选题通道状态（只读）">
+    <Panel title="3. 选题与分析调用通道">
+      <p>个人 API 同时用于 AI 选题和运营报告：{view?.configured ? '已配置，可在 DEMO 模式实测' : '请先保存配置'}。扣子是可选通道；未配置扣子不影响个人 API 调用。</p>
       <div className="detail-grid">
         <div>
           <span>扣子 REPORT 通道（server/.env）</span>
           <b>{view?.coze_report_configured ? '已配置' : '未配置（待机构扣子空间与运行权限）'}</b>
         </div>
         <div>
-          <span>李彦颜 TOPIC 选题通道（server/.env）</span>
-          <b>{view?.coze_topic_configured ? '已配置' : '未配置（待李彦颜交付 H04 调用包）'}</b>
+          <span>扣子 TOPIC 选题通道（可选）</span>
+          <b>{view?.coze_topic_configured ? '已配置' : '未配置；使用个人 API 无需配置扣子'}</b>
         </div>
       </div>
       <ul className="guide-faq">
         <li><b>提示 401/403 鉴权失败</b>：请核对 API Key 是否复制完整、账号是否已实名/有余额，以及接口地址是否与该密钥所属平台一致。</li>
-        <li><b>生成报告提示 INVALID_OUTPUT</b>：说明模型输出未遵守 H01 JSON 格式或正文夹带了数字/数词；可尝试在高级参数关闭严格 JSON 模式，或更换指令遵循更强的模型（如 <code>deepseek-chat</code> / <code>qwen-plus</code>）。</li>
+        <li><b>生成报告提示 INVALID_OUTPUT</b>：说明 API 已响应，但内容未通过证据或格式校验。系统最多请求模型纠正一次，仍不合格则不保存；这不是密钥连接失败。</li>
         <li><b>为什么「真实公开数据」分区禁用直连模型</b>：根据项目安全边界，未获机构书面外发许可前，真实数据禁止发送至外部模型；DEMO 分区可直接体验完整 6 节点工作流。</li>
         <li><b>后续机构开放扣子权限后怎么办</b>：在 <code>server/.env</code> 填入 <code>COZE_TOKEN</code> 和 <code>COZE_REPORT_WORKFLOW_ID</code> 重启服务端即可与直连工作流并存切换。</li>
       </ul>

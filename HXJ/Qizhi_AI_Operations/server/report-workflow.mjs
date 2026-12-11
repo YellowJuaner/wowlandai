@@ -1,5 +1,6 @@
 import { requireValue, AppError } from './store.mjs';
 import { INTERFACE_VERSION, unwrapReport } from './workflow-protocol.mjs';
+import {unverifiedNumerals} from './report-text.mjs';
 
 /**
  * Built-in, Coze-independent REPORT workflow (6 nodes) driven by any OpenAI-compatible
@@ -76,6 +77,7 @@ export function buildChatCompletionsUrl(rawUrl) {
 
 export async function runDirectReportWorkflow(envelope, config = {}, fetcher = fetch, validateOutput = null, strategy = null) {
   const trace = [];
+  let attempts = 0;
   const step = async (node, detail, fn) => {
     const started = Date.now();
     try {
@@ -112,26 +114,49 @@ export async function runDirectReportWorkflow(envelope, config = {}, fetcher = f
     if (config.llmJsonMode !== false) body.response_format = { type: 'json_object' };
     const headers = { 'Content-Type': 'application/json' };
     if (typeof config.llmApiKey === 'string' && config.llmApiKey.trim()) headers.Authorization = `Bearer ${config.llmApiKey.trim()}`;
-    let response;
-    try {
-      response = await fetcher(buildChatCompletionsUrl(config.llmBaseUrl), { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(timeoutMs) });
-    } catch (error) {
-      const timeout = ['TimeoutError', 'AbortError'].includes(error?.name);
-      throw new AppError(timeout ? 'UPSTREAM_TIMEOUT' : 'UPSTREAM_UNAVAILABLE', timeout ? '模型调用超时，未保存结果' : '模型请求失败，未保存结果', 503, { retryable: timeout });
+    // One correction at most, within the SAME total timeout budget. No network/auth retry.
+    const deadline = Date.now() + timeoutMs;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      attempts++;
+      let response;
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) throw new AppError('UPSTREAM_TIMEOUT', '模型调用超时，未保存结果', 503, { retryable: true });
+      try {
+        response = await fetcher(buildChatCompletionsUrl(config.llmBaseUrl), { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(remaining) });
+      } catch (error) {
+        const timeout = ['TimeoutError', 'AbortError'].includes(error?.name);
+        throw new AppError(timeout ? 'UPSTREAM_TIMEOUT' : 'UPSTREAM_UNAVAILABLE', timeout ? '模型调用超时，未保存结果' : '模型请求失败，请检查接口地址与网络，未保存结果', 503, { retryable: timeout });
+      }
+      if (!response.ok) {
+        const timeout = [408, 504].includes(response.status);
+        const messages = {400:'模型接口拒绝请求，请核对模型名称或 JSON 模式兼容性',401:'模型接口鉴权失败，请核对已保存的 API Key',403:'模型接口拒绝访问，请核对密钥与模型调用权限',404:'模型接口或模型不存在，请核对 Base URL 与模型名称',429:'模型接口限流或额度不足，请检查账号余额与调用限制'};
+        throw new AppError(timeout ? 'UPSTREAM_TIMEOUT' : 'UPSTREAM_UNAVAILABLE', timeout ? '模型网关超时，未保存结果' : (messages[response.status] ?? '模型服务返回失败'), 503, { retryable: timeout, upstream_status: response.status });
+      }
+      let content = '', out;
+      try {
+        let data;
+        try { data = await response.json(); } catch { throw new AppError('INVALID_OUTPUT', '模型响应不是合法 JSON', 422, { retryable: false }); }
+        content = data?.choices?.[0]?.message?.content;
+        requireValue(typeof content === 'string' && content.trim().length > 0, 'INVALID_OUTPUT', '模型响应缺少内容', 422);
+        const text = content.trim();
+        requireValue(!text.startsWith('```'), 'INVALID_OUTPUT', '模型输出包含 Markdown 围栏，已拒绝', 422);
+        try { out = JSON.parse(text); } catch { throw new AppError('INVALID_OUTPUT', '模型未返回合法 JSON', 422, { retryable: false }); }
+        const candidate = strategy ? strategy.unwrap(out,envelope) : unwrapReport(out,envelope);
+        if (validateOutput) validateOutput(candidate,envelope.payload);
+        return out;
+      } catch (error) {
+        if (!(error instanceof AppError) || error.code !== 'INVALID_OUTPUT' || attempt > 0) throw error;
+        let hints = '';
+        if (!strategy && out?.payload) {
+          const p = out.payload;
+          const texts = [['summary',p.summary],...(Array.isArray(p.findings)?p.findings.map((f,i)=>['findings.'+i,f?.statement]):[]),...(Array.isArray(p.actions)?p.actions.map((f,i)=>['actions.'+i,f?.statement]):[]),...(Array.isArray(p.limitations)?p.limitations.map((v,i)=>['limitations.'+i,v]):[])];
+          hints = texts.filter(([,v])=>typeof v==='string').flatMap(([path,v])=>{const chars=unverifiedNumerals(v);return chars.length?[path+'含禁用数字或数词字符：'+[...new Set(chars)].join('、')]:[];}).join('；');
+        }
+        body.messages.push({role:'assistant',content:typeof content==='string'?content.slice(0,60000):''});
+        body.messages.push({role:'user',content:'上个响应未通过校验：'+error.message+'。'+hints+'。请仅根据原输入纠正并重新输出完整 H01 JSON 信封，保持所有关联编号不变，不要说明修复过程。'+(strategy?'选题只引用输入中存在的案例和目标账号，保持风险与局限。':'报告正文不要出现任何数字、百分号或中文数词；用“后续、缺少观测、记录覆盖有限”等措辞，具体数值只由系统证据表展示。')+'不得新增事实或批准发布。'});
+      }
     }
-    if (!response.ok) {
-      const timeout = [408, 504].includes(response.status);
-      throw new AppError(timeout ? 'UPSTREAM_TIMEOUT' : 'UPSTREAM_UNAVAILABLE', timeout ? '模型网关超时，未保存结果' : '模型服务返回失败', 503, { retryable: timeout, upstream_status: response.status });
-    }
-    let data;
-    try { data = await response.json(); } catch { throw new AppError('INVALID_OUTPUT', '模型响应不是合法 JSON', 422, { retryable: false }); }
-    const content = data?.choices?.[0]?.message?.content;
-    requireValue(typeof content === 'string' && content.trim().length > 0, 'INVALID_OUTPUT', '模型响应缺少内容', 422);
-    const text = content.trim();
-    requireValue(!text.startsWith('```'), 'INVALID_OUTPUT', '模型输出包含 Markdown 围栏，已拒绝', 422);
-    let out;
-    try { out = JSON.parse(text); } catch { throw new AppError('INVALID_OUTPUT', '模型未返回合法 JSON', 422, { retryable: false }); }
-    return out;
+    throw new AppError('INVALID_OUTPUT','模型输出纠正后仍不符合约定，未保存结果',422);
   });
 
   const payload = await step('ValidateOutput', '信封关联与引用/数字/越权校验', async () => {
@@ -141,5 +166,5 @@ export async function runDirectReportWorkflow(envelope, config = {}, fetcher = f
   });
 
   trace.push({ node: 'End', status: 'ok', duration_ms: 0, detail: '输出合法，待入库' });
-  return { responseEnvelope: parsed, payload, workflow_trace: trace, provider_meta: { provider: 'direct_llm', model: config.llmModel.trim() } };
+  return { responseEnvelope: parsed, payload, workflow_trace: trace, provider_meta: { provider: 'direct_llm', model: config.llmModel.trim(), attempts } };
 }
