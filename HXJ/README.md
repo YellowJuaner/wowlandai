@@ -1,21 +1,21 @@
 # HXJ｜黄小娟 · 产品与 Web
 
-负责人：黄小娟。本目录存放首周 Web 产品原型交付及后续前端改动。
+负责人为黄小娟。当前工作台源码、测试和运行说明见 [Qizhi_AI_Operations](Qizhi_AI_Operations/README.md)。`patches/` 保留早期前端联调记录，无需重复应用。
 
-## 内容
+## 本机运行
 
-- `Qizhi_AI_Operations/`：可运行 Web 原型，共 9 个页面（运营总览、数据看板、账号管理、运营日历、公益案例库、AI 分析与选题、发布与验证、传播效果分析、数据导入）。当前源码为已应用 V0.2 联调与 V0.3 网页改进后的工作树快照。
-- `patches/`：V0.2 前端联调补丁、V0.3 网页改进补丁、SHA256 与说明，保留改动来源，便于回溯。源码目录已包含这些改动，补丁无需重复应用。
-
-## 运行
+安装 Node.js 24 后，进入 `Qizhi_AI_Operations` 并双击 `启动齐志工作台.cmd`。也可在本目录执行以下命令。
 
 ```powershell
-cd Qizhi_AI_Operations\frontend
+cd Qizhi_AI_Operations
 npm ci
-npm run dev
+npm --prefix frontend ci
 npm test
 npm run build
+node backend/src/local.mjs
 ```
+
+打开[工作台](http://127.0.0.1:5173/)，在[系统配置](http://127.0.0.1:5173/settings)测试 Mock 模型。在[公益选题](http://127.0.0.1:5173/topics)和[运营报告](http://127.0.0.1:5173/analytics)生成并审核记录。配置页面限本机启动器使用。外部模型、远程部署和正式发布仍待验证。
 
 ## 入库说明与缺口
 

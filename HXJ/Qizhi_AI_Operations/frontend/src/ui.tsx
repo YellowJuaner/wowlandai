@@ -28,7 +28,7 @@ export const date = (value: string | null | undefined) => value ? value.slice(0,
 
 export function SourceBadge() {
   const { source } = useSource();
-  return <span className={source === 'real' ? 'source-chip' : 'demo-chip'}>{DATA_SOURCE_META[source].badge}</span>;
+  return <span className={source === 'demo' ? 'demo-chip' : 'source-chip'}>{DATA_SOURCE_META[source].badge}</span>;
 }
 
 /** 扩展层（契约建议）功能的统一标识。 */

@@ -1,0 +1,419 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/system/config",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "provider": "mock",
+        "model": "mock-model",
+        "prompt_version": "v1.2.0",
+        "backend_version": "v1"
+      },
+      "meta": {
+        "request_id": "req_452709fd30144d2d9c2b11f0cea3f10c",
+        "timestamp": "2026-12-14T13:40:20.135Z"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/topics/generate",
+    "body": {
+      "source": "demo"
+    },
+    "status": 422,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "请求数据校验失败",
+        "details": [
+          {
+            "field": "platforms",
+            "reason": "invalid_type"
+          }
+        ]
+      },
+      "meta": {
+        "request_id": "req_a05126e0c6464f95926d84baa4eca0a5",
+        "timestamp": "2026-12-14T13:40:20.167Z"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/topics/generate",
+    "body": {
+      "source": "demo",
+      "platforms": [
+        "示例平台"
+      ],
+      "user_requirement": "分析可验证的公益选题"
+    },
+    "status": 201,
+    "response": {
+      "success": true,
+      "data": {
+        "topic_id": "TOPIC-GEN-9f059dd3-d9dd-4589-a082-a6e8c3719e10",
+        "topic_title": "DEMO 志愿者经历：从真实经验到可参与行动",
+        "topic_summary": "围绕已有公益案例提炼可执行、可验证的传播主题。",
+        "target_audience": "关注公益议题的普通公众",
+        "evidence_case_ids": [
+          "CASE_DEMO_001"
+        ],
+        "evidence_metric_ids": [
+          "METRIC_DEMO_001"
+        ],
+        "recommendation_reason": "依据案例 CASE_DEMO_001 设计，并明确把建议作为待验证假设。",
+        "recommended_platforms": [
+          "示例平台"
+        ],
+        "suggested_format": "短视频口播加案例图卡",
+        "suggested_hook": "一个真实案例，普通人可以怎样参与？",
+        "suggested_cta": "邀请用户查看官方参与方式并反馈行动结果。",
+        "validation_metrics": [
+          {
+            "metric_name": "非粉丝观看占比",
+            "measurement_method": "发布后7天从平台后台读取，暂无目标值"
+          },
+          {
+            "metric_name": "主页访问",
+            "measurement_method": "按同一账号同窗口比较"
+          }
+        ],
+        "limitations": [
+          "当前使用离线或演示数据，不能代表真实平台表现。",
+          "需要人工核实案例事实、平台口径和机构参与方式。"
+        ],
+        "confidence": "low",
+        "review_status": "pending",
+        "prompt_version": "v1.2.0",
+        "model_name": "mock-model",
+        "created_at": "2026-12-14T13:40:20.173Z",
+        "source": "demo",
+        "provider": "mock",
+        "latency_ms": 0,
+        "request_id": "req_4be302afeeb445689c17b8f29c2a0a97",
+        "input_summary": {
+          "source": "demo",
+          "platform_count": 1,
+          "has_requirement": true
+        },
+        "retries": [],
+        "context_counts": {
+          "cases": 1,
+          "posts": 0,
+          "metrics": 1
+        }
+      },
+      "meta": {
+        "request_id": "req_4be302afeeb445689c17b8f29c2a0a97",
+        "timestamp": "2026-12-14T13:40:20.175Z"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/reports/generate",
+    "body": {
+      "source": "demo",
+      "account_id": "CHANNEL_DEMO_001",
+      "platform": "示例平台",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30"
+    },
+    "status": 201,
+    "response": {
+      "success": true,
+      "data": {
+        "report_id": "REPORT-GEN-4aee4d0b-c3bd-45bc-9598-4d997a66c05a",
+        "report_title": "CHANNEL_DEMO_001运营分析报告",
+        "account_id": "CHANNEL_DEMO_001",
+        "platform": "示例平台",
+        "period_start": "2026-11-01",
+        "period_end": "2026-11-30",
+        "data_status": "partial",
+        "executive_summary": "本报告基于1条可用指标生成，结论需要结合同账号历史和平台后台进一步核验。",
+        "key_findings": [
+          {
+            "finding": "当前样例中可用播放指标的记录数为 1",
+            "type": "fact",
+            "evidence_metric_ids": [
+              "METRIC_DEMO_001"
+            ],
+            "confidence": "low"
+          }
+        ],
+        "anomalies": [],
+        "recommendations": [
+          {
+            "action": "补充同一账号、同一周期的完整指标",
+            "reason": "当前样本不足以支持稳定趋势判断。",
+            "expected_metric": "数据完整率",
+            "priority": "high"
+          }
+        ],
+        "limitations": [
+          "当前数据可能是 DEMO 样例、公开快照或机构授权数据。",
+          "播放、互动与月捐结果不能直接互相推断。"
+        ],
+        "review_status": "pending",
+        "prompt_version": "v1.2.0",
+        "model_name": "mock-model",
+        "created_at": "2026-12-14T13:40:20.182Z",
+        "source": "demo",
+        "provider": "mock",
+        "latency_ms": 0,
+        "request_id": "req_601d7666963448ff86693eb37955a42d",
+        "input_summary": {
+          "source": "demo",
+          "period_start": "2026-11-01",
+          "period_end": "2026-11-30",
+          "has_requirement": false
+        },
+        "retries": [],
+        "context_counts": {
+          "cases": 0,
+          "posts": 1,
+          "metrics": 1
+        }
+      },
+      "meta": {
+        "request_id": "req_601d7666963448ff86693eb37955a42d",
+        "timestamp": "2026-12-14T13:40:20.184Z"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/topics/TOPIC-GEN-9f059dd3-d9dd-4589-a082-a6e8c3719e10/review",
+    "body": {
+      "action": "reject",
+      "comment": "测试驳回"
+    },
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "topic_id": "TOPIC-GEN-9f059dd3-d9dd-4589-a082-a6e8c3719e10",
+        "topic_title": "DEMO 志愿者经历：从真实经验到可参与行动",
+        "topic_summary": "围绕已有公益案例提炼可执行、可验证的传播主题。",
+        "target_audience": "关注公益议题的普通公众",
+        "evidence_case_ids": [
+          "CASE_DEMO_001"
+        ],
+        "evidence_metric_ids": [
+          "METRIC_DEMO_001"
+        ],
+        "recommendation_reason": "依据案例 CASE_DEMO_001 设计，并明确把建议作为待验证假设。",
+        "recommended_platforms": [
+          "示例平台"
+        ],
+        "suggested_format": "短视频口播加案例图卡",
+        "suggested_hook": "一个真实案例，普通人可以怎样参与？",
+        "suggested_cta": "邀请用户查看官方参与方式并反馈行动结果。",
+        "validation_metrics": [
+          {
+            "metric_name": "非粉丝观看占比",
+            "measurement_method": "发布后7天从平台后台读取，暂无目标值"
+          },
+          {
+            "metric_name": "主页访问",
+            "measurement_method": "按同一账号同窗口比较"
+          }
+        ],
+        "limitations": [
+          "当前使用离线或演示数据，不能代表真实平台表现。",
+          "需要人工核实案例事实、平台口径和机构参与方式。"
+        ],
+        "confidence": "low",
+        "review_status": "rejected",
+        "prompt_version": "v1.2.0",
+        "model_name": "mock-model",
+        "created_at": "2026-12-14T13:40:20.173Z",
+        "source": "demo",
+        "provider": "mock",
+        "latency_ms": 0,
+        "request_id": "req_4be302afeeb445689c17b8f29c2a0a97",
+        "input_summary": {
+          "source": "demo",
+          "platform_count": 1,
+          "has_requirement": true
+        },
+        "retries": [],
+        "context_counts": {
+          "cases": 1,
+          "posts": 0,
+          "metrics": 1
+        },
+        "reviewed_at": "2026-12-14T13:40:20.187Z",
+        "review_request_id": "req_9b3bd27e658a44ce81fd018e748ba838"
+      },
+      "meta": {
+        "request_id": "req_9b3bd27e658a44ce81fd018e748ba838",
+        "timestamp": "2026-12-14T13:40:20.187Z"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/topics/TOPIC-GEN-9f059dd3-d9dd-4589-a082-a6e8c3719e10/review",
+    "body": {
+      "action": "reject"
+    },
+    "status": 409,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "REVIEW_STATE_ERROR",
+        "message": "记录已审核，请刷新后查看",
+        "details": []
+      },
+      "meta": {
+        "request_id": "req_ee682bff7e044181a30a3c5039e19052",
+        "timestamp": "2026-12-14T13:40:20.190Z"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/import/accounts/preview",
+    "body": [
+      {
+        "account_id": "EX_A01",
+        "account_name": "示例志愿服务账号",
+        "platform": "示例平台"
+      }
+    ],
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "preview_token": "prev_56cdbae70a3b4a858d73bedab1089a9a",
+        "request_id": "req_5c15f2994eb54d6fac4b4b47deb1a81e",
+        "skipped": 0,
+        "type": "accounts",
+        "total": 1,
+        "successful": 1,
+        "failed": 0,
+        "issues": [],
+        "rows": [
+          {
+            "account_id": "EX_A01",
+            "account_name": "示例志愿服务账号",
+            "platform": "示例平台",
+            "organization": null,
+            "status": null
+          }
+        ]
+      },
+      "meta": {
+        "request_id": "req_5c15f2994eb54d6fac4b4b47deb1a81e",
+        "timestamp": "2026-12-14T13:40:20.192Z"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/import/accounts",
+    "body": {
+      "preview_token": "prev_56cdbae70a3b4a858d73bedab1089a9a"
+    },
+    "status": 201,
+    "response": {
+      "success": true,
+      "data": {
+        "import_id": "IMP-6f507197-f0b9-4ded-a7cf-5346cf9b313c",
+        "type": "accounts",
+        "request_id": "req_103716676ec14bd4a7f8e3814e8c39ec",
+        "preview_request_id": "req_5c15f2994eb54d6fac4b4b47deb1a81e",
+        "digest": "ba5344fb760c549fe7c32a40bd38d4204c253a0cd86ba9a6cb2de6a08ac34836",
+        "successful": 1,
+        "failed": 0,
+        "skipped": 0,
+        "id_field": "account_id",
+        "row_count": 1,
+        "created_at": "2026-12-14T13:40:20.194Z"
+      },
+      "meta": {
+        "request_id": "req_103716676ec14bd4a7f8e3814e8c39ec",
+        "timestamp": "2026-12-14T13:40:20.194Z"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/imports/IMP-6f507197-f0b9-4ded-a7cf-5346cf9b313c",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "import_id": "IMP-6f507197-f0b9-4ded-a7cf-5346cf9b313c",
+        "type": "accounts",
+        "request_id": "req_103716676ec14bd4a7f8e3814e8c39ec",
+        "preview_request_id": "req_5c15f2994eb54d6fac4b4b47deb1a81e",
+        "digest": "ba5344fb760c549fe7c32a40bd38d4204c253a0cd86ba9a6cb2de6a08ac34836",
+        "successful": 1,
+        "failed": 0,
+        "skipped": 0,
+        "id_field": "account_id",
+        "row_count": 1,
+        "created_at": "2026-12-14T13:40:20.194Z",
+        "rows": [
+          {
+            "row": 2,
+            "data": {
+              "account_id": "EX_A01",
+              "account_name": "示例志愿服务账号",
+              "platform": "示例平台",
+              "organization": null,
+              "status": null
+            }
+          }
+        ]
+      },
+      "meta": {
+        "request_id": "req_729d4cd1546e495283a27ce8c82d54ff",
+        "timestamp": "2026-12-14T13:40:20.195Z"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/import/accounts/preview",
+    "body": [
+      {
+        "account_id": "EX_A01",
+        "account_name": "示例志愿服务账号",
+        "platform": "示例平台"
+      }
+    ],
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "preview_token": "prev_bebfe5bf1ee4441a910dd641699a739e",
+        "request_id": "req_667ec577ea104e388f720ddad4a1a7b4",
+        "skipped": 0,
+        "type": "accounts",
+        "total": 1,
+        "successful": 0,
+        "failed": 1,
+        "issues": [
+          {
+            "row": 2,
+            "field": "account_id",
+            "reason": "duplicate_or_existing_id"
+          }
+        ],
+        "rows": []
+      },
+      "meta": {
+        "request_id": "req_667ec577ea104e388f720ddad4a1a7b4",
+        "timestamp": "2026-12-14T13:40:20.198Z"
+      }
+    }
+  }
+]

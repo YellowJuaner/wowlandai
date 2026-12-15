@@ -1,0 +1,21 @@
+{
+  "name": "qizhi-ai-operations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "backend": "node backend/src/server.mjs",
+    "test:browser": "node tests/browser-acceptance.mjs",
+    "test:backend": "node --test backend/src/*.test.mjs",
+    "test": "npm run test:backend && npm --prefix frontend test",
+    "build": "npm --prefix frontend run build",
+    "ai:smoke-test": "node backend/src/smoke.mjs",
+    "ai:smoke-mock": "node backend/src/smoke.mjs --mock"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "zod": "^4.6.7"
+  }
+}
