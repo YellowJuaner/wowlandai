@@ -1,3 +1,4 @@
+import { institutionContext } from './ai';
 import demoChannelsJson from '../mock/channels.json';
 import demoPostsJson from '../mock/posts.json';
 import demoCasesJson from '../mock/cases.json';
@@ -13,13 +14,13 @@ import realPlansJson from '../mock/real/plans.json';
 import type { Channel, ContractData } from '../types/contract';
 
 /**
- * 首周原型有两个互不混用的数据集：
+ * 机构数据通过 API 独立读取。另有两组只读快照：
  * - demo：随包 V0.1 DEMO 样例，可本地新增/编辑账号；
  * - real：李彦颜 V0.2 真实公开数据快照（15 账号 / 15 案例 / 3 条离线 AI 选题），只读。
  *
- * 页面只依赖 loadData()；第二周接入正式 API 时替换本文件内部实现即可。
+ * 页面只依赖 loadData()。
  */
-export type DataSource = 'demo' | 'real';
+export type DataSource = 'demo' | 'real' | 'institution';
 
 export const DATA_SOURCE_META: Record<DataSource, {
   badge: string;
@@ -41,6 +42,13 @@ export const DATA_SOURCE_META: Record<DataSource, {
     topbar: '公开数据只读 · 未连接平台 API',
     note: '真实公开数据快照：15 个账号、15 条案例、3 条离线 AI 选题；不含 Post / Metric / Plan 记录，未连接平台 API。',
     loading: '正在读取真实公开数据…',
+  },
+  institution: {
+    badge: '机构授权数据',
+    foot: '机构导入 · 授权数据',
+    topbar: '机构数据 · 按授权范围使用',
+    note: '当前读取后端机构导入数据；仅在机构确认授权和审核责任后用于 AI 分析。',
+    loading: '正在读取机构数据…',
   },
 };
 
@@ -96,6 +104,7 @@ function readSavedChannels(): Channel[] | null {
  */
 export async function loadData(source: DataSource = 'demo'): Promise<ContractData> {
   if (source === 'real') return REAL_DATA;
+  if (source === 'institution') return institutionContext();
   return {
     ...DEMO_DATA,
     channels: readSavedChannels() ?? DEMO_DATA.channels,

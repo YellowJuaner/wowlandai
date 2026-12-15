@@ -46,7 +46,7 @@ const isPlanReview = (v: unknown): v is PlanReview => typeof v === 'object' && v
 const isTopicValidation = (v: unknown): v is TopicValidation => typeof v === 'object' && v !== null && typeof (v as TopicValidation).topic_id === 'string' && Array.isArray((v as TopicValidation).validation_post_ids) && (v as TopicValidation).data_status === 'demo';
 
 export function loadExtension(source: DataSource): ExtensionData {
-  if (source === 'real') return EMPTY_EXTENSION;
+  if (source !== 'demo') return EMPTY_EXTENSION;
   return {
     ...DEMO_EXT,
     planReviews: readLocal(PLAN_REVIEW_KEY, isPlanReview) ?? DEMO_EXT.planReviews,

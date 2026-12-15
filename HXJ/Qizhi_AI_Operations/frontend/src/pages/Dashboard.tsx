@@ -30,7 +30,7 @@ function TrafficBar({ m }: { m: PostWindowMetric }) {
 export default function Dashboard({ data }: PageProps) {
   const { source } = useSource();
   const { ext } = useExtension();
-  const isReal = source === 'real';
+  const isReadOnly = source !== 'demo';
   const channelsWithData = data.channels.filter(c => ext.snapshots.some(s => s.channel_id === c.channel_id) || data.posts.some(p => p.channel_id === c.channel_id && ext.windowMetrics.some(m => m.post_id === p.post_id)));
   const [channelId, setChannelId] = useState(channelsWithData[0]?.channel_id ?? '');
   const [win, setWin] = useState<MetricWindow>('7d');
@@ -45,7 +45,7 @@ export default function Dashboard({ data }: PageProps) {
   return <>
     <Header title="数据看板" subtitle="参考抖音创作者中心的数据总览与作品数据：按账号看本周变化、单条作品 24 小时 / 7 天表现，以及与本账号历史的对比。" action={<><ProposalBadge /><SourceBadge /></>} />
     <div className="notice">只在同一账号内比较。播放、互动保持平台原口径，不跨账号或跨平台相加；“破圈”优先看非粉丝观看占比、推荐流量占比和粉丝净增。月捐转化只用机构月捐工具按渠道专属入口统计的人数，不从互动推断。</div>
-    {isReal || !channelsWithData.length ? <Panel title="账号数据"><PendingContract what="账号周快照与作品窗口指标" /></Panel> : <>
+    {isReadOnly || !channelsWithData.length ? <Panel title="账号数据"><PendingContract what="账号周快照与作品窗口指标" /></Panel> : <>
       <div className="filters dash-filters">
         <label>账号<select value={channelId} onChange={e => { setChannelId(e.target.value); setOpenPost(null); }}>{channelsWithData.map(c => <option key={c.channel_id} value={c.channel_id}>{c.platform} · {c.account_name}</option>)}</select></label>
         <label>观察窗口<select value={win} onChange={e => setWin(e.target.value as MetricWindow)}><option value="24h">发布后 24 小时</option><option value="7d">发布后 7 天</option></select></label>

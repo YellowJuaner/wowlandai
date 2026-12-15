@@ -22,12 +22,12 @@ function downloadJson(name: string, value: unknown) {
 export default function Workflow({ data }: PageProps) {
   const { source } = useSource();
   const { ext, updatePlanReview, updateTopicValidation } = useExtension();
-  const isReal = source === 'real';
+  const isReadOnly = source !== 'demo';
   const [msg, setMsg] = useState<{ plan: string; text: string } | null>(null);
   const [briefs, setBriefs] = useState<ContentBrief[]>([]);
   const [drafts, setDrafts] = useState<ContentDraft[]>([]);
   const [draftErrors, setDraftErrors] = useState<string[]>([]);
-  const allPosts = isReal ? data.posts : [...data.posts, ...DEMO_EXT_POSTS];
+  const allPosts = isReadOnly ? data.posts : [...data.posts, ...DEMO_EXT_POSTS];
 
   const reviewOf = (planId: string): PlanReview => ext.planReviews.find(r => r.plan_id === planId) ?? { plan_id: planId, review_state: 'draft', checklist: [], reviewer_role: null, updated_at: today(), data_status: 'demo' };
   const toggle = (r: PlanReview, id: string) => updatePlanReview({ ...r, checklist: r.checklist.includes(id) ? r.checklist.filter(x => x !== id) : [...r.checklist, id], updated_at: today() });
@@ -68,7 +68,7 @@ export default function Workflow({ data }: PageProps) {
     <div className="flow-strip" aria-label="闭环流程">{['选题', '计划', '简报交创作组', '草稿回传', '发布前检查', '人工发布', '导入数据', '复盘', '回写选题'].map((s, i) => <span key={s}><b>{i + 1}</b>{s}</span>)}</div>
 
     <Panel title="发布前检查（A6）" extra={<span className="muted">清单条目为建议稿，待机构确认</span>}>
-      {isReal ? <PendingContract what="计划与审核记录" /> : data.plans.length ? data.plans.map(p => {
+      {isReadOnly ? <PendingContract what="计划与审核记录" /> : data.plans.length ? data.plans.map(p => {
         const r = reviewOf(p.plan_id);
         const miss = missingRequired(r.checklist);
         const topic = data.topics.find(t => t.topic_id === p.topic_id);
@@ -96,7 +96,7 @@ export default function Workflow({ data }: PageProps) {
 
     <Panel title="内容创作组接口" extra={<NavLink className="text-link" to="/topics">查看选题 →</NavLink>}>
       <p className="muted">本工作台不生成宣传成品。与内容创作组通过两个 JSON 交接，格式见 <code>docs/content_creation_interface.md</code>：① “导出创作简报”把选题、证据出处、局限和必须遵守的约束交给创作组；② 创作组按 <code>ContentDraft</code> 格式回传草稿元数据（不含素材本体），上传后计划自动进入“待审核”。</p>
-      {isReal ? <PendingContract what="计划" /> : <>
+      {isReadOnly ? <PendingContract what="计划" /> : <>
         <label className="file-drop">上传创作组草稿 JSON<input type="file" accept=".json,application/json" onChange={e => onDraft(e.target.files?.[0])} /></label>
         {!briefs.length && <p className="muted">先在上方导出一份简报，草稿的 brief_id 必须对应已导出的简报。</p>}
         {draftErrors.length > 0 && <ul className="form-error" role="alert">{draftErrors.map(e => <li key={e}>{e}</li>)}</ul>}
@@ -105,7 +105,7 @@ export default function Workflow({ data }: PageProps) {
     </Panel>
 
     <Panel title="选题验证（A9）" extra={<span className="muted">复盘后把结论写回选题假设</span>}>
-      {isReal ? <PendingContract what="选题验证记录" /> : data.topics.length ? data.topics.map(t => {
+      {isReadOnly ? <PendingContract what="选题验证记录" /> : data.topics.length ? data.topics.map(t => {
         const v = ext.topicValidations.find(x => x.topic_id === t.topic_id);
         const linked = v?.validation_post_ids ?? [];
         return <div key={t.topic_id} className="validation">

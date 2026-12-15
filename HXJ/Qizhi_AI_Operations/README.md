@@ -1,64 +1,72 @@
-# 齐志公益 AI 多平台账号运营管理工作台 · 第二周原型
+# 齐志公益 AI 多平台账号运营管理工作台
 
-本仓库是黄小娟负责的 Web 原型，已接入李彦颜 V0.2 真实公开数据快照。2026-12-01 起，借鉴抖音创作者中心“数据总览、作品数据”的运营思路，新增数据看板、发布与验证、数据导入三个页面，并为内容创作组预留了交接接口。侧边栏共 9 个页面。
+## 在 Windows 打开
 
-侧边栏可在 **DEMO 样例** 和 **真实公开数据 V0.2** 之间切换，两套数据不混用：
+1. 使用 Node.js 24 和 npm。若收到压缩包，先完整解压到新目录。双击根目录的 **启动齐志工作台.cmd**。首次缺少依赖时脚本会联网安装，缺少 `frontend/dist/index.html` 时会构建前端。
+2. 保持窗口打开。出现工作台地址后，点击下表链接或复制到这台电脑的浏览器。若提示端口占用，先检查已有服务。按 `Ctrl+C` 停止。
+3. 默认使用离线 Mock，无需密钥。先选择「DEMO 样例」，在选题页点「生成选题」。在报告页选「DEMO 账号」，起止日期都填 `2026-11-26`，点「生成报告」。核对引用与局限，再选择「审核通过」或「驳回」。生成和审核会保存，审核后不能重复提交。
 
-- **DEMO 模式：** 读取 `contracts/examples/` 的 V0.1 样例和 `frontend/src/mock/ext/` 的扩展样例。账号、审核状态、选题验证的修改只保存在当前浏览器。
-- **真实数据模式：** 读取 `frontend/src/mock/real/`，包含 15 个账号、15 条案例、3 条离线 AI 选题。只读，不连接机构账号或平台 API。扩展层功能在这个模式下显示“待契约确认”。
+|入口|默认地址|用途|
+|---|---|---|
+|Web 工作台|[首页](http://127.0.0.1:5173/)|切换数据源和浏览原有页面|
+|AI 公益选题|[选题页](http://127.0.0.1:5173/topics)|选择平台、输入要求、查看依据与审核历史|
+|AI 辅助运营报告|[分析页](http://127.0.0.1:5173/analytics)|按账号和日期生成、审核报告|
+|机构导入|[导入页](http://127.0.0.1:5173/import)|下载模板、预览校验、确认入库|
+|系统配置|[本机配置页](http://127.0.0.1:5173/settings)|模型连接测试、两类提示词版本、平台地址与调用记录|
+|运维|[健康检查](http://127.0.0.1:5180/health) · [安全配置](http://127.0.0.1:5173/api/v1/system/config)|核对服务状态、模型名和 Prompt 版本|
 
-机构选定的标志原图在 `frontend/public/assets/qizhi-logo.png`，色值见 `docs/ui_design.md`。
+`127.0.0.1` 仅限本机。工作台与后端共享同一服务实例。启动脚本使用已有生产构建，修改前端后请重新执行 `npm run build`，刷新页面。修改后端或 `.env` 后重启服务。
 
-## 运行
+## 本机系统配置
 
-环境：前端需要 Node.js 20.19+ 或 22.12+。`npm test` 会直接导入 `.ts` 源文件，需要 **Node.js 22.18+**（或 23.6+）。本次验证用的是 Node.js 22.23 和 24.14。
+使用 Node.js 24。首次从源码运行时，在本项目目录双击 `启动齐志工作台.cmd`，或依次运行 `npm ci`、`npm --prefix frontend ci`、`npm run build` 和 `node backend/src/local.mjs`。进入侧栏「系统配置」，先用 Mock 测试连接，再分别查看公益选题和运营报告的提示词。恢复历史内容会保留此前的版本。平台地址仅供保存，未接入账号授权或自动发布。
+
+配置接口只在本机启动器中启用，并限制本机同源访问。单独运行 `npm run backend` 或通过反向代理访问时，配置接口不可用。保存的模型凭据加密存放在本机数据库中，主密钥位于运行账户的 `~/.qizhi/workbench.key`。更换机器前应分别安全备份，均不得提交到仓库。界面仅显示密钥是否已保存。
+
+## 选择数据源和模型
+
+- DEMO 是虚构数据。真实公开数据 V0.2 是本地只读快照，缺少自有账号指标时，报告会提示数据不足。机构授权数据来自本机 SQLite 的确认批次。原有浏览器本地编辑不自动写入机构库。
+- 导入前先核实授权并脱敏。按账号、内容、指标的顺序导入，案例可单独导入。未知量留空。完成后选择「机构授权数据」。参阅[机构模板与四份关联样例](docs/institution_data_template.md)。
+- `source=real` 仅表示选择公开快照。后端默认读取 `AI_PROVIDER`，本机启动器优先使用已保存的模型配置。要启用外部模型，按[连通性验证](docs/ai_smoke_test.md)配置和检查。当前没有抖音、微信、B 站或月捐后台直连，也不会自动发布内容。
+
+## 开发与复验
+
+在项目根目录运行。开发模式和双击启动共用端口，请先停止已运行的实例。`npm ci` 会重装相应依赖目录。
 
 ```powershell
-cd Qizhi_AI_Operations\frontend
 npm ci
-npm run dev        # 浏览器打开终端显示的地址，通常为 http://127.0.0.1:5173/
-npm test           # 15 项
-npm run build      # 产物在 frontend/dist/
+npm --prefix frontend ci
+npm test
+npm run build
+npm run ai:smoke-mock
+npm run ai:smoke-test
 ```
 
-要清除本地演示修改，清除浏览器里该站点的 localStorage 即可。
+如需热更新，在一个终端运行 `npm run backend`，另一个终端运行 `npm --prefix frontend run dev`。开发前端默认请求 `http://127.0.0.1:5180`，生产默认同源。构建变量 `VITE_API_BASE` 只能填写公开服务地址，不要放密钥。浏览器验收另需可用的 Playwright 和 Chromium 或 Edge，见[验收报告](docs/phase2_acceptance_report.md)。
 
-## 页面
+## 服务器部署边界
 
-| 页面 | 内容 | 数据 |
-|---|---|---|
-| 01 运营总览 | 账号数、近期内容、待办、账号核实情况 | 契约 V0.2 |
-| 02 数据看板 | 账号周概况（粉丝净增、发布数、播放、主页访问）、单条作品复盘卡（24 小时 / 7 天、完播率、非粉丝占比、流量来源）、同账号基线对比、渠道月捐转化 | 扩展层（契约建议） |
-| 03 账号管理 | 台账、搜索筛选、核实条、DEMO 新增与编辑 | 契约 V0.2 |
-| 04 运营日历 | 月视图、预置公益节点、计划列表 | 契约 V0.2 |
-| 05 公益案例库 | 筛选排序、详情、被引用的选题 | 契约 V0.2 |
-| 06 AI 分析与选题 | 选题、证据跳转、局限 | 契约 V0.2 |
-| 07 发布与验证 | 发布前检查清单与审核状态、内容创作组简报导出与草稿导入、选题验证结论回写 | 扩展层（契约建议） |
-| 08 传播效果分析 | 原始指标 | 契约 V0.2 |
-| 09 数据导入 | 下载模板、上传 CSV、逐行校验与预览（不写入） | 扩展层（契约建议） |
+运行需要 Node.js 24、根目录 `package.json` 和锁文件、`backend/src`、`backend/prompts`、`frontend/src/mock`、`frontend/dist`。只上传 `dist` 会缺少 AI、审核及导入服务。将解压目录放在 Web 根目录之外，执行 `npm ci --omit=dev`，以专用低权限账号从项目根目录运行 `npm run backend`，由主机进程管理器托管。持久化并限制访问 `backend/data/`，数据库为 `qizhi.sqlite`。更新前先停服备份数据库和配置，保留原持久目录。勿上传本机 `.env` 或业务库。
 
-## 代码结构
+以下是同机 Nginx **已有受限站点**的配置片段，假设项目位于 `/srv/qizhi`。前端只暴露 `dist`。默认一次重试时，代理等待时间需覆盖两次模型调用。调整超时或重试数时同步调整网关。保留原站点并在重载前检查配置。
 
-- `src/App.tsx`：路由、数据源切换，以及首周的 6 个页面。
-- `src/ui.tsx`：共用的上下文和小组件。
-- `src/pages/`：`Dashboard.tsx`、`Workflow.tsx`、`ImportCenter.tsx`。
-- `src/types/contract.ts`：正式契约类型。`src/types/extension.ts`：**扩展层类型，是契约建议，不是正式契约**。
-- `src/services/data.ts`：契约数据读取。`extension.ts`：扩展数据读取。`analytics.ts`：看板计算。`importer.ts`：CSV 校验。`workflow.ts`：检查清单与状态流转。`contentBridge.ts`：内容创作组接口。
-- `tests/`：契约 DEMO、V0.2 真实快照和扩展层的测试。
+```nginx
+root /srv/qizhi/frontend/dist;
+index index.html;
+client_max_body_size 3m;
+location /api/ {
+    proxy_pass http://127.0.0.1:5180;
+    proxy_read_timeout 135s;
+}
+location = /health { proxy_pass http://127.0.0.1:5180; }
+location /assets/ { try_files $uri =404; }
+location / { try_files $uri $uri/ /index.html; }
+```
 
-## 数据与交接
+目前没有正式登录、角色权限或机构隔离。仅供受控环境验证。上线前需配置访问控制、HTTPS、备份与日志轮转，并核对审核人身份与机构数据授权。不要向公网直接开放服务端口。服务器部署和公网验收尚未执行。
 
-- `contracts/` 由李彦颜唯一维护，本轮没有改动。扩展层需要的新字段整理在 `docs/contract_proposal_v0.3.md`，等她确认。
-- `docs/content_creation_interface.md`：和内容创作组交接用的 `ContentBrief`、`ContentDraft` 格式。
-- `docs/product_architecture.md`：功能架构，以及参考抖音创作者中心整理的 A1–A15。
-- `docs/test_report.md`：验证记录。
+## 查阅文档
 
-## 口径约束
+[第二阶段验收报告](docs/phase2_acceptance_report.md) · [API v1](docs/api_protocol_v1.md) · [调用示例](docs/api_usage.md) · [错误与日志](docs/error_codes.md) · [模型协议](docs/model_provider_protocol.md) · [提示词工程](docs/prompt_engineering.md) · [选题](docs/ai_topic_generation.md) · [报告](docs/ai_report_generation.md) · [导入协议](docs/data_import_protocol.md)
 
-- 未知值显示“暂无数据”，不当作 0。
-- 只在同一账号内比较，不跨账号或跨平台相加。
-- 月捐转化只用机构月捐工具按渠道专属官方入口统计的新增人数，算的是每千次播放和每次主页访问带来的新增月捐。它说明这个入口在这一周带来了多少人，不能归因到单条作品。没有记录时不计算，也不从互动推断。
-
-## 当前限制
-
-扩展层的数据只有 DEMO 样例。真实数据模式下，看板、审核和导入都要等契约确认和试点账号授权后才能启用。数据导入只做校验和预览，不入库。审核状态和选题验证只存在浏览器本地。没有正式后端、数据库、平台 API、自动发布和内容生成。
+保留 `contracts/` 首轮建议契约 V0.1。前后端 API v1 和导入格式单独版本化，未变更原契约。

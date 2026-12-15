@@ -27,14 +27,16 @@ export interface Post {
 
 export interface Case {
   case_id: string;
-  organization: string;
-  platform: string;
+  organization: Optional<string>;
+  platform: Optional<string>;
+  source?: string;
+  verified?: boolean;
   title: string;
   source_url?: Optional<string>;
   publish_time?: Optional<string>;
   collected_at?: Optional<string>;
   topic: string;
-  content_type: string;
+  content_type: Optional<string>;
   summary: string;
   views?: Optional<number>;
   reads?: Optional<number>;
@@ -50,6 +52,13 @@ export interface Metric {
   metric_id: string;
   post_id: string;
   collected_at: string;
+  period_start?: string;
+  period_end?: string;
+  saves?: Optional<number>;
+  followers_gained?: Optional<number>;
+  profile_visits?: Optional<number>;
+  donation_clicks?: Optional<number>;
+  donation_conversions?: Optional<number>;
   views?: Optional<number>;
   reads?: Optional<number>;
   likes?: Optional<number>;
