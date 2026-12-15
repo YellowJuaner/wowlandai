@@ -9,14 +9,14 @@ import { promptFile } from './context.mjs';
 import { parseJson } from './structuredOutputParser.mjs';
 import { PROMPT_VERSION } from './promptBuilder.mjs';
 import { transaction } from './generationRecordService.mjs';
+import { platformInput, platformSettings } from './platformPolicy.mjs';
 
 const revision = z.number().int().nonnegative();
-const modelInput = z.strictObject({ revision, provider:z.enum(['mock','openai-compatible']),
+const modelInput = z.strictObject({ revision, provider:z.enum(['mock','openai-compatible','deepseek','qwen','doubao','zhipu','kimi','siliconflow','custom']),
   base:z.string().trim().max(512).default(''), model:z.string().trim().max(150).default(''),
   key:z.string().trim().max(4096).default(''), clear:z.boolean().default(false) });
 const text = z.string().trim().min(1).max(8000);
 const promptInput = z.strictObject({ revision, kind:z.enum(['topic','report']), system:text, user:text });
-const platformInput = z.strictObject({ revision, endpoints:z.strictObject({douyin:z.string(), wechat:z.string(), bilibili:z.string()}) });
 const conflict = () => { throw new ApiError(409,'SETTINGS_CHANGED','设置已更新，请刷新页面后再试'); };
 const keyFile = join(homedir(), '.qizhi', 'workbench.key');
 function masterKey(file, create) {
@@ -40,7 +40,7 @@ function unseal(data, file) {
   return JSON.parse(Buffer.concat([cipher.update(bytes.subarray(28)),cipher.final()]).toString());
 }
 function validBase(raw) {
-  return raw && raw.length <= 512 && !/[\s?#\\]/.test(raw) && configured({provider:'openai-compatible',base:raw,key:'test',model:'test'});
+  return raw && raw.length <= 512 && !/[\s?#\\]/.test(raw) && configured({provider:'custom',base:raw,key:'test',model:'test'});
 }
 function localOnly(req,res,next) {
   const host = req.headers.host;
@@ -67,7 +67,6 @@ export function localSettings({app,db,defaults,success,secretFile=keyFile}) {
     db.prepare('INSERT OR REPLACE INTO local_settings VALUES (?,?,?)').run(name,rev+1,JSON.stringify(value));
   }
   const modelRow = () => get('model',{provider:defaults.provider});
-  const endpoints = () => get('platforms',{endpoints:{douyin:'',wechat:'',bilibili:''}});
   function remote(row) {
     if (row.encrypted) {
       try { return unseal(row.encrypted,secretFile); } catch { return {locked:true}; }
@@ -106,7 +105,7 @@ export function localSettings({app,db,defaults,success,secretFile=keyFile}) {
     return {model:{revision:row.revision,provider:row.provider,model:r.model||'',base:r.base||'',hasKey:Boolean(r.key),locked:!!r.locked},
       runtime:{model:cfg.model,configured:configured(cfg),allowInstitution:!!cfg.allowInstitution,uptime:Math.floor(process.uptime()),
         database:db.prepare('SELECT 1 AS ok').get().ok===1},
-      platforms:endpoints(), prompts:{topic:prompt('topic',20), report:prompt('report',20)},
+      platforms:platformSettings(db), prompts:{topic:prompt('topic',20), report:prompt('report',20)},
       events:db.prepare('SELECT * FROM model_events ORDER BY id DESC LIMIT 30').all()};
   }
   function track(e) {
@@ -159,8 +158,8 @@ export function localSettings({app,db,defaults,success,secretFile=keyFile}) {
   });
   app.post(`${path}/platforms`,(req,res)=>{
     const p=platformInput.parse(req.body);
-    for (const url of Object.values(p.endpoints)) if (url && (!validBase(url)||!url.startsWith('https://'))) throw badRequest('平台地址仅支持不含凭据和参数的 HTTPS 地址');
-    transaction(db,()=>put('platforms',p.revision,{endpoints:p.endpoints}));
+    for (const url of Object.values(p.endpoints)) if (url && (!validBase(url)||!/^https:\/\/[^/@]+(?:\/|$)/.test(url))) throw badRequest('平台地址仅支持不含凭据和参数的 HTTPS 地址');
+    transaction(db,()=>put('platforms',p.revision,{endpoints:p.endpoints,permissions:p.permissions}));
     success(res,req,view());
   });
   return {active,track,prompt:kind=>prompt(kind)[0]};

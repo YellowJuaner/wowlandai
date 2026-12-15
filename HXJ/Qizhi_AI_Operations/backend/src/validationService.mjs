@@ -5,7 +5,7 @@ const date = z.iso.date();
 const status = z.enum(['pending', 'approved', 'rejected']).default('pending');
 export const SourceSchema = z.enum(['demo', 'real', 'institution']);
 export const TopicRequestSchema = z.object({
-  source: SourceSchema.default('demo'), platforms: z.array(z.string().min(1)).min(1).max(8), user_requirement: z.string().max(2000).optional()
+  source: SourceSchema.default('demo'), platforms: z.array(z.string().trim().min(1)).min(1).max(15), user_requirement: z.string().max(2000).optional()
 });
 export const ReportRequestSchema = z.object({
   source: SourceSchema.default('demo'), account_id: z.string().min(1), platform: z.string().min(1).optional(), period_start: date, period_end: date

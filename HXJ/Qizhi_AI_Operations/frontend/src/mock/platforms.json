@@ -1,0 +1,17 @@
+[
+  {"key":"website","name":"官方网站","owned":true,"aliases":["官网"]},
+  {"key":"app","name":"手机APP","owned":true,"aliases":["手机应用"]},
+  {"key":"wechatMini","name":"微信小程序","owned":false,"aliases":["小程序"]},
+  {"key":"wechatService","name":"微信服务号","owned":false,"aliases":["微信公众号","公众号","wechat","服务号"]},
+  {"key":"wechatSubscription","name":"微信订阅号","owned":false,"aliases":["微信公众号","公众号","wechat","订阅号"]},
+  {"key":"wechatVideo","name":"微信视频号","owned":false,"aliases":["视频号"]},
+  {"key":"douyin","name":"抖音","owned":false,"aliases":["抖音号"]},
+  {"key":"bilibili","name":"哔哩哔哩","owned":false,"aliases":["B站","哔哩哔哩弹幕网"]},
+  {"key":"xiaohongshu","name":"小红书","owned":false,"aliases":["小红书号","xhs"]},
+  {"key":"weibo","name":"微博","owned":false,"aliases":["新浪微博"]},
+  {"key":"baidu","name":"百度号","owned":false,"aliases":["百家号"]},
+  {"key":"nanfang","name":"南方+","owned":false,"aliases":["南方plus"]},
+  {"key":"toutiao","name":"今日头条","owned":false,"aliases":["头条号","头条"]},
+  {"key":"netease","name":"网易号","owned":false,"aliases":["网易"]},
+  {"key":"sohu","name":"搜狐号","owned":false,"aliases":["搜狐"]}
+]

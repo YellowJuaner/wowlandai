@@ -16,7 +16,7 @@ export function settings(env = process.env) {
 }
 export function configured(config) {
   if (config.provider === 'mock') return true;
-  if (config.provider !== 'openai-compatible' || !config.key || !config.model || !URL.canParse(config.base)) return false;
+  if (!config.key || !config.model || !URL.canParse(config.base)) return false;
   const url = new URL(config.base);
   return !url.username && !url.password && !url.search && !url.hash &&
     (url.protocol === 'https:' || (url.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname)));
@@ -36,7 +36,7 @@ export class OpenAICompatibleProvider {
   constructor(config) { this.config = config; }
   async generateStructured({ systemPrompt, userPrompt, requestId }) {
     const config = this.config;
-    if (!configured(config) || config.provider !== 'openai-compatible') throw unavailable();
+    if (!configured(config) || config.provider === 'mock') throw unavailable();
     const start = performance.now();
     const signal = AbortSignal.timeout(config.timeout);
     try {

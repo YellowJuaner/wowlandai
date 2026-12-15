@@ -1,3 +1,4 @@
+import { initializePlatforms, policy } from './platformPolicy.mjs';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -67,7 +68,10 @@ function feedback(error) {
 async function generate(kind, input, req, db, config, logger, contextLoader, promptTemplates) {
   if (input.source === 'institution' && config.provider !== 'mock' && !config.allowInstitution) throw new ApiError(403, 'INSTITUTION_DATA_NOT_AUTHORIZED', '机构数据尚未获准发送到外部模型');
   const sourceContext = contextLoader(input.source);
-  const context = kind === 'report' ? filterReportContext(sourceContext, input) : sourceContext;
+  const access = policy(db);
+  const context = kind === 'report' ? filterReportContext(sourceContext, input) : access.topicContext(sourceContext);
+  const targets = kind === 'report' ? [context.channels[0].platform] : input.platforms;
+  access.check(kind, targets);
   if (kind === 'report') input = { ...input, platform: context.channels[0].platform };
   const provider = providerFor(config, input, context);
   let repair = '';
@@ -79,6 +83,7 @@ async function generate(kind, input, req, db, config, logger, contextLoader, pro
   const started = performance.now();
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
+      if (attempt && policy(db).revision !== access.revision) throw new ApiError(409,'SETTINGS_CHANGED','平台配置已更新，请重新生成');
       const prompts = buildPrompt(kind, input, context, repair, promptTemplates);
       const called = await provider.generateStructured({ systemPrompt: prompts.system, userPrompt: prompts.user, schemaName: kind, requestId: requestId(req) });
       const parsed = parseJson(called.rawText);
@@ -94,6 +99,12 @@ async function generate(kind, input, req, db, config, logger, contextLoader, pro
       };
       const valid = (kind === 'topic' ? TopicSchema : ReportSchema).parse(stamped);
       validateBusiness(kind, valid, context);
+      const latest = policy(db);
+      latest.check(kind, targets);
+      if (kind === 'topic') {
+        latest.check(kind, valid.recommended_platforms);
+        if (latest.revision !== access.revision) throw new ApiError(409,'SETTINGS_CHANGED','平台配置已更新，请重新生成');
+      }
       const result = save(db, kind, input, { ...valid, source: input.source, provider: called.provider,
         latency_ms: called.latencyMs, request_id: req.requestId, input_summary: trace.input_summary, retries,
         context_counts: { cases: context.cases.length, posts: kind === 'report' ? context.posts.length : 0, metrics: context.metrics.length } });
@@ -118,6 +129,7 @@ async function generate(kind, input, req, db, config, logger, contextLoader, pro
 
 export function createApp({ db = openDatabase(), config = settings(), logger = console, contextLoader = source => loadContextForSource(source, db), enableLocalSettings = false, secretFile } = {}) {
   const app = express();
+  initializePlatforms(db);
   const previews = new Map();
   let local = null;
   const currentConfig = () => local ? local.active() : config;
@@ -144,6 +156,10 @@ export function createApp({ db = openDatabase(), config = settings(), logger = c
     next();
   });
   local = enableLocalSettings ? localSettings({ app, db, defaults: config, success, secretFile }) : null;
+  app.get('/api/v1/system/platform-permissions', (req,res) => {
+    const {permissions,revision}=policy(db);
+    return success(res,req,{permissions,revision});
+  });
   app.get('/health', (req, res) => {
     const runtime = currentConfig();
     const data = { ok:true, provider:runtime.provider, configured:configured(runtime) };
@@ -190,6 +206,7 @@ export function createApp({ db = openDatabase(), config = settings(), logger = c
   };
   const preview = asyncRoute(async (req, res) => {
     const type = req.params.type; const rawRows = payloadFor(req, type); const checked = validateImportRows(type, rawRows, db);
+    policy(db).check('import',checked.validRows.flatMap(row => [row.platform,row.source]));
     const token = `prev_${randomUUID().replaceAll('-', '')}`; const digest = digestRows(type, rawRows);
     expirePreviews();
     if (previews.size >= 32) previews.delete(previews.keys().next().value);
@@ -204,6 +221,7 @@ export function createApp({ db = openDatabase(), config = settings(), logger = c
     if (!pending || pending.expires < Date.now() || pending.type !== type) throw badRequest('请重新预览同类型文件，预览已失效或不存在');
     const rawRows = req.body?.rows ?? req.body?.data ?? pending.rawRows; if (digestRows(type, rawRows) !== pending.digest) throw badRequest('提交内容与预览内容不一致，请重新预览');
     const checked = validateImportRows(type, rawRows, db);
+    policy(db).check('import',checked.validRows.flatMap(row => [row.platform,row.source]));
     if (checked.issues.length) throw invalidImport(checked.issues);
     const result = saveImport(db, { type, rows: checked.validRows, summary: { request_id:req.requestId, preview_request_id:pending.requestId, digest:pending.digest, successful: checked.successful, failed: checked.failed, skipped: checked.skipped, id_field: checked.id_field } });
     writeLog(logger, { action:'import_commit', ...result });

@@ -6,7 +6,7 @@ import type { Channel, ContractData } from './types/contract';
 import type { ExtensionData, PlanReview, TopicValidation } from './types/extension';
 import { DEMO_EXT_POSTS, loadExtension, savePlanReviews, saveTopicValidations } from './services/extension';
 import { SourceContext, ExtensionContext, useSource, SourceBadge, Header, Panel, Empty, Stat, blank, date } from './ui';
-import { generateTopic, generateReport, listTopics, listReports, reviewTopic, reviewReport, type GeneratedTopic, type GeneratedReport } from './services/ai';
+import { generateTopic, generateReport, getPlatformPermissions, listTopics, listReports, reviewTopic, reviewReport, type GeneratedTopic, type GeneratedReport, type PlatformKey, type PlatformPermission } from './services/ai';
 import { GenerationHistory } from './pages/GenerationHistory';
 import { formatApiError } from './services/apiResponse';
 const levels = {low:'低', medium:'中', high:'高'};
@@ -26,6 +26,28 @@ const SOURCE_STORAGE_KEY = 'qizhi-data-source-v02';
 const statusText = (value?: string | null) => value === 'demo' ? 'DEMO' : value === 'public' ? '公开' : value === 'authorized' ? '获准' : '未标注';
 const statusDetail = (value?: string | null) => value === 'demo' ? 'DEMO 演示' : value === 'public' ? '公开信息' : value === 'authorized' ? '获准数据' : '未标注';
 const LOGO_SRC = `${import.meta.env.BASE_URL}assets/qizhi-logo.png`;
+
+const PLATFORM_OPTIONS: { key: PlatformKey; name: string }[] = [
+  { key: 'website', name: '官方网站' }, { key: 'app', name: '手机 APP' }, { key: 'wechatMini', name: '微信小程序' },
+  { key: 'wechatService', name: '微信公众号（服务号）' }, { key: 'wechatSubscription', name: '微信公众号（订阅号）' },
+  { key: 'wechatVideo', name: '微信视频号' }, { key: 'douyin', name: '抖音' }, { key: 'bilibili', name: '哔哩哔哩' },
+  { key: 'xiaohongshu', name: '小红书' }, { key: 'weibo', name: '微博' }, { key: 'baidu', name: '百度' },
+  { key: 'nanfang', name: '南方+' }, { key: 'toutiao', name: '今日头条' }, { key: 'netease', name: '网易号' }, { key: 'sohu', name: '搜狐号' },
+];
+const PLATFORM_ALIASES: Record<string, PlatformKey> = Object.fromEntries([
+  ...PLATFORM_OPTIONS.flatMap(item => [[item.name, item.key], [item.name.replace(/[（）]/g, ''), item.key]]),
+  ['微信公众号', 'wechatService'], ['公众号', 'wechatService'], ['B站', 'bilibili'], ['百度号', 'baidu'], ['百家号', 'baidu'],
+]) as Record<string, PlatformKey>;
+function platformKeyForName(name: string | undefined) { return name ? PLATFORM_ALIASES[name] : undefined; }
+function platformPermissionAllowed(permissions: Partial<Record<PlatformKey, PlatformPermission>>, name: string | undefined, action: keyof PlatformPermission) {
+  const key = platformKeyForName(name);
+  return !key || permissions[key]?.[action] !== false;
+}
+function usePlatformPermissions() {
+  const [permissions, setPermissions] = useState<Partial<Record<PlatformKey, PlatformPermission>>>({});
+  useEffect(() => { let active = true; void getPlatformPermissions().then(result => { if (active) setPermissions(result.permissions); }).catch(() => undefined); return () => { active = false; }; }, []);
+  return permissions;
+}
 
 /** 台账核实情况：activity_status 为“待核实”或缺公开主页链接的账号需要郭宇补齐。 */
 const needsCheck = (c: Channel) => c.activity_status === '待核实';
@@ -294,9 +316,14 @@ function Cases({ data }: { data: ContractData }) {
 function Topics({ data }: { data: ContractData }) {
   const { source } = useSource();
   const isReal = source === 'real';
+  const platformPermissions = usePlatformPermissions();
 
   const [platform, setPlatform] = useState('抖音');
   const [requirement, setRequirement] = useState('');
+
+  const platformOptions = useMemo(() => [...new Set([...PLATFORM_OPTIONS.map(item => item.name), ...data.channels.map(c => c.platform)])].filter(item => platformPermissionAllowed(platformPermissions, item, 'topic')), [data.channels, platformPermissions]);
+  useEffect(() => { if (platformOptions.length && !platformOptions.includes(platform)) setPlatform(platformOptions[0]); }, [platform, platformOptions]);
+  const canGenerateTopic = platformOptions.includes(platform) && platformPermissionAllowed(platformPermissions, platform, 'topic');
 
   const caseById = new Map(data.cases.map(c => [c.case_id, c]));
   const evidence = (ids: string[]) => ids.length ? <span className="evidence-list">{ids.map(id => {
@@ -309,11 +336,11 @@ function Topics({ data }: { data: ContractData }) {
     <Header title="AI 分析与选题" subtitle={isReal ? '公开快照与新生成结果均需人工复核。' : '可使用 Mock 或后端配置的 OpenAI 兼容模型生成。'} action={<SourceBadge />} />
     <GenerationHistory<GeneratedTopic> title="生成公益选题" list={listTopics} review={reviewTopic} form={(busy, run) => <>
       <div className="filters">
-        <label>平台<select disabled={busy} value={platform} onChange={e=>setPlatform(e.target.value)}>{[...new Set(['抖音','微信公众号','B站', ...data.channels.map(c=>c.platform)])].map(p=><option key={p}>{p}</option>)}</select></label>
+        <label>平台<select disabled={busy || !platformOptions.length} value={platform} onChange={e=>setPlatform(e.target.value)}>{platformOptions.map(p=><option key={p}>{p}</option>)}</select></label>
         <label>补充要求<input disabled={busy} maxLength={2000} value={requirement} onChange={e=>setRequirement(e.target.value)} placeholder="例如突出普通人可参与的行动" /></label>
-        <button className="primary" disabled={busy} onClick={() => run(() => generateTopic({source, platforms:[platform], user_requirement:requirement}))}>生成选题</button>
+        <button className="primary" disabled={busy || !canGenerateTopic} onClick={() => run(() => generateTopic({source, platforms:[platform], user_requirement:requirement}))}>生成选题</button>
       </div>
-      <p className="muted">请勿输入个人信息。选题需人工复核，审核后不会自动发布。</p>
+      <p className="muted">{!platformOptions.length ? '当前没有启用公益选题的平台，请先到系统配置开启权限。' : '请勿输入个人信息。选题需人工复核，审核后不会自动发布。'}</p>
     </>}>
       {t => <div className="detail-grid">
         <div><span>摘要</span><b>{t.topic_summary}</b></div>
@@ -344,22 +371,25 @@ function Topics({ data }: { data: ContractData }) {
 function Analytics({ data }: { data: ContractData }) {
   const { source } = useSource();
   const isReal = source === 'real';
-  const [account,setAccount] = useState(data.channels[0]?.channel_id || '');
+  const platformPermissions = usePlatformPermissions();
+  const reportChannels = useMemo(() => data.channels.filter(c => platformPermissionAllowed(platformPermissions, c.platform, 'report')), [data.channels, platformPermissions]);
+  const [account,setAccount] = useState(reportChannels[0]?.channel_id || '');
+  useEffect(() => { if (reportChannels.length && !reportChannels.some(c => c.channel_id === account)) setAccount(reportChannels[0].channel_id); }, [account, reportChannels]);
   const dates = data.metrics.flatMap(m => [m.period_start || m.collected_at, m.period_end || m.collected_at]).filter((d): d is string => !!d).map(d=>d.slice(0,10)).sort();
   const year = new Date().getFullYear();
   const [start,setStart] = useState(dates[0] || year + '-01-01');
   const [end,setEnd] = useState(dates.at(-1) || year + '-12-31');
-  const channel = data.channels.find(c=>c.channel_id===account);
+  const channel = reportChannels.find(c=>c.channel_id===account);
   return <>
     <Header title="传播效果分析" subtitle={isReal ? '真实数据首轮未含 Metric 记录，AI 报告会标注数据不足。' : '保留原始指标分析，并支持生成结构化 AI 运营报告。'} action={<SourceBadge />} />
     <GenerationHistory<GeneratedReport> title="AI 辅助运营报告" list={listReports} review={reviewReport} form={(busy,run) => <>
       <div className="filters">
-        <label>账号<select disabled={busy} value={account} onChange={e=>setAccount(e.target.value)}>{data.channels.map(c=><option key={c.channel_id} value={c.channel_id}>{c.platform} · {c.account_name}</option>)}</select></label>
+        <label>账号<select disabled={busy || !reportChannels.length} value={account} onChange={e=>setAccount(e.target.value)}>{reportChannels.map(c=><option key={c.channel_id} value={c.channel_id}>{c.platform} · {c.account_name}</option>)}</select></label>
         <label>开始日期<input disabled={busy} type="date" value={start} onChange={e=>setStart(e.target.value)}/></label>
         <label>结束日期<input disabled={busy} type="date" value={end} onChange={e=>setEnd(e.target.value)}/></label>
-        <button className="primary" disabled={busy || !channel || !start || !end || start > end} onClick={()=>run(()=>generateReport({source,account_id:account,platform:channel?.platform,period_start:start,period_end:end}))}>生成报告</button>
+        <button className="primary" disabled={busy || !channel || !start || !end || start > end || !platformPermissionAllowed(platformPermissions, channel?.platform, 'report')} onClick={()=>run(()=>generateReport({source,account_id:account,platform:channel?.platform,period_start:start,period_end:end}))}>生成报告</button>
       </div>
-      <p className="muted">{!channel ? '请先导入账号。' : !start || !end || start > end ? '请选择有效的起止日期。' : '报告按账号与周期筛选指标，生成后须人工审核。'}</p>
+      <p className="muted">{!reportChannels.length ? '当前没有启用运营报告的平台，请先到系统配置开启权限。' : !channel ? '请先导入账号。' : !start || !end || start > end ? '请选择有效的起止日期。' : '报告按账号与周期筛选指标，生成后须人工审核。'}</p>
     </>}>
       {r => <><p>{r.executive_summary}</p><div className="detail-grid">
         <div><span>账号 / 平台</span><b>{blank(r.account_id)} · {blank(r.platform)}</b></div>

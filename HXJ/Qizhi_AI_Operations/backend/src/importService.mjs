@@ -9,7 +9,7 @@ export const IMPORT_SPECS = {
   accounts: { required: ['account_id','account_name','platform'], fields: ['account_id','account_name','platform','organization','status'], id: 'account_id' },
   content: { required: ['content_id','account_id','platform','title'], fields: ['content_id','account_id','platform','title','publish_time','content_type','topic','url'], id: 'content_id' },
   metrics: { required: ['metric_id','content_id','account_id','platform','period_start','period_end'], fields: ['metric_id','content_id','account_id','platform','period_start','period_end',...metricFields], id: 'metric_id' },
-  cases: { required: ['case_id','title','summary','category','source','source_url','published_at','verified'], fields: ['case_id','title','summary','category','source','source_url','published_at','verified'], id: 'case_id' }
+  cases: { required: ['case_id','title','summary','category','source','source_url','published_at','verified'], fields: ['case_id','title','summary','category','source','source_url','published_at','verified','platform'], id: 'case_id' }
 };
 const ensureType = type => { if (!Object.hasOwn(IMPORT_SPECS, type)) throw invalid('不支持的数据导入类型', [{ field: 'type', reason: Object.keys(IMPORT_SPECS).join(', ') }]); return IMPORT_SPECS[type]; };
 const clean = value => value === undefined || value === null || String(value).trim() === '' ? null : String(value).trim();

@@ -28,12 +28,16 @@ export const institutionContext = () => request<ContractData>('/contexts/institu
 
 export interface SettingsModel {
   revision: number;
-  provider: 'mock' | 'openai-compatible';
+  provider: ModelProvider;
   base: string;
   model: string;
   hasKey: boolean;
   locked: boolean;
 }
+export type ModelProvider = 'mock' | 'openai-compatible' | 'deepseek' | 'qwen' | 'doubao' | 'zhipu' | 'kimi' | 'siliconflow' | 'custom';
+export type PlatformKey = 'website' | 'app' | 'wechatMini' | 'wechatService' | 'wechatSubscription' | 'wechatVideo' | 'douyin' | 'bilibili' | 'xiaohongshu' | 'weibo' | 'baidu' | 'nanfang' | 'toutiao' | 'netease' | 'sohu';
+export interface PlatformPermission { import: boolean; topic: boolean; report: boolean; }
+export interface PlatformSettings { revision: number; endpoints: Record<PlatformKey, string>; permissions: Record<PlatformKey, PlatformPermission>; }
 export interface SettingsRuntime {
   model: string;
   configured: boolean;
@@ -60,7 +64,7 @@ export interface SettingsEvent {
 export interface LocalSettings {
   model: SettingsModel;
   runtime: SettingsRuntime;
-  platforms: { revision: number; endpoints: { douyin: string; wechat: string; bilibili: string } };
+  platforms: PlatformSettings;
   prompts: { topic: PromptVersion[]; report: PromptVersion[] };
   events: SettingsEvent[];
 }
@@ -82,7 +86,8 @@ export const getLocalSettings = () => request<LocalSettings>('/system/settings',
 export const saveLocalModel = (body: ModelSettingsInput) => settingsPost<LocalSettings>('/system/settings/model', body);
 export const testLocalModel = (body: ModelSettingsInput) => settingsPost<{ mock: boolean; model: string; latency: number }>('/system/settings/test', body);
 export const saveLocalPrompt = (body: { revision: number; kind: 'topic' | 'report'; system: string; user: string }) => settingsPost<LocalSettings>('/system/settings/prompt', body);
-export const saveLocalPlatforms = (body: { revision: number; endpoints: LocalSettings['platforms']['endpoints'] }) => settingsPost<LocalSettings>('/system/settings/platforms', body);
+export const saveLocalPlatforms = (body: { revision: number; endpoints: LocalSettings['platforms']['endpoints']; permissions: LocalSettings['platforms']['permissions'] }) => settingsPost<LocalSettings>('/system/settings/platforms', body);
+export const getPlatformPermissions = () => request<{ revision: number; permissions: LocalSettings['platforms']['permissions'] }>('/system/platform-permissions');
 export type ImportKind = 'accounts' | 'content' | 'metrics' | 'cases';
 interface Counts { successful: number; failed: number; skipped: number; request_id: string }
 export interface Preview extends Counts {
