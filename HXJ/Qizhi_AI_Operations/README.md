@@ -60,6 +60,6 @@ location / { try_files $uri $uri/ /index.html; }
 
 ## 查阅文档
 
-[第二阶段验收报告](docs/phase2_acceptance_report.md) · [API v1](docs/api_protocol_v1.md) · [调用示例](docs/api_usage.md) · [错误与日志](docs/error_codes.md) · [模型协议](docs/model_provider_protocol.md) · [提示词工程](docs/prompt_engineering.md) · [选题](docs/ai_topic_generation.md) · [报告](docs/ai_report_generation.md) · [导入协议](docs/data_import_protocol.md)
+[第二阶段验收报告](docs/phase2_acceptance_report.md) · [项目使用说明](docs/ai_report_user_guide.md) · [API v1](docs/api_protocol_v1.md) · [调用示例](docs/api_usage.md) · [错误与日志](docs/error_codes.md) · [模型协议](docs/model_provider_protocol.md) · [提示词工程](docs/prompt_engineering.md) · [选题](docs/ai_topic_generation.md) · [报告接口](docs/ai_report_generation.md) · [导入协议](docs/data_import_protocol.md)
 
 保留 `contracts/` 首轮建议契约 V0.1。前后端 API v1 和导入格式单独版本化，未变更原契约。
